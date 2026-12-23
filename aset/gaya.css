@@ -209,6 +209,8 @@ dialog.besar button{position:fixed;right:1rem;top:1rem;background:var(--malam);b
 .atlas .rel button:last-of-type{transform:translateX(-100%);justify-items:end;padding-right:0}
 .catatan{color:var(--redup);font-size:1.05rem;max-width:44em}
 @media (max-width:62rem){.atlas .rel button span{display:none}.atlas .rel{height:2.2rem}}
+/* di layar laptop nama tempat diselang-seling dua baris supaya tidak saling menempel */
+@media (min-width:62.01rem) and (max-width:104rem){.atlas .rel{height:4.5rem}.atlas .rel button:nth-of-type(even) span{margin-top:1.15rem}}
 @media (max-width:52rem){
   .atlas .tirai{background:linear-gradient(180deg,rgba(17,13,8,.72) 0,rgba(17,13,8,0) 18%,rgba(17,13,8,0) 38%,rgba(17,13,8,.95) 62%)}
   .atlas .cerita{top:auto;bottom:7.4rem;width:auto;right:var(--tepi);height:17.2rem;justify-content:flex-start}
