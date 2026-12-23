@@ -6,17 +6,18 @@ const CSS = bahan('src/gaya.css', 'aset/gaya.css'), JS = bahan('src/situs.js', '
 const I = require('./isi.js'); const { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar } = I;
 const K = JSON.parse(fs.readFileSync(bahan('build/kata.json'), 'utf8'));
 const P = JSON.parse(fs.readFileSync(bahan('build/peta.json'), 'utf8'));
+const H = JSON.parse(fs.readFileSync(bahan('build/harian.json'), 'utf8'));
 const tulis = (f, s) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 const rapat = s => s.replace('&', '&amp;').replace(/at-Tashrif/g, '<span style="white-space:nowrap">at-Tashrif</span>').replace(/Guru–Musyrif/g, '<span style="white-space:nowrap">Guru–Musyrif</span>');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const VER = require('crypto').createHash('sha1').update(fs.readFileSync(CSS)).update(fs.readFileSync(JS)).update(JSON.stringify(K)).update(JSON.stringify(P)).update(JSON.stringify(kisah)).digest('hex').slice(0, 8);
+const VER = require('crypto').createHash('sha1').update(fs.readFileSync(CSS)).update(fs.readFileSync(JS)).update(JSON.stringify(K)).update(JSON.stringify(P)).update(JSON.stringify(kisah)).update(JSON.stringify(H)).digest('hex').slice(0, 8);
 
 /* ---------- kata sebagai svg diam ---------- */
-function lafal(o, cls = '', label = '') {
+function lafal(o, cls = '', label = '', Q = K) {
   let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
-  o.u.forEach(u => { const B = K.Bd[u[0]]; l = Math.min(l, u[1] + B[0]); r = Math.max(r, u[1] + B[2]); t = Math.min(t, u[2] + B[1]); b = Math.max(b, u[2] + B[3]); });
+  o.u.forEach(u => { const B = Q.Bd[u[0]]; l = Math.min(l, u[1] + B[0]); r = Math.max(r, u[1] + B[2]); t = Math.min(t, u[2] + B[1]); b = Math.max(b, u[2] + B[3]); });
   l -= 14; r += 14; t -= 14; b += 14; let d = 0; const maks = Math.max(...o.u.map(u => u[4]));
-  return `<svg class="aksara ${cls}" style="--l:${((r - l) / 2580).toFixed(3)}" viewBox="${l} ${t} ${r - l} ${b - t}" role="img" aria-label="${esc(label || o.t)}">${o.u.map(u => `<g transform="translate(${u[1]} ${u[2]})"><path class="${u[3]}"${u[3] === 'h' ? ` style="--d:${u[4]}"` : ''} d="${K.G[u[0]]}"/></g>`).join('')}</svg>`;
+  return `<svg class="aksara ${cls}" style="--l:${((r - l) / 2580).toFixed(3)}" viewBox="${l} ${t} ${r - l} ${b - t}" role="img" aria-label="${esc(label || o.t)}">${o.u.map(u => `<g transform="translate(${u[1]} ${u[2]})"><path class="${u[3]}"${u[3] === 'h' ? ` style="--d:${u[4]}"` : ''} d="${Q.G[u[0]]}"/></g>`).join('')}</svg>`;
 }
 const akarSvg = () => { const a = K.akar['فضل']; let x = 0, s = ''; for (let i = 2; i >= 0; i--) { s += `<path class="${a[i].c}" transform="translate(${x} 0)" d="${K.G[a[i].g]}"/>`; x += a[i].w + (i ? 380 : 0); } return `<svg class="aksara" viewBox="-160 -1220 ${x + 320} 1740" role="img" aria-label="Tiga huruf akar: fa, dhad, lam">${s}</svg>`; };
 
@@ -30,12 +31,23 @@ const NAV = [['shorof', 'Shorof', 'tashrif'], ['sirah', 'Sirah', 'sirah'], ['aqi
 const bilah = dasar => `<a class="lompat" href="#isi">Langsung ke isi</a>
 <header class="bar">
   <a class="merek" href="${dasar ? '#atas' : '/'}"><span>Hizbullah Afdhal</span><span lang="ar" aria-hidden="true">حزب الله أفضل</span></a>
-  <nav aria-label="Navigasi utama"><ul>${NAV.map(n => `<li><a href="${dasar ? '' : '/'}#${n[0]}">${n[1]}</a></li>`).join('')}</ul></nav>
-  <button class="tombol-menu" type="button" aria-haspopup="dialog">Menu</button>
+  <div class="kanan">
+    <nav aria-label="Navigasi utama"><ul>${NAV.map(n => `<li><a href="${dasar ? '' : '/'}#${n[0]}">${n[1]}</a></li>`).join('')}</ul></nav>
+    <a class="tombol-app" href="${dasar ? '' : '/'}#semua" data-pintu aria-haspopup="dialog"><span class="pj">Buka aplikasi</span><span class="pd" aria-hidden="true">Aplikasi</span></a>
+    <button class="tombol-menu" type="button" aria-haspopup="dialog">Menu</button>
+  </div>
   <span class="maju" aria-hidden="true"></span>
 </header>
-<dialog class="menu" aria-label="Menu"><div class="dalam"><div class="atas"><button class="tutup" type="button">Tutup</button></div><ul>${NAV.map(n => `<li><a href="${dasar ? '' : '/'}#${n[0]}"><span>${n[1]}</span>${lafal(K.bab[n[2]], '', '')}</a></li>`).join('')}</ul></div></dialog>`;
-const kaki = `<footer class="lapis kaki"><p>© 2026 Hizbullah Afdhal</p><p>Huruf Amiri dan Alegreya. Peta dasar dari Natural Earth.</p></footer>
+<dialog class="menu" aria-label="Menu"><div class="dalam"><div class="atas"><button class="tutup" type="button">Tutup</button></div><ul>${NAV.map(n => `<li><a href="${dasar ? '' : '/'}#${n[0]}"><span>${n[1]}</span>${lafal(K.bab[n[2]], '', '')}</a></li>`).join('')}</ul></div></dialog>
+<dialog class="pintu" aria-labelledby="judul-pintu"><div class="dalam">
+  <div class="atas"><h2 id="judul-pintu">Buka aplikasi</h2><button class="tutup" type="button">Tutup</button></div>
+  <ul>
+    <li class="berkelas"><div class="nmk"><b>Kitab at-Tashrif</b><span>Latihan shorof. Pilih kelas:</span></div>${lafal(K.bab.tashrif)}<div class="kls">${[7, 8, 9].map(k => `<a href="/tashrif/?kelas=${k}">Kelas ${k}</a>`).join('')}</div></li>
+${[['sirah', 'Sirah Nabawiyah', 'Santri kelas 7', '/sirah/'], ['aqidah', 'Kajian Kitab Aqidah', 'Santri dan ustadz', '/aqidah/'], ['nafas', 'NAFAS', 'IPA kelas VIII', '/nafas/'], ['kata', 'Kata hari ini', 'Satu fi’il setiap hari', '/kata/']].map(a => `    <li><a href="${a[3]}"><span class="nmk"><b>${a[1]}</b><span>${a[2]}</span></span>${lafal(K.bab[a[0]])}</a></li>`).join('\n')}
+  </ul>
+  <button class="pasang" type="button" hidden>Pasang situs ini di layar HP</button>
+</div></dialog>`;
+const kaki = `<footer class="lapis kaki"><p>© 2026 Hizbullah Afdhal</p><p>Huruf Amiri dan Alegreya. Peta dari Natural Earth, relief dari SRTM dan GMTED2010 (USGS).</p></footer>
 <dialog class="besar" aria-label="Gambar diperbesar"><div class="dalam"><button type="button">Tutup</button><img alt=""><p></p></div></dialog>`;
 
 const kepala = o => `<!doctype html>
@@ -62,6 +74,7 @@ const kepala = o => `<!doctype html>
 <link rel="icon" href="/aset/ikon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/aset/ikon-180.png">
+<link rel="manifest" href="/situs.webmanifest">
 <link rel="preload" href="/aset/font/alegreya-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/aset/gaya.css?v=${VER}">
 ${o.ekstra || ''}</head>`;
@@ -107,6 +120,7 @@ ${HERO.map((h, i) => `        <div>
           <span><i style="--w:var(--emas)"></i>huruf akar</span>
           <span><i style="--w:var(--zamrud)"></i>tambahan</span>
           <span><i style="--w:var(--merah)"></i>harakat</span>
+          <span class="ajak-hp" aria-hidden="true">gulir ↓</span>
         </div>
         <p class="ajak">Gulir untuk mengubah katanya</p>
       </div>
@@ -141,6 +155,8 @@ ${HERO.map((h, i) => `        <div>
       <p class="kode"><b class="nm">${K.bentuk[0].nama}</b>. <span class="bb">${K.mesin[0].bab.split(': ')[0]}</span> <span class="bw" lang="ar">${K.mesin[0].bab.split(': ')[1]}</span></p>
     </div>
   </div>
+
+  <a class="kata-kini" href="/kata/"><span class="lb">Kata hari ini</span><span class="isi-kk"><span lang="ar">${H.k[0].t}</span><span class="ark">“${H.k[0].arti}”</span></span><span class="ajk">Coba tashrifkan</span></a>
 
   <div class="bingkai-dua">
     ${layar('tashrif-kata', `Ketuk ${ar('قَالَ')}, dan aplikasi menunjukkan asalnya ${ar('قَوَلَ')} beserta kaidah yang mengubahnya.`, 'Jendela kata qaala di aplikasi Tashrif: wazan fa’ala dan langkah i’lal dari qawala menjadi qaala')}
@@ -177,7 +193,7 @@ ${HERO.map((h, i) => `        <div>
     ${layar('sirah-hp-peta', 'Peta Sirah di ponsel.', 'Peta Sirah di layar ponsel', { cls: 'hp' })}
     ${layar('sirah-pelajaran', 'Pelajaran bab 9, tentang peletakan Hajar Aswad.', 'Halaman pelajaran Sirah bab 9 dengan teks Arab dan terjemah')}
   </div>
-  <p class="catatan" style="margin-top:2.4rem">Peristiwa, tahun, dan tanggalnya mengikuti kitab ${ar('تلخيص خلاصة نور اليقين')} juz 1, seperti di aplikasi. Jalur bergaris putus dan letak Habasyah pada peta adalah perkiraan.</p>
+  <p class="catatan" style="margin-top:2.4rem">Peristiwa, tahun, dan tanggalnya mengikuti kitab ${ar('تلخيص خلاصة نور اليقين')} juz 1, seperti di aplikasi. Jalur bergaris putus dan letak Habasyah pada peta adalah perkiraan. Bentuk gunungnya dari data ketinggian masa kini.</p>
   </div>
 </section>
 
@@ -331,6 +347,59 @@ ${kaki}
   tulis(`karya/${slug}/index.html`, html);
 });
 
+/* ================================================= kata hari ini */
+const kw = H.k[0], pisah = a => a.split('').join(' '), kelompok = j => H.k.filter(k => k.j === j).sort((a, b) => a.n - b.n);
+tulis('kata/index.html', `${kepala({ judul: 'Kata hari ini | Hizbullah Afdhal', url: '/kata/', og: 'kata', meta: `Satu fi’il setiap hari dari Kitab at-Tashrif: akarnya, wazannya, dan bentuk-bentuk tashrifnya yang dibuka satu per satu. ${H.k.length} fi’il untuk latihan shorof kelas 8 dan 9.`, ogJudul: 'Kata hari ini', ogKet: 'Satu fi’il setiap hari dari Kitab at-Tashrif. Coba tashrifkan dulu, lalu periksa jawabannya.', ogAlt: 'Kata Arab ta’aawana dengan huruf akar berwarna emas dan huruf tambahan berwarna hijau' })}
+<body id="atas">
+${bilah(false)}
+<main id="isi">
+<section class="harian" aria-label="Kata hari ini">
+  <div class="papan-h">${lafal(kw, '', kw.t + ', ' + kw.arti, H)}</div>
+  <div class="bawah-h">
+    <div>
+      <p class="tgl">Dari Kitab at-Tashrif</p>
+      <h1>Kata hari ini</h1>
+      <p class="arti-h">“${kw.arti}”</p>
+      <p><a class="kembali" href="/kata/" hidden>Kembali ke kata hari ini</a></p>
+      <div class="legenda datar" aria-label="Arti warna"><span><i style="--w:var(--emas)"></i>huruf akar</span><span><i style="--w:var(--zamrud)"></i>tambahan</span><span><i style="--w:var(--merah)"></i>harakat</span></div>
+      <p class="ajak-h">Ketuk katanya untuk kembali ke huruf akarnya.</p>
+    </div>
+    <dl class="ket-h">
+      <div><dt>Akar</dt><dd class="akr" lang="ar">${pisah(kw.akar)}</dd></div>
+      <div><dt>Wazan</dt><dd class="wzn" lang="ar">${kw.wazan}</dd></div>
+      <div class="brs-asal"${kw.asal ? '' : ' hidden'}><dt>Asalnya</dt><dd class="asl" lang="ar">${kw.asal}</dd></div>
+      <div><dt>Kitab at-Tashrif</dt><dd class="smb">Jilid ${kw.j}, pelajaran ${kw.n}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="bab kertas" aria-labelledby="judul-tashrif">
+  <div class="lapis">
+    <div class="kepala-k"><div><h2 class="judul-2" id="judul-tashrif">Tashrifkan</h2><p class="uraian">Sebutkan dulu bentuknya, lalu ketuk kartunya untuk memeriksa.</p></div><div class="aksi"><button class="tombol buka-semua" type="button">Buka semua</button></div></div>
+    <ol class="kartu">${kw.b.map((b, i) => `<li><button type="button" aria-expanded="true"><span class="nm" data-no="${i + 1}">${b[0]}</span><span lang="ar">${b[1]}</span></button></li>`).join('')}</ol>
+    <p class="terbuka" aria-live="polite"></p>
+    <div class="serupa"><h3>Berpola sama di pelajaran ini</h3><ul>${kw.s.map(x => `<li><span lang="ar">${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul></div>
+    <div class="aksi baris-aksi"><a class="tombol bagi-wa" href="https://wa.me/?text=${encodeURIComponent('Kata hari ini: ' + SITUS + '/kata/')}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="salin bagi-salin" type="button" data-salin="${SITUS}/kata/">Salin tautan</button><a class="ke-app" href="/tashrif/?kelas=${kw.j + 6}" data-dasar="/tashrif/">Buka di aplikasi, kelas ${kw.j + 6}</a></div>
+  </div>
+</section>
+
+<section class="bab" aria-labelledby="judul-pilih">
+  <div class="lapis pilih-kata">
+    <h2 class="judul-2" id="judul-pilih">Pilih kata lain</h2>
+${[2, 3].map(j => `    <h3>Jilid ${j}, kelas ${j + 6}</h3>
+    <ul>${kelompok(j).map(k => `<li><a href="/kata/?k=${k.id}" data-k="${k.id}"><span lang="ar">${k.t}</span><span>${k.arti}</span></a></li>`).join('')}</ul>`).join('\n')}
+  </div>
+</section>
+</main>
+${kaki}
+<script src="/aset/pengaturan.js"></script>
+<script src="/aset/harian.js?v=${VER}"></script>
+<script src="/aset/situs.js?v=${VER}"></script>
+</body>
+</html>
+`);
+tulis('aset/harian.js', 'window.HARIAN=' + JSON.stringify(H) + ';\n');
+
 /* ================================================= alamat pendek */
 const pendek = { tashrif: ['Kitab at-Tashrif Digital', EXEC.tashrif], sirah: ['Sirah Nabawiyah Digital', EXEC.sirah], aqidah: ['Kajian Kitab Aqidah', EXEC.aqidah] };
 for (const k in pendek) tulis(`${k}/index.html`, `<!doctype html>
@@ -391,7 +460,8 @@ nf = nf.replace(/<title>([^<]*)<\/title>/, (m, t) => `<title>${t}</title>
 <link rel="icon" href="/aset/ikon.svg" type="image/svg+xml">`);
 /* menghitung kunjungan saja; isian dan nilai siswa tetap di perangkatnya */
 if (!/^[\s\S]{0,4000}<title>NAFAS[^<]*<\/title>/.test(nf)) throw Error('NAFAS berubah, periksa: judul halaman');
-nf = nf.replace(/<title>NAFAS[^<]*<\/title>/, m => m + `\n<script src="/aset/pengaturan.js"></script>\n<script>try { if (window.STATISTIK && location.protocol === "https:") navigator.sendBeacon("https://" + STATISTIK + ".goatcounter.com/count?p=/nafas"); } catch (e) {}</script>`);
+nf = nf.replace(/<title>NAFAS[^<]*<\/title>/, m => m + `\n<script src="/aset/pengaturan.js"></script>\n<script>try { if (window.STATISTIK && location.protocol === "https:") navigator.sendBeacon("https://" + STATISTIK + ".goatcounter.com/count?p=/nafas"); } catch (e) {}
+try { if ("serviceWorker" in navigator && location.hostname === "hizbullahafdhal.my.id") addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); } catch (e) {}</script>`);
 tulis('nafas/index.html', nf);
 }
 
@@ -408,13 +478,33 @@ ${kaki}
 </body>
 </html>
 `);
+tulis('luring/index.html', `${kepala({ judul: 'Sedang tanpa internet | Hizbullah Afdhal', url: '/luring/', og: 'beranda', meta: 'Halaman ini tampil saat sambungan internet putus.', ogAlt: 'Hizbullah Afdhal', ekstra: '<meta name="robots" content="noindex">\n' })}
+<body id="atas">
+${bilah(false)}
+<main id="isi" class="lapis karya-atas" style="min-height:78svh;display:grid;align-content:center">
+  <div class="dua"><div><h1>Sedang tanpa internet</h1><p class="uraian">Halaman yang Anda tuju perlu sambungan internet. Tiga halaman ini tetap bisa dibuka sekarang.</p><ul class="daftar">${[['/', 'Halaman utama', 'Semua karya dan Peta Sirah'], ['/kata/', 'Kata hari ini', 'Latihan tashrif'], ['/nafas/', 'NAFAS', 'Media IPA kelas VIII']].map(a => `<li><a class="br" href="${a[0]}"><b>${a[1]}</b><span>${a[2]}</span></a></li>`).join('')}</ul></div>${lafal(K.bab.kontak, 'muncul', K.bab.kontak.t)}</div>
+</main>
+${kaki}
+<script src="/aset/pengaturan.js"></script>
+<script src="/aset/situs.js?v=${VER}"></script>
+</body>
+</html>
+`);
+tulis('situs.webmanifest', JSON.stringify({
+  id: '/', name: 'Hizbullah Afdhal, Shorof dan Sirah', short_name: 'Afdhal', description: 'Aplikasi belajar shorof dan sirah, serta kata hari ini dari Kitab at-Tashrif.', lang: 'id', start_url: '/', scope: '/', display: 'standalone', background_color: '#1b1209', theme_color: '#1b1209',
+  icons: [192, 512].map(s => ({ src: `/aset/ikon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })).concat({ src: '/aset/ikon-penuh-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }),
+  shortcuts: [['Kata hari ini', '/kata/'], ['Tashrif kelas 7', '/tashrif/?kelas=7'], ['Tashrif kelas 8', '/tashrif/?kelas=8'], ['Tashrif kelas 9', '/tashrif/?kelas=9']].map(a => ({ name: a[0], url: a[1], icons: [{ src: '/aset/ikon-192.png', sizes: '192x192', type: 'image/png' }] }))
+}, null, 1) + '\n');
+const HURUF = fs.readdirSync(path.join(OUT, 'aset/font')).filter(f => f.endsWith('.woff2')).map(f => '/aset/font/' + f);
+tulis('sw.js', fs.readFileSync(bahan('src/sw.js', 'sumber/sw.js'), 'utf8').replace('"VERSI"', JSON.stringify(VER)).replace('["DAFTAR"]', JSON.stringify(['/', '/kata/', '/nafas/', '/luring/', `/aset/gaya.css?v=${VER}`, `/aset/situs.js?v=${VER}`, `/aset/data.js?v=${VER}`, `/aset/harian.js?v=${VER}`, '/aset/pengaturan.js', '/aset/ikon.svg', ...HURUF])));
 const tgl = new Date().toISOString().slice(0, 10);
-tulis('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...urutan.map(s => `/karya/${s}/`), '/nafas/'].map(u => `  <url><loc>${SITUS}${u}</loc><lastmod>${tgl}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+tulis('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/kata/', ...urutan.map(s => `/karya/${s}/`), '/nafas/'].map(u => `  <url><loc>${SITUS}${u}</loc><lastmod>${tgl}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 tulis('robots.txt', `User-agent: *\nDisallow: /sumber/\n\nSitemap: ${SITUS}/sitemap.xml\n`);
 tulis('CNAME', 'hizbullahafdhal.my.id'); tulis('.nojekyll', '');
+const RELIEF = path.join(ROOT, 'build/relief/keluar'); if (fs.existsSync(RELIEF)) fs.readdirSync(RELIEF).filter(f => f.endsWith('.webp')).forEach(f => { fs.mkdirSync(path.join(OUT, 'aset/relief'), { recursive: true }); fs.copyFileSync(path.join(RELIEF, f), path.join(OUT, 'aset/relief', f)); });
 [[CSS, 'gaya.css'], [JS, 'situs.js']].forEach(([a, n]) => { const b = path.join(OUT, 'aset', n); if (a !== b) fs.copyFileSync(a, b); });
-const PK = { land: P.land, kasar: P.kasar, river: P.river, titik: P.titik, jalur: { ...P.jalur, isra: [P.titik.makkah, P.titik.maqdis] }, label: P.label, km: P.km };
-const data = { kata: K, peta: PK, kisah };
+const PK = { land: P.land, kasar: P.kasar, river: P.river, titik: P.titik, jalur: { ...P.jalur, isra: [P.titik.makkah, P.titik.maqdis] }, label: P.label, dekat: P.dekat, relief: P.relief, kontur: P.kontur, km: P.km };
+const data = { kata: K, peta: PK, kisah, harian: { mulai: H.mulai, k: H.k.map(k => [k.t, k.arti]) } };
 /* pengaturan yang sudah ada tidak ditimpa, supaya kode statistik tidak hilang saat situs disusun ulang */
 if (!fs.existsSync(path.join(OUT, 'aset/pengaturan.js'))) tulis('aset/pengaturan.js', `/* =====================================================================
    PENGATURAN SITUS
@@ -429,5 +519,5 @@ tulis('aset/data.js', 'window.DATA=' + JSON.stringify(data) + ';\n');
 const af = K.bab.guru; /* ikon: huruf dhad emas */
 const G = K.G[K.akar['فضل'][1].g], B = K.Bd[K.akar['فضل'][1].g], w = B[2] - B[0], h = B[3] - B[1], s = Math.max(w, h) * 1.42;
 tulis('aset/ikon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1b1209"/><g transform="translate(50 50) scale(${(100 / s).toFixed(5)}) translate(${-(B[0] + B[2]) / 2} ${-(B[1] + B[3]) / 2})"><path fill="#dcaa45" d="${G}"/></g></svg>`);
-module.exports = { utama, data, VER, lafal, K };
+module.exports = { utama, data, VER, lafal, K, H };
 console.log('versi', VER, '| index', (utama.length / 1024).toFixed(0) + 'KB', '| data', (JSON.stringify(data).length / 1024).toFixed(0) + 'KB');

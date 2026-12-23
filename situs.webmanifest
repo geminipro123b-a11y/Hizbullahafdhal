@@ -1,0 +1,78 @@
+{
+ "id": "/",
+ "name": "Hizbullah Afdhal, Shorof dan Sirah",
+ "short_name": "Afdhal",
+ "description": "Aplikasi belajar shorof dan sirah, serta kata hari ini dari Kitab at-Tashrif.",
+ "lang": "id",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1b1209",
+ "theme_color": "#1b1209",
+ "icons": [
+  {
+   "src": "/aset/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/aset/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/aset/ikon-penuh-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Kata hari ini",
+   "url": "/kata/",
+   "icons": [
+    {
+     "src": "/aset/ikon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tashrif kelas 7",
+   "url": "/tashrif/?kelas=7",
+   "icons": [
+    {
+     "src": "/aset/ikon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tashrif kelas 8",
+   "url": "/tashrif/?kelas=8",
+   "icons": [
+    {
+     "src": "/aset/ikon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tashrif kelas 9",
+   "url": "/tashrif/?kelas=9",
+   "icons": [
+    {
+     "src": "/aset/ikon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

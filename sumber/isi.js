@@ -34,7 +34,7 @@ const kisah = [
   { k: 'aqabah', dalam: true, pendek: '‘Aqabah', tempat: '‘Aqabah, Mina', nama: '‘Aqabah', ar: 'الْعَقَبَةُ', waktu: 'Tahun ke-12 dan ke-13 kenabian', isi: 'Penduduk Madinah berbai’at kepada beliau di ‘Aqabah: 12 orang pada bai’at pertama, 75 orang pada bai’at kedua.', bab: 'Bab 38 dan 39 di aplikasi', c: [1.3, 0], v: 6.4, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Masjidil Haram' }] },
   { k: 'tsur', dalam: true, pendek: 'Tsur', tempat: 'Gua Tsur', ar: 'غَارُ ثَوْرٍ', waktu: 'Malam hijrah', isi: 'Beliau dan Abu Bakr bersembunyi tiga malam di Gua Tsur sebelum berangkat ke Madinah.', bab: 'Bab 42 sampai 44 di aplikasi', c: [0.7, 1.4], v: 7.5, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Masjidil Haram' }] },
   { k: 'quba', dalam: true, pendek: 'Quba’', tempat: 'Quba’', ar: 'قُبَاءُ', waktu: '2 Rabi’ul Awwal', isi: 'Beliau tiba di Quba’ dan membangun masjid pertama dalam Islam.', bab: 'Bab 45 di aplikasi', jalur: 'hijrah', c: [-20, -98], v: 285 },
-  { k: 'madinah', pendek: 'Madinah', tempat: 'Madinah', ar: 'الْمَدِينَةُ', waktu: 'Akhir perjalanan hijrah', isi: 'Beliau singgah di rumah Abu Ayyub al-Anshari, lalu mempersaudarakan Muhajirin dan Anshar.', bab: 'Bab 47 di aplikasi', c: [-12.7, -197.5], v: 6, pusat: 'madinah', serta: [{ k: 'quba', nama: 'Quba’' }] }
+  { k: 'madinah', pendek: 'Madinah', tempat: 'Madinah', ar: 'الْمَدِينَةُ', waktu: 'Akhir perjalanan hijrah', isi: 'Beliau singgah di rumah Abu Ayyub al-Anshari, lalu mempersaudarakan Muhajirin dan Anshar.', bab: 'Bab 47 di aplikasi', c: [-12.7, -199.55], v: 7.9, pusat: 'madinah', serta: [{ k: 'quba', nama: 'Quba’' }] }
 ];
 
 /* ------------------------------------------------ dua belas kitab */

@@ -1,0 +1,46 @@
+/* Membuat situs tetap terbuka saat internet putus.
+   Halaman selalu diambil dari internet lebih dulu, jadi pembaruan langsung terlihat.
+   Simpanan di perangkat hanya dipakai bila sambungan putus atau sangat lambat.
+   Berkas ini disusun oleh sumber/bangun.js. */
+var VERSI = "VERSI", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
+var DAFTAR = ["DAFTAR"];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(INTI).then(function (c) { return c.addAll(DAFTAR); }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (n) {
+    return Promise.all(n.filter(function (x) { return x !== INTI && x !== BUKA; }).map(function (x) { return caches.delete(x); }));
+  }).then(function () { return caches.open(BUKA); }).then(function (c) {
+    return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { var v = new URL(r.url).searchParams.get('v'); return v && v !== VERSI; }).map(function (r) { return c.delete(r); })); });
+  }).then(function () { return self.clients.claim(); }));
+});
+
+/* memperpanjang hidup peristiwa; diabaikan bila jawabannya sudah telanjur dikirim dari simpanan */
+function tunggu(e, janji) { try { e.waitUntil(janji); } catch (galat) {} }
+function simpan(kunci, jawab) { return caches.open(BUKA).then(function (c) { return c.put(kunci, jawab); }).catch(function () {}); }
+
+self.addEventListener('fetch', function (e) {
+  var r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== self.location.origin || r.headers.has('range')) return;
+
+  if (r.mode === 'navigate') {
+    /* alamat pendek menuju aplikasi di Google: tidak ada gunanya disimpan */
+    if (/^\/(tashrif|sirah|aqidah)(\/|$)/.test(u.pathname)) { e.respondWith(fetch(r).catch(function () { return caches.match('/luring/'); })); return; }
+    var kunci = u.origin + u.pathname, ada = function () { return caches.open(BUKA).then(function (c) { return c.match(kunci); }).then(function (j) { return j || caches.match(kunci); }); };
+    var jaringan = fetch(r).then(function (j) { if (j.ok && !j.redirected) tunggu(e, simpan(kunci, j.clone())); return j; });
+    var lambat = new Promise(function (ok) { setTimeout(function () { ada().then(function (j) { if (j) ok(j); }); }, 5000); });
+    e.respondWith(Promise.race([jaringan, lambat]).catch(function () { return ada().then(function (j) { return j || caches.match('/luring/'); }); }));
+    return;
+  }
+
+  /* gaya, skrip, dan huruf punya nomor versi: simpanannya selalu benar. Gambar dipakai dari simpanan sambil diperbarui. */
+  e.respondWith(caches.match(r).then(function (lama) {
+    var tetap = u.searchParams.has('v') || /\.woff2$/.test(u.pathname);
+    if (lama && tetap) return lama;
+    var baru = fetch(r).then(function (j) { if (j.status === 200) tunggu(e, simpan(r, j.clone())); return j; });
+    if (!lama) return baru;
+    tunggu(e, baru.catch(function () {})); return lama;
+  }));
+});
