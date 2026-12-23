@@ -1,852 +1,287 @@
 <!doctype html>
-<html lang="id" class="no-js">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hizbullah Afdhal, S.Pd. — Guru Shorof dan Sirah Nabawiyah</title>
-<meta name="description" content="Halaman pribadi Hizbullah Afdhal: guru Shorof dan Sirah Nabawiyah di Ma'had Urwah Bin Zubair Maros, pengembang media dan sistem pembelajaran sekolah.">
-<meta name="theme-color" content="#0E1B19" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F1EADB" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.replace('no-js','js');</script>
-<style>
-  @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-
-  :root {
-    color-scheme: dark;
-    --bg: #0E1B19;
-    --bg-2: #15281F;
-    --text: #EFE7D6;
-    --muted: #B5AD9A;
-    --gold: #D9AE57;
-    --gold-hi: #F3D58E;
-    --teal: #2F7A6E;
-    --copper: #A5672F;
-    --glass: rgba(255, 246, 226, .05);
-    --glass-hi: rgba(255, 246, 226, .1);
-    --glass-brd: rgba(243, 213, 142, .17);
-    --shadow: 0 28px 60px -30px rgba(0, 0, 0, .8);
-    --particle: 243, 213, 142;
-    --pattern-op: .07;
-    --blob-op: .5;
-    --btn-a: #F3D58E;
-    --btn-b: #C9973F;
-    --btn-ink: #22180A;
-    --serif: "Alegreya", Georgia, "Times New Roman", serif;
-    --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
-    --arabic: "Amiri", "Traditional Arabic", "Times New Roman", serif;
-    --r-lg: 30px;
-    --r: 22px;
-    --ease: cubic-bezier(.2, .7, .2, 1);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
-      --bg: #F1EADB;
-      --bg-2: #E6DCC6;
-      --text: #1E2A26;
-      --muted: #56605A;
-      --gold: #9A6E1C;
-      --gold-hi: #B9852A;
-      --teal: #2F7A6E;
-      --copper: #9A5B26;
-      --glass: rgba(255, 255, 255, .42);
-      --glass-hi: rgba(255, 255, 255, .7);
-      --glass-brd: rgba(154, 110, 28, .22);
-      --shadow: 0 28px 50px -30px rgba(80, 55, 15, .4);
-      --particle: 154, 110, 28;
-      --pattern-op: .09;
-      --blob-op: .32;
-      --btn-a: #B07B22;
-      --btn-b: #7E5713;
-      --btn-ink: #FFFFFF;
-    }
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px)); }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 1.125rem;
-    line-height: 1.6;
-    overflow-x: hidden;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  body.locked { overflow: hidden; }
-  a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: .2em; text-decoration-thickness: 1.5px; overflow-wrap: anywhere; }
-  a:hover { color: var(--gold-hi); }
-  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 6px; }
-  [lang="ar"] { font-family: var(--arabic); }
-  p { margin: 0 0 1rem; }
-
-  .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
-
-  /* ---------- Latar: aurora, pola geometris, partikel ---------- */
-  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .bg-shift { position: absolute; inset: -10% 0; transform: translate3d(0, calc(var(--sy, 0) * -0.06px), 0); }
-  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: var(--blob-op); will-change: transform; }
-  .b1 { width: 48vmax; height: 48vmax; top: -14vmax; left: -12vmax; background: radial-gradient(circle, var(--teal), transparent 65%); animation: drift1 26s ease-in-out infinite alternate; }
-  .b2 { width: 40vmax; height: 40vmax; top: 18vh; right: -14vmax; background: radial-gradient(circle, var(--gold), transparent 62%); animation: drift2 30s ease-in-out infinite alternate; opacity: calc(var(--blob-op) * .7); }
-  .b3 { width: 44vmax; height: 44vmax; bottom: -20vmax; left: 20vw; background: radial-gradient(circle, var(--copper), transparent 64%); animation: drift3 34s ease-in-out infinite alternate; opacity: calc(var(--blob-op) * .75); }
-  @keyframes drift1 { to { transform: translate(12vw, 10vh) scale(1.12); } }
-  @keyframes drift2 { to { transform: translate(-14vw, 16vh) scale(.92); } }
-  @keyframes drift3 { to { transform: translate(-10vw, -14vh) scale(1.08); } }
-  .pattern {
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9AE57' stroke-width='1'%3E%3Cpath d='M35 35h50v50H35z'/%3E%3Cpath d='M60 24.6 95.4 60 60 95.4 24.6 60z'/%3E%3Ccircle cx='60' cy='60' r='13'/%3E%3Cpath d='M0 60h24.6M95.4 60H120M60 0v24.6M60 95.4V120'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 120px 120px;
-    opacity: var(--pattern-op);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
-  }
-  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .page { position: relative; z-index: 1; }
-
-  /* ---------- Kaca ---------- */
-  .glass {
-    background: linear-gradient(150deg, var(--glass-hi), var(--glass) 60%);
-    border: 1px solid var(--glass-brd);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-            backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .08);
-  }
-
-  /* ---------- Intro ---------- */
-  #intro {
-    position: fixed; inset: 0; z-index: 100;
-    display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 45%, var(--bg-2), var(--bg) 70%);
-    cursor: pointer;
-  }
-  .js #intro { display: grid; }
-  .no-js #intro { display: none; }
-  .intro-stage { position: relative; display: grid; place-items: center; width: min(78vmin, 480px); aspect-ratio: 1; }
-  .intro-stage > * { grid-area: 1 / 1; }
-  .star { width: 100%; height: 100%; animation: spin-slow 16s linear infinite; }
-  .star path { fill: none; stroke: var(--gold); stroke-width: .9; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s cubic-bezier(.6, .1, .2, 1) forwards; }
-  .star path:nth-child(2) { animation-delay: .15s; }
-  .star path:nth-child(3) { animation-delay: .3s; stroke: var(--gold-hi); }
-  .star path:nth-child(4) { animation-delay: .45s; opacity: .5; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes spin-slow { to { transform: rotate(360deg); } }
-  .intro-ar { display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .38em; padding-inline: 1rem; font-size: clamp(2.5rem, 10vw, 4.6rem); line-height: 1.55; color: var(--text); text-shadow: 0 0 40px rgba(var(--particle), .35); }
-  .intro-ar span { opacity: 0; filter: blur(10px); transform: scale(1.12); animation: ink .9s var(--ease) forwards; }
-  .intro-ar span:nth-child(1) { animation-delay: .6s; }
-  .intro-ar span:nth-child(2) { animation-delay: .9s; color: var(--gold-hi); }
-  .intro-ar span:nth-child(3) { animation-delay: 1.2s; }
-  .intro-name { position: absolute; top: calc(100% - 3rem); font-family: var(--serif); font-size: 1.15rem; letter-spacing: .04em; color: var(--muted); opacity: 0; animation: rise .7s var(--ease) 1.85s forwards; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-  @keyframes ink { to { opacity: 1; filter: none; transform: none; } }
-  .skip {
-    position: absolute; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-    font: 500 .95rem var(--sans); color: var(--muted);
-    padding: .45rem 1rem; border-radius: 999px; cursor: pointer;
-  }
-  .skip:hover { color: var(--text); }
-  #intro.leaving { animation: intro-out .9s var(--ease) forwards; pointer-events: none; }
-  @keyframes intro-out { to { opacity: 0; transform: scale(1.08); filter: blur(10px); visibility: hidden; } }
-
-  /* ---------- Bilah atas ---------- */
-  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--teal), var(--gold-hi)); }
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    padding: calc(.6rem + env(safe-area-inset-top, 0px)) 0 0;
-    transform: translateY(-120%); transition: transform .5s var(--ease);
-  }
-  .nav.show { transform: none; }
-  .nav-in { display: flex; align-items: center; gap: 1rem; padding: .45rem .5rem .45rem 1.1rem; border-radius: 999px; }
-  .brand { display: flex; align-items: baseline; gap: .55rem; text-decoration: none; white-space: nowrap; font-family: var(--serif); font-weight: 700; }
-  .brand [lang="ar"] { color: var(--gold-hi); font-size: 1.35rem; line-height: 1; }
-  .nav-links { display: flex; gap: .25rem; margin: 0 0 0 auto; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { display: block; padding: .4rem .85rem; border-radius: 999px; text-decoration: none; font-size: .95rem; color: var(--muted); white-space: nowrap; transition: color .25s, background .25s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a.on { color: var(--btn-ink); background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); }
-  @media (max-width: 40rem) { .brand span:not([lang]) { display: none; } }
-
-  /* ---------- Hero ---------- */
-  .hero { min-height: min(100svh, 58rem); display: grid; align-items: center; padding-block: calc(4rem + env(safe-area-inset-top, 0px)) 5rem; position: relative; }
-  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 56rem) { .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 4rem; } }
-  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.015em; margin: 0 0 1rem; }
-  h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
-  h1 .line > span { display: inline-block; }
-  .role { font-family: var(--serif); font-weight: 500; font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: var(--gold-hi); margin: 0 0 1.25rem; }
-  .lede { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0; }
-  .jump { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-  .jump a { display: inline-block; padding: .45rem 1rem; border-radius: 999px; text-decoration: none; font-size: 1rem; transition: transform .3s var(--ease), border-color .3s, color .3s; }
-  .jump a:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--gold-hi); }
-
-  .word-wrap { transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -12px), 0); transition: transform .2s linear; }
-  @media (max-width: 55.99rem) { .word-wrap { order: -1; } }
-  .word { margin: 0; padding: clamp(1.5rem, 4vw, 2.4rem); border-radius: var(--r-lg); position: relative; animation: float 7s ease-in-out infinite; }
-  @keyframes float { 50% { translate: 0 -8px; } }
-  .word { padding: clamp(2.6rem, 6vw, 3.6rem) clamp(1.6rem, 4vw, 2.6rem) clamp(2.2rem, 5vw, 3rem); text-align: center; }
-  .word .ar {
-    margin: 0; text-wrap: balance;
-    font-size: clamp(3.3rem, 8.2vw, 5.3rem); line-height: 1.55;
-    background: linear-gradient(110deg, var(--gold) 20%, var(--gold-hi) 40%, var(--text) 50%, var(--gold-hi) 60%, var(--gold) 80%);
-    background-size: 250% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmer 7s linear infinite;
-  }
-  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
-
-  /* Hiasan: sudut, garis ornamen, deret bintang */
-  .corner { position: absolute; width: clamp(2.2rem, 5vw, 3rem); height: clamp(2.2rem, 5vw, 3rem); color: var(--gold); opacity: .85; pointer-events: none; }
-  .c-tl { top: .9rem; left: .9rem; }
-  .c-tr { top: .9rem; right: .9rem; transform: scaleX(-1); }
-  .c-bl { bottom: .9rem; left: .9rem; transform: scaleY(-1); }
-  .c-br { bottom: .9rem; right: .9rem; transform: scale(-1, -1); }
-  .orn { display: block; width: min(100%, 22rem); height: auto; margin: .6rem auto 0; color: var(--gold); overflow: visible; }
-  .orn .ln { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
-  .js .orn .ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .js body.ready .orn .ln { animation: draw 1.4s cubic-bezier(.6, .1, .2, 1) .9s forwards; }
-  .orn-star { transform-box: fill-box; transform-origin: center; animation: spin-slow 14s linear infinite; }
-  .orn-star .o { fill: none; stroke: var(--gold-hi); stroke-width: 1.2; }
-  .orn-star circle { fill: var(--gold-hi); }
-  .orn .dot { fill: currentColor; animation: twinkle 3s ease-in-out infinite; }
-  .orn .dot:nth-of-type(2n) { animation-delay: 1.5s; }
-  @keyframes twinkle { 50% { opacity: .35; } }
-  .band { display: flex; justify-content: center; gap: .7rem; margin: 1.1rem 0 0; padding: 0; list-style: none; color: var(--gold); }
-  .band svg { width: .95rem; height: .95rem; display: block; animation: wave 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * .18s); opacity: .45; }
-  @keyframes wave { 0%, 60%, 100% { opacity: .45; transform: none; } 25% { opacity: 1; transform: translateY(-4px) rotate(45deg); color: var(--gold-hi); } }
-
-  .cue { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; width: 26px; height: 42px; border: 1.5px solid var(--glass-brd); border-radius: 14px; }
-  .cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold-hi); animation: wheel 1.8s ease-in-out infinite; }
-  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-  @media (max-height: 40rem) { .cue { display: none; } }
-
-  /* Masuknya isi hero setelah intro */
-  .js .enter { opacity: 0; transform: translateY(22px); filter: blur(6px); }
-  .js h1 .line > span { transform: translateY(110%); }
-  .js body.ready .enter { opacity: 1; transform: none; filter: none; transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
-  .js body.ready h1 .line > span { transform: none; transition: transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
-
-  /* ---------- Bagian ---------- */
-  section { padding-block: clamp(3.5rem, 8vw, 6rem); }
-  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 2rem; }
-  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 0; display: flex; align-items: center; gap: .7rem; }
-  h2 svg { width: .8em; height: .8em; flex: none; color: var(--gold); }
-  .note { color: var(--muted); font-size: 1rem; margin: 0; max-width: 28rem; }
-  h3 { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; line-height: 1.25; margin: 0 0 .35rem; }
-  .meta { color: var(--gold-hi); font-size: 1rem; margin: 0 0 .75rem; }
-
-  .grid { display: grid; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-  @media (min-width: 44rem) { .g2 { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 60rem) { .g3 { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 60rem) {
-    .g-sys { grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; }
-    .g-sys > :first-child { grid-row: span 2; }
-  }
-  .grid > li { display: flex; }
-
-  .card {
-    position: relative; overflow: hidden; isolation: isolate;
-    flex: 1; padding: clamp(1.4rem, 3vw, 2rem);
-    border-radius: var(--r);
-    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .5s var(--ease), border-color .3s;
-  }
-  .card:hover { border-color: rgba(var(--particle), .35); }
-  .card::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -30%), rgba(var(--particle), .16), transparent 50%);
-    opacity: 0; transition: opacity .4s;
-  }
-  .card:hover::before { opacity: 1; }
-  .card p:last-child { margin-bottom: 0; }
-
-  .wm { position: absolute; z-index: -1; inset-inline-end: -.05em; bottom: -.45em; font-family: var(--arabic); font-size: clamp(7rem, 16vw, 10rem); line-height: 1; color: var(--gold); opacity: .08; pointer-events: none; transition: opacity .5s, transform .8s var(--ease); }
-  .card:hover .wm { opacity: .14; transform: translateY(-6px); }
-
-  .glow::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
-    background: conic-gradient(from var(--ang), transparent 0 55%, var(--gold-hi) 72%, var(--teal) 82%, transparent 92%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    animation: spin-border 7s linear infinite;
-  }
-  @keyframes spin-border { to { --ang: 360deg; } }
-
-  .badge { display: inline-block; vertical-align: middle; margin-inline-start: .4rem; padding: .05rem .6rem; border-radius: 999px; font: 500 .8rem var(--sans); color: var(--gold-hi); border: 1px solid var(--gold); background: rgba(var(--particle), .08); }
-
-  .points { margin: 0 0 1.1rem; padding: 0; list-style: none; display: grid; gap: .45rem; }
-  .points li { position: relative; padding-inline-start: 1.5rem; }
-  .points li::before { content: ""; position: absolute; inset-inline-start: .1rem; top: .58em; width: .55rem; height: .55rem; background: var(--gold); transform: rotate(45deg); border-radius: 1px; box-shadow: 0 0 10px rgba(var(--particle), .5); }
-
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0 0 1.25rem; padding: 0; }
-  .tags li { font-size: .85rem; padding: .15rem .7rem; border-radius: 999px; border: 1px solid var(--glass-brd); background: var(--glass); color: var(--muted); }
-
-  .btn {
-    position: relative; overflow: hidden;
-    display: inline-flex; align-items: center; gap: .55rem;
-    padding: .75rem 1.25rem; border-radius: 999px; border: 0;
-    background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
-    color: var(--btn-ink); font: 700 1rem var(--sans); text-decoration: none; cursor: pointer;
-    box-shadow: 0 12px 26px -14px rgba(var(--particle), .9);
-    transition: transform .3s var(--ease), box-shadow .3s;
-  }
-  .btn:hover { color: var(--btn-ink); transform: translateY(-2px); box-shadow: 0 18px 34px -14px rgba(var(--particle), 1); }
-  .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); transition: left .7s var(--ease); }
-  .btn:hover::after { left: 130%; }
-  .btn svg { width: 1.05em; height: 1.05em; flex: none; }
-  .btn.ghost { background: var(--glass); color: var(--text); border: 1px solid var(--glass-brd); box-shadow: none; }
-  .btn.ghost:hover { color: var(--gold-hi); border-color: var(--gold); }
-  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .25rem; }
-
-  .contact { padding: clamp(1.75rem, 5vw, 3rem); border-radius: var(--r-lg); text-align: center; }
-  .contact p { color: var(--muted); max-width: 34rem; margin-inline: auto; }
-  .mail { display: inline-block; margin: .25rem 0 1.5rem; font-family: var(--serif); font-size: clamp(1.2rem, 3.6vw, 1.9rem); text-decoration: none; color: var(--text); }
-  .contact .actions { justify-content: center; }
-
-  footer { padding-block: 1rem 3rem; color: var(--muted); font-size: .95rem; text-align: center; }
-
-  /* Muncul saat digulir */
-  .js .reveal { opacity: 0; transform: translateY(30px) scale(.98); }
-  .js .reveal.in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
-
-  .to-top { position: fixed; right: 1.1rem; bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; color: var(--gold-hi); cursor: pointer; opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none; transition: opacity .35s, transform .35s var(--ease); }
-  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-  .to-top svg { width: 1.2rem; height: 1.2rem; }
-
-  .toast { position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); z-index: 70; translate: -50% 0; padding: .65rem 1.2rem; border-radius: 999px; font-size: 1rem; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); }
-  .toast.show { opacity: 1; transform: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-    .word-wrap { transform: none; }
-  }
-</style>
+<title>Hizbullah Afdhal, S.Pd. | Guru Shorof dan Sirah</title>
+<meta name="description" content="Hizbullah Afdhal, guru Shorof dan Sirah di Ma’had Urwah Bin Zubair, Maros. Membuat aplikasi belajar dan sistem sekolah untuk santri dan guru.">
+<link rel="canonical" href="https://hizbullahafdhal.my.id/">
+<meta name="theme-color" content="#1b1209">
+<meta name="situs-versi" content="91c3e219">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Hizbullah Afdhal">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Hizbullah Afdhal, S.Pd.">
+<meta property="og:description" content="Guru Shorof dan Sirah di Maros, Sulawesi Selatan. Satu akar, banyak bentuk: aplikasi belajar untuk santri dan sistem untuk sekolah.">
+<meta property="og:url" content="https://hizbullahafdhal.my.id/">
+<meta property="og:image" content="https://hizbullahafdhal.my.id/aset/og/beranda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kata Arab afdhalu dengan huruf akar berwarna emas dan nama Hizbullah Afdhal">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/aset/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/aset/ikon-180.png">
+<link rel="preload" href="/aset/font/alegreya-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/aset/gaya.css?v=91c3e219">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hizbullah Afdhal","honorificSuffix":"S.Pd.","jobTitle":"Guru Shorof dan Sirah Nabawiyah","url":"https://hizbullahafdhal.my.id/","email":"mailto:hizbullahafdhal@urwahbinzubair.sch.id","worksFor":{"@type":"EducationalOrganization","name":"Ma’had Urwah Bin Zubair","address":{"@type":"PostalAddress","addressLocality":"Maros","addressRegion":"Sulawesi Selatan","addressCountry":"ID"}},"knowsAbout":["Shorof","Sirah Nabawiyah","Media pembelajaran","Google Apps Script"]}</script>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="corner" viewBox="0 0 40 40">
-    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-      <path d="M3 37V13A10 10 0 0 1 13 3h24"/>
-      <path d="M9 30V17a8 8 0 0 1 8-8h13" opacity=".55"/>
-      <path d="M3 13c5 0 8 3 8 8" opacity=".55"/>
-    </g>
-    <path d="M17 17l3-3 3 3-3 3z" fill="currentColor"/>
-  </symbol>
-  <symbol id="khatam" viewBox="0 0 20 20">
-    <path fill="currentColor" d="M10 0l2.9 4.1L17.1 2.9 15.9 7.1 20 10l-4.1 2.9 1.2 4.2-4.2-1.2L10 20l-2.9-4.1-4.2 1.2 1.2-4.2L0 10l4.1-2.9L2.9 2.9l4.2 1.2z"/>
-  </symbol>
-</svg>
-
-<!-- Intro: nama dalam tulisan Arab muncul kata demi kata -->
-<div id="intro" role="presentation">
-  <div class="intro-stage">
-    <svg class="star" viewBox="0 0 200 200" aria-hidden="true">
-      <path pathLength="1" d="M45 45H155V155H45Z"/>
-      <path pathLength="1" d="M100 22.2 177.8 100 100 177.8 22.2 100Z"/>
-      <path pathLength="1" d="M130 100A30 30 0 1 1 70 100 30 30 0 1 1 130 100"/>
-      <path pathLength="1" d="M188 100A88 88 0 1 1 12 100 88 88 0 1 1 188 100"/>
-    </svg>
-    <div class="intro-ar" lang="ar" dir="rtl" aria-hidden="true"><span>حِزْبُ</span><span>اللهِ</span><span>أَفْضَلُ</span></div>
-    <div class="intro-name">Hizbullah Afdhal</div>
-  </div>
-  <button class="skip glass" type="button">Lewati</button>
-</div>
-
-<div class="progress" aria-hidden="true"></div>
-
-<div class="bg" aria-hidden="true">
-  <div class="bg-shift">
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-  </div>
-  <div class="pattern"></div>
-</div>
-<canvas id="fx" aria-hidden="true"></canvas>
-
-<nav class="nav" aria-label="Navigasi">
-  <div class="wrap">
-    <div class="nav-in glass">
-      <a class="brand" href="#top"><span lang="ar" dir="rtl">حزب الله أفضل</span><span>Hizbullah Afdhal</span></a>
-      <ul class="nav-links">
-        <li><a href="#mengajar">Mengajar</a></li>
-        <li><a href="#karya">Media</a></li>
-        <li><a href="#android">Android</a></li>
-        <li><a href="#sistem">Sistem</a></li>
-        <li><a href="#mutu">Mutu</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<div class="page">
-
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>
-        <span class="line"><span style="--d:150">Hizbullah</span></span>
-        <span class="line"><span style="--d:300">Afdhal, S.Pd.</span></span>
-      </h1>
-      <p class="role enter" style="--d:500">Guru Shorof dan Sirah Nabawiyah</p>
-      <p class="lede enter" style="--d:650">Mengajar di Ma’had Urwah Bin Zubair, Maros, Sulawesi Selatan, dan memegang tugas di bidang kurikulum. Di sela mengajar, saya membuat media pembelajaran untuk santri dan sistem kerja digital untuk sekolah.</p>
-      <ul class="jump enter" style="--d:800" aria-label="Menu halaman">
-        <li><a class="glass" href="#mengajar">Mengajar</a></li>
-        <li><a class="glass" href="#karya">Media pembelajaran</a></li>
-        <li><a class="glass" href="#android">Aplikasi Android</a></li>
-        <li><a class="glass" href="#sistem">Sistem sekolah</a></li>
-        <li><a class="glass" href="#mutu">Kurikulum &amp; mutu</a></li>
-        <li><a class="glass" href="#kontak">Kontak</a></li>
-      </ul>
-    </div>
-
-    <div class="word-wrap enter" style="--d:350">
-      <figure class="word glass glow">
-        <svg class="corner c-tl" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="corner c-tr" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="corner c-bl" aria-hidden="true"><use href="#corner"/></svg>
-        <svg class="corner c-br" aria-hidden="true"><use href="#corner"/></svg>
-        <p class="ar" lang="ar" dir="rtl">حِزْبُ اللهِ أَفْضَلُ</p>
-        <svg class="orn" viewBox="0 0 320 40" aria-hidden="true">
-          <path class="ln" pathLength="1" d="M146 20H22"/>
-          <path class="ln" pathLength="1" d="M174 20H298"/>
-          <path class="ln" pathLength="1" d="M22 20c-7 0-11-4-11-9 0-4 3-7 6-7s5 2 5 5"/>
-          <path class="ln" pathLength="1" d="M22 20c-7 0-11 4-11 9 0 4 3 7 6 7s5-2 5-5"/>
-          <path class="ln" pathLength="1" d="M298 20c7 0 11-4 11-9 0-4-3-7-6-7s-5 2-5 5"/>
-          <path class="ln" pathLength="1" d="M298 20c7 0 11 4 11 9 0 4-3 7-6 7s-5-2-5-5"/>
-          <path class="dot" d="M100 20l5-5 5 5-5 5z"/>
-          <path class="dot" d="M210 20l5-5 5 5-5 5z"/>
-          <circle class="dot" cx="64" cy="20" r="2.2"/>
-          <circle class="dot" cx="256" cy="20" r="2.2"/>
-          <g class="orn-star">
-            <rect class="o" x="151" y="11" width="18" height="18"/>
-            <rect class="o" x="151" y="11" width="18" height="18" transform="rotate(45 160 20)"/>
-            <circle cx="160" cy="20" r="3.4"/>
-          </g>
-        </svg>
-        <ul class="band" aria-hidden="true">
-          <li><svg style="--k:0"><use href="#khatam"/></svg></li>
-          <li><svg style="--k:1"><use href="#khatam"/></svg></li>
-          <li><svg style="--k:2"><use href="#khatam"/></svg></li>
-          <li><svg style="--k:3"><use href="#khatam"/></svg></li>
-          <li><svg style="--k:4"><use href="#khatam"/></svg></li>
-          <li><svg style="--k:5"><use href="#khatam"/></svg></li>
-          <li><svg style="--k:6"><use href="#khatam"/></svg></li>
-        </ul>
-      </figure>
-    </div>
-  </div>
-  <div class="cue" aria-hidden="true"></div>
+<body id="atas">
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="bar">
+  <a class="merek" href="#atas"><span>Hizbullah Afdhal</span><span lang="ar" aria-hidden="true">حزب الله أفضل</span></a>
+  <nav aria-label="Navigasi utama"><ul><li><a href="#shorof">Shorof</a></li><li><a href="#sirah">Sirah</a></li><li><a href="#aqidah">Aqidah</a></li><li><a href="#nafas">NAFAS</a></li><li><a href="#sistem">Sistem</a></li><li><a href="#semua">Semua karya</a></li><li><a href="#kontak">Kontak</a></li></ul></nav>
+  <button class="tombol-menu" type="button" aria-haspopup="dialog">Menu</button>
+  <span class="maju" aria-hidden="true"></span>
 </header>
+<dialog class="menu" aria-label="Menu"><div class="dalam"><div class="atas"><button class="tutup" type="button">Tutup</button></div><ul><li><a href="#shorof"><span>Shorof</span><svg class="aksara " style="--l:0.986" viewBox="49 -1230 2543 1743" role="img" aria-label="تَصْرِيفٌ"><g transform="translate(435 0)"><path class="h" style="--d:4" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M785 -282Q849 -376 892 -337Q946 -288 928 -182Q925 -164 917 -144Q909 -123 897 -100Q916 -93 943 -90Q970 -87 1006 -90Q1015 -91 1021 -86Q1030 -80 1030 -60Q1030 -2 1006 0Q899 8 832 -25Q771 16 673 46Q459 110 271 85Q173 71 118 32Q63 -8 63 -70Q63 -102 78 -142Q94 -181 123 -229Q128 -235 133 -235Q141 -235 143 -230Q146 -224 142 -217Q102 -147 119 -114Q176 -9 375 -12Q607 -16 753 -73Q717 -100 729 -158Q741 -218 785 -282ZM840 -249Q799 -254 771 -173Q773 -165 778 -157Q784 -149 791 -142Q804 -129 819 -124Q833 -119 856 -131Q880 -143 887 -156Q884 -245 840 -249ZM668 -547Q670 -550 676 -549Q716 -535 747 -507Q751 -503 748 -499L701 -423Q698 -418 691 -424Q687 -427 670 -438Q653 -449 621 -468Q616 -471 619 -474Z"/></g><g transform="translate(1005 0)"><path class="a" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM149 113Q151 110 157 111Q177 118 194 128Q212 138 228 152Q232 156 229 161L181 237Q179 240 172 235Q169 232 155 224Q141 215 115 200L77 259Q74 264 67 258Q63 255 46 244Q29 233 -3 214Q-7 211 -4 208L45 135Q47 132 53 133Q70 138 85 146Q100 155 113 166Z"/></g><g transform="translate(1285 0)"><path class="h" style="--d:2" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(1317 0)"><path class="r2" d="M555 0Q522 0 502 -11Q492 -16 484 -25Q477 -34 470 -45Q383 -34 324 -11Q309 -5 309 12Q306 79 287 123Q271 160 248 194Q226 228 197 258Q141 317 94 317Q49 317 -5 296Q-32 285 -50 276Q-68 266 -78 259Q-86 253 -83 245Q-80 237 -69 242Q-28 258 -2 259Q12 260 30 259Q47 258 68 255Q108 249 176 195Q244 141 277 65Q279 62 277 59Q267 18 247 -7Q237 -18 265 -81Q271 -93 284 -97Q337 -114 387 -128Q437 -142 486 -152Q499 -155 502 -144Q505 -122 516 -108Q527 -95 555 -90Q569 -87 573 -65Q577 -43 571 -21Q565 0 555 0Z"/></g><g transform="translate(1822 0)"><path class="h" style="--d:1" d="M117 -984Q157 -1057 220 -1009Q261 -977 264 -934Q267 -880 231 -854Q204 -836 166 -839Q86 -845 101 -939Q103 -952 108 -963Q112 -974 117 -984ZM223 -909Q252 -917 222 -947Q200 -969 169 -969Q132 -970 130 -937Q130 -915 146 -909Q181 -897 223 -909Z"/></g><g transform="translate(1870 0)"><path class="r1" d="M285 -26Q189 5 36 1Q35 4 32 10Q29 16 26 26Q23 36 20 43Q17 50 15 55Q11 65 1 62Q-8 59 -8 45Q-8 29 -4 16Q-2 8 -1 4Q0 0 0 0Q-21 -9 -27 -31Q-33 -54 -26 -73Q-18 -93 0 -90Q15 -88 25 -88Q35 -87 41 -88Q150 -230 260 -300Q310 -332 340 -329Q389 -324 437 -285Q462 -265 459 -235Q456 -205 435 -157Q425 -133 416 -118Q406 -103 399 -96Q460 -86 510 -90Q523 -91 529 -73Q539 -39 523 -12Q514 0 510 0Q402 9 285 -26ZM388 -182Q361 -200 324 -212Q288 -224 265 -216Q216 -200 170 -168Q125 -135 82 -84Q121 -86 166 -94Q210 -101 259 -115Q359 -144 389 -172Q394 -177 388 -182Z"/></g><g transform="translate(2168 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(2380 0)"><path class="a" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM117 -471Q119 -474 125 -473Q145 -466 162 -456Q180 -446 196 -432Q200 -428 197 -423L149 -347Q147 -344 140 -349Q137 -352 123 -360Q109 -369 83 -384L45 -325Q42 -320 35 -326Q31 -329 14 -340Q-3 -351 -35 -370Q-39 -373 -36 -376L13 -449Q15 -452 21 -451Q38 -446 53 -438Q68 -429 81 -418Z"/></g></svg></a></li><li><a href="#sirah"><span>Sirah</span><svg class="aksara " style="--l:0.539" viewBox="46 -1230 1391 1743" role="img" aria-label="سِيرَةٌ"><g transform="translate(-69 0)"><path class="h" style="--d:3" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="a" d="M158 -326Q174 -337 199 -323Q263 -286 290 -227Q317 -169 303 -106Q290 -46 252 -11Q214 24 165 24Q97 26 75 -24Q53 -73 74 -153Q95 -234 151 -299Q153 -301 153 -312Q153 -324 158 -326ZM253 -111Q265 -120 248 -141Q201 -199 159 -197Q138 -197 123 -168Q108 -139 112 -123Q121 -86 170 -86Q221 -86 253 -111ZM214 -613Q216 -616 222 -615Q242 -608 260 -598Q277 -588 293 -574Q297 -570 294 -565L246 -489Q244 -486 237 -491Q234 -494 220 -502Q206 -511 180 -526L142 -467Q139 -462 132 -468Q128 -471 111 -482Q94 -493 62 -512Q58 -515 61 -518L110 -591Q112 -594 118 -593Q135 -588 150 -580Q165 -571 178 -560Z"/></g><g transform="translate(271 0)"><path class="h" style="--d:2" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(369 0)"><path class="r3" d="M-75 148Q-82 144 -83 139Q-84 135 -80 131Q-77 128 -70 130Q26 158 101 129Q230 78 288 -26Q289 -28 290 -29Q290 -30 290 -31Q290 -68 239 -131Q237 -135 238 -137L267 -239Q271 -253 294 -216Q322 -172 329 -109Q333 -79 320 -15Q307 48 243 121Q180 193 124 199Q23 210 -75 148Z"/></g><g transform="translate(660 0)"><path class="r2" d="M168 -309Q178 -307 179 -293Q180 -286 182 -266Q185 -245 189 -212Q196 -147 211 -122Q226 -96 258 -90Q291 -84 283 -52Q271 0 259 0Q195 0 174 -60Q169 -76 164 -96Q160 -117 158 -143Q156 -169 154 -184Q153 -199 153 -201Q153 -203 152 -202Q151 -202 149 -198Q116 -116 24 -113Q-16 -112 -24 -152Q-30 -186 -18 -201Q-6 -216 6 -208Q17 -200 23 -200Q85 -194 114 -220Q133 -235 155 -300Q158 -311 168 -309ZM168 79Q170 76 176 77Q196 84 214 94Q231 104 247 118Q251 122 248 127L200 203Q198 206 191 201Q188 198 174 190Q160 181 134 166L96 225Q93 230 86 224Q82 221 65 210Q48 199 16 180Q12 177 15 174L64 101Q66 98 72 99Q89 104 104 112Q119 121 132 132Z"/></g><g transform="translate(950 0)"><path class="h" style="--d:0" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(918 0)"><path class="r1" d="M485 -285Q489 -290 496 -279Q504 -267 505 -229Q507 -189 498 -153Q477 -72 446 -71Q373 -68 321 -122Q287 -40 225 -23Q164 -7 100 -75Q48 0 0 0Q-10 0 -18 -44Q-25 -87 0 -90Q98 -101 150 -191Q153 -196 157 -196Q162 -196 165 -192Q170 -185 150 -148Q166 -119 231 -117Q309 -115 350 -252Q352 -259 356 -259Q362 -259 365 -255Q368 -250 367 -245L357 -203Q378 -181 418 -169Q459 -157 465 -172Q471 -186 456 -230Q454 -236 485 -285Z"/></g></svg></a></li><li><a href="#aqidah"><span>Aqidah</span><svg class="aksara " style="--l:0.715" viewBox="46 -1230 1845 1743" role="img" aria-label="عَقِيدَةٌ"><g transform="translate(-69 0)"><path class="h" style="--d:4" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="a" d="M158 -326Q174 -337 199 -323Q263 -286 290 -227Q317 -169 303 -106Q290 -46 252 -11Q214 24 165 24Q97 26 75 -24Q53 -73 74 -153Q95 -234 151 -299Q153 -301 153 -312Q153 -324 158 -326ZM253 -111Q265 -120 248 -141Q201 -199 159 -197Q138 -197 123 -168Q108 -139 112 -123Q121 -86 170 -86Q221 -86 253 -111ZM214 -613Q216 -616 222 -615Q242 -608 260 -598Q277 -588 293 -574Q297 -570 294 -565L246 -489Q244 -486 237 -491Q234 -494 220 -502Q206 -511 180 -526L142 -467Q139 -462 132 -468Q128 -471 111 -482Q94 -493 62 -512Q58 -515 61 -518L110 -591Q112 -594 118 -593Q135 -588 150 -580Q165 -571 178 -560Z"/></g><g transform="translate(330 0)"><path class="h" style="--d:3" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(369 0)"><path class="r3" d="M471 -90Q487 -85 491 -64Q496 -40 490 -20Q484 0 471 0Q406 -4 382 -109Q378 -126 376 -134Q374 -143 374 -143Q371 -151 368 -142Q336 -57 288 -38Q227 -13 120 -20Q37 -26 77 -151Q82 -166 92 -167Q102 -168 106 -154Q115 -125 133 -121Q230 -100 308 -131Q346 -146 359 -187Q360 -193 345 -294Q338 -344 334 -376Q330 -407 328 -418Q325 -440 331 -452Q339 -469 345 -482Q351 -494 354 -502Q357 -510 364 -509Q372 -507 373 -499Q385 -394 398 -310Q412 -227 426 -165Q441 -97 471 -90Z"/></g><g transform="translate(840 0)"><path class="a" d="M244 -90Q262 -85 263 -79Q265 -71 263 -55Q256 0 244 0Q190 0 136 -61Q90 -6 0 0Q-10 0 -13 -15L-21 -57Q-24 -66 -17 -78Q-11 -88 0 -90Q110 -99 148 -156Q153 -164 162 -164Q171 -164 171 -155Q171 -147 173 -143Q206 -98 244 -90ZM168 64Q170 61 176 62Q196 69 214 79Q231 89 247 103Q251 107 248 112L200 188Q198 191 191 186Q188 183 174 174Q160 166 134 151L96 210Q93 215 86 209Q82 206 65 195Q48 184 16 165Q12 162 15 159L64 86Q66 83 72 84Q89 89 104 98Q119 106 132 117Z"/></g><g transform="translate(984 0)"><path class="h" style="--d:1" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(1084 0)"><path class="r2" d="M283 -379Q286 -379 288 -378Q290 -378 292 -377Q316 -362 323 -322Q336 -246 306 -179Q299 -163 290 -147Q281 -131 270 -115Q301 -104 328 -98Q355 -91 378 -90Q388 -90 390 -65Q396 -2 378 0Q298 9 172 -58Q134 -39 77 -20Q17 0 0 0Q-12 0 -18 -22Q-21 -33 -20 -44Q-20 -55 -18 -66Q-13 -89 0 -90Q29 -95 55 -102Q81 -108 106 -116Q99 -160 118 -211Q134 -252 162 -288Q189 -324 230 -355Q262 -379 283 -379ZM238 -273Q190 -278 151 -222Q140 -208 162 -178Q185 -148 213 -148Q242 -148 279 -187Q282 -262 238 -273ZM235 -667Q237 -670 243 -669Q263 -662 280 -652Q298 -642 314 -628Q318 -624 315 -619L267 -543Q265 -540 258 -545Q255 -548 241 -556Q227 -565 201 -580L163 -521Q160 -516 153 -522Q149 -525 132 -536Q115 -547 83 -566Q79 -569 82 -572L131 -645Q133 -648 139 -647Q156 -642 171 -634Q186 -625 199 -614Z"/></g><g transform="translate(1386 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1462 0)"><path class="r1" d="M414 -251 394 -171Q391 -163 376 -157Q347 -147 310 -132Q274 -118 230 -100L0 0Q-23 0 -30 -37Q-37 -74 0 -90Q2 -91 20 -98Q37 -106 69 -119Q23 -157 34 -210Q59 -341 192 -397Q216 -407 257 -386Q299 -364 328 -331Q339 -319 331 -310Q323 -301 311 -306Q253 -330 180 -313Q109 -297 91 -255Q84 -239 113 -213Q141 -188 169 -183Q250 -171 354 -238Q365 -245 375 -251Q385 -257 393 -261Q420 -277 414 -251Z"/></g></svg></a></li><li><a href="#nafas"><span>NAFAS</span><svg class="aksara " style="--l:0.614" viewBox="49 -1230 1584 1594" role="img" aria-label="نَفَسٌ"><g transform="translate(483 0)"><path class="h" style="--d:2" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M941 -183Q944 -194 954 -198Q966 -203 977 -183Q1026 -89 1079 -90Q1109 -91 1101 -34Q1096 0 1079 0Q1005 0 958 -113Q954 -125 949 -112Q924 -31 912 -8Q900 17 875 17Q817 18 767 -28Q714 31 625 20Q623 74 615 116Q607 158 593 189Q574 234 535 264Q417 353 281 350Q112 345 69 209Q57 171 71 100Q85 29 135 -63Q139 -70 144 -70Q151 -70 154 -65Q157 -60 154 -54Q92 62 103 109Q130 225 291 243Q360 251 448 217Q540 182 582 119Q604 41 545 -47Q539 -57 542 -66L565 -149Q571 -168 581 -155Q594 -132 605 -99Q615 -66 711 -80Q760 -88 786 -137Q790 -143 793 -150Q796 -158 799 -166Q805 -183 812 -184Q818 -185 824 -179Q830 -174 828 -166L818 -137Q813 -118 828 -110Q867 -88 909 -99Q922 -102 941 -183Z"/></g><g transform="translate(1028 0)"><path class="h" style="--d:1" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1079 0)"><path class="r2" d="M283 -379Q286 -379 288 -378Q290 -378 292 -377Q316 -362 323 -322Q336 -246 306 -179Q299 -163 290 -147Q281 -131 270 -115Q301 -104 328 -98Q355 -91 378 -90Q388 -90 390 -65Q396 -2 378 0Q298 9 172 -58Q134 -39 77 -20Q17 0 0 0Q-12 0 -18 -22Q-21 -33 -20 -44Q-20 -55 -18 -66Q-13 -89 0 -90Q29 -95 55 -102Q81 -108 106 -116Q99 -160 118 -211Q134 -252 162 -288Q189 -324 230 -355Q262 -379 283 -379ZM238 -273Q190 -278 151 -222Q140 -208 162 -178Q185 -148 213 -148Q242 -148 279 -187Q282 -262 238 -273ZM221 -645Q223 -648 229 -647Q269 -633 300 -605Q304 -601 301 -597L254 -521Q251 -516 244 -522Q240 -525 223 -536Q206 -547 174 -566Q169 -569 172 -572Z"/></g><g transform="translate(1245 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1457 0)"><path class="r1" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM69 -498Q71 -501 77 -500Q117 -486 148 -458Q152 -454 149 -450L102 -374Q99 -369 92 -375Q88 -378 71 -389Q54 -400 22 -419Q17 -422 20 -425Z"/></g></svg></a></li><li><a href="#sistem"><span>Sistem</span><svg class="aksara " style="--l:0.540" viewBox="50 -1230 1392 1760" role="img" aria-label="نِظَامٌ"><g transform="translate(-54 0)"><path class="h" style="--d:3" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M104 -126Q109 -158 118 -190Q126 -221 140 -250Q169 -309 202 -321Q249 -339 316 -282Q334 -267 350 -250Q366 -233 381 -214Q390 -203 389 -193Q382 -150 377 -124Q372 -99 370 -94Q365 -83 353 -86Q188 -125 104 -26Q96 -16 99 -6Q135 126 165 280Q210 512 173 516Q161 517 158 490Q154 442 143 386Q132 330 116 267Q56 37 65 -20Q70 -58 80 -84Q91 -111 104 -126ZM156 -163Q174 -171 196 -176Q218 -182 243 -185Q206 -216 188 -210Q161 -202 156 -163Z"/></g><g transform="translate(452 0)"><path class="a" d="M77 -720Q81 -727 84 -726Q89 -726 92 -705Q110 -550 116 -440Q121 -336 124 -273Q128 -210 129 -188Q136 -96 229 -90Q256 -88 250 -54Q241 0 229 0Q98 0 89 -122Q85 -173 82 -224Q80 -276 78 -328Q75 -432 66 -496Q57 -561 42 -643Q39 -658 45 -668Z"/></g><g transform="translate(654 0)"><path class="h" style="--d:1" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(681 0)"><path class="r2" d="M334 -24Q259 1 142 2Q83 3 48 2Q12 1 0 0Q-8 -2 -15 -23Q-36 -87 0 -90L43 -91L98 -150Q99 -246 91 -362Q83 -478 66 -613Q64 -633 62 -645Q61 -657 59 -661Q55 -675 83 -729Q86 -735 91 -735Q96 -735 99 -728Q120 -674 141 -653Q153 -642 141 -627L124 -605Q119 -599 121 -583Q147 -379 142 -295Q141 -279 136 -250Q131 -220 123 -178Q246 -281 306 -309Q369 -338 399 -328Q446 -315 474 -257Q479 -248 476 -228Q462 -151 408 -103Q446 -93 482 -90Q518 -86 552 -90Q566 -92 570 -72Q579 -33 569 -17Q558 0 552 0Q454 8 334 -24ZM367 -207Q304 -254 192 -177Q164 -158 138 -136Q113 -114 90 -91Q269 -101 404 -169Q394 -187 367 -207ZM326 -547Q328 -550 334 -549Q374 -535 405 -507Q409 -503 406 -499L359 -423Q356 -418 349 -424Q345 -427 328 -438Q311 -449 279 -468Q274 -471 277 -474Z"/></g><g transform="translate(1054 0)"><path class="h" style="--d:0" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(1232 0)"><path class="r1" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM69 -498Q71 -501 77 -500Q117 -486 148 -458Q152 -454 149 -450L102 -374Q99 -369 92 -375Q88 -378 71 -389Q54 -400 22 -419Q17 -422 20 -425Z"/></g></svg></a></li><li><a href="#semua"><span>Semua karya</span><svg class="aksara " style="--l:0.701" viewBox="50 -1230 1808 1743" role="img" aria-label="تَطْبِيقٌ"><g transform="translate(93 0)"><path class="h" style="--d:4" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M487 -216Q550 -209 571 -90H608Q623 -90 627 -68Q629 -57 630 -45Q630 -33 627 -22Q621 0 608 0H569Q568 4 565 18Q562 31 555 55Q541 104 521 130Q442 236 288 255Q202 265 139 230Q88 200 72 146Q44 50 111 -67L140 -116Q144 -123 150 -123Q156 -123 158 -116Q160 -110 157 -105Q138 -74 133 -66Q75 34 126 107Q159 155 244 165Q329 175 415 142Q501 109 534 42Q539 28 530 0Q447 0 412 -30Q378 -60 430 -148Q472 -217 487 -216ZM498 -103Q487 -128 466 -128Q445 -128 451 -115Q462 -92 494 -95Q501 -96 498 -103ZM503 -442Q505 -445 511 -444Q531 -437 548 -427Q566 -417 582 -403Q586 -399 583 -394L535 -318Q533 -315 526 -320Q523 -323 509 -332Q495 -340 469 -355L431 -296Q428 -291 421 -297Q417 -300 400 -311Q383 -322 351 -341Q347 -344 350 -347L399 -420Q401 -423 407 -422Q424 -417 439 -408Q454 -400 467 -389Z"/></g><g transform="translate(607 0)"><path class="a" d="M244 -90Q262 -85 263 -79Q265 -71 263 -55Q256 0 244 0Q190 0 136 -61Q90 -6 0 0Q-10 0 -13 -15L-21 -57Q-24 -66 -17 -78Q-11 -88 0 -90Q110 -99 148 -156Q153 -164 162 -164Q171 -164 171 -155Q171 -147 173 -143Q206 -98 244 -90ZM168 64Q170 61 176 62Q196 69 214 79Q231 89 247 103Q251 107 248 112L200 188Q198 191 191 186Q188 183 174 174Q160 166 134 151L96 210Q93 215 86 209Q82 206 65 195Q48 184 16 165Q12 162 15 159L64 86Q66 83 72 84Q89 89 104 98Q119 106 132 117Z"/></g><g transform="translate(707 0)"><path class="h" style="--d:2" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(851 0)"><path class="r2" d="M244 -90Q262 -85 263 -79Q265 -71 263 -55Q256 0 244 0Q190 0 136 -61Q90 -6 0 0Q-10 0 -13 -15L-21 -57Q-24 -66 -17 -78Q-11 -88 0 -90Q110 -99 148 -156Q153 -164 162 -164Q171 -164 171 -155Q171 -147 173 -143Q206 -98 244 -90ZM111 112Q113 109 119 110Q159 124 190 152Q194 156 191 160L144 236Q141 241 134 235Q130 232 113 221Q96 210 64 191Q59 188 62 185Z"/></g><g transform="translate(1157 0)"><path class="h" style="--d:1" d="M117 -984Q157 -1057 220 -1009Q261 -977 264 -934Q267 -880 231 -854Q204 -836 166 -839Q86 -845 101 -939Q103 -952 108 -963Q112 -974 117 -984ZM223 -909Q252 -917 222 -947Q200 -969 169 -969Q132 -970 130 -937Q130 -915 146 -909Q181 -897 223 -909Z"/></g><g transform="translate(1095 0)"><path class="r1" d="M334 -24Q259 1 142 2Q83 3 48 2Q12 1 0 0Q-8 -2 -15 -23Q-36 -87 0 -90L43 -91L98 -150Q99 -246 91 -362Q83 -478 66 -613Q64 -633 62 -645Q61 -657 59 -661Q55 -675 83 -729Q86 -735 91 -735Q96 -735 99 -728Q120 -674 141 -653Q153 -642 141 -627L124 -605Q119 -599 121 -583Q147 -379 142 -295Q141 -279 136 -250Q131 -220 123 -178Q246 -281 306 -309Q369 -338 399 -328Q446 -315 474 -257Q479 -248 476 -228Q462 -151 408 -103Q446 -93 482 -90Q518 -86 552 -90Q566 -92 570 -72Q579 -33 569 -17Q558 0 552 0Q454 8 334 -24ZM367 -207Q304 -254 192 -177Q164 -158 138 -136Q113 -114 90 -91Q269 -101 404 -169Q394 -187 367 -207Z"/></g><g transform="translate(1434 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1646 0)"><path class="a" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM117 -471Q119 -474 125 -473Q145 -466 162 -456Q180 -446 196 -432Q200 -428 197 -423L149 -347Q147 -344 140 -349Q137 -352 123 -360Q109 -369 83 -384L45 -325Q42 -320 35 -326Q31 -329 14 -340Q-3 -351 -35 -370Q-39 -373 -36 -376L13 -449Q15 -452 21 -451Q38 -446 53 -438Q68 -429 81 -418Z"/></g></svg></a></li><li><a href="#kontak"><span>Kontak</span><svg class="aksara " style="--l:0.854" viewBox="-52 -1230 2204 1574" role="img" aria-label="مُرَاسَلَةٌ"><g transform="translate(-151 0)"><path class="h" style="--d:5" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="a" d="M315 -106Q345 -24 409 -17Q427 -15 432 13Q434 26 434 40Q434 54 430 68Q423 94 412 96Q378 99 349 78Q288 31 257 -109Q239 -23 209 -17Q194 -14 176 -13Q157 -12 134 -13Q88 -15 80 -23Q55 -44 63 -67Q90 -146 104 -161Q124 -184 154 -205Q184 -226 224 -245L218 -285Q217 -295 216 -302Q216 -309 218 -313L238 -360Q246 -379 255 -346Q266 -276 282 -216Q297 -156 315 -106ZM234 -193Q220 -189 204 -183Q188 -177 171 -166Q154 -156 141 -143Q128 -130 120 -114Q162 -87 233 -111Q245 -116 245 -140ZM116 -483Q118 -486 124 -485Q144 -478 162 -468Q179 -458 195 -444Q199 -440 196 -435L148 -359Q146 -356 139 -361Q136 -364 122 -372Q108 -381 82 -396L44 -337Q41 -332 34 -338Q30 -341 13 -352Q-4 -363 -36 -382Q-40 -385 -37 -388L12 -461Q14 -464 20 -463Q37 -458 52 -450Q67 -441 80 -430Z"/></g><g transform="translate(130 0)"><path class="h" style="--d:4" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(404 0)"><path class="r3" d="M-21 21Q-12 -19 5 -17Q29 -14 36 -22Q56 -45 42 -133Q11 -330 -6 -445Q-24 -560 -29 -593Q-33 -624 -29 -636L-7 -688Q12 -719 15 -693Q44 -461 66 -330Q88 -200 101 -170Q136 -90 188 -90Q205 -90 212 -63Q218 -41 209 -20Q200 0 188 0Q114 0 70 -86Q74 84 7 96Q-9 99 -17 92Q-27 84 -26 63Q-25 52 -24 42Q-23 31 -21 21Z"/></g><g transform="translate(637 0)"><path class="h" style="--d:3" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(591 0)"><path class="r2" d="M485 -285Q489 -290 496 -279Q504 -267 505 -229Q507 -189 498 -153Q477 -72 446 -71Q373 -68 321 -122Q287 -40 225 -23Q164 -7 100 -75Q48 0 0 0Q-10 0 -18 -44Q-25 -87 0 -90Q98 -101 150 -191Q153 -196 157 -196Q162 -196 165 -192Q170 -185 150 -148Q166 -119 231 -117Q309 -115 350 -252Q352 -259 356 -259Q362 -259 365 -255Q368 -250 367 -245L357 -203Q378 -181 418 -169Q459 -157 465 -172Q471 -186 456 -230Q454 -236 485 -285Z"/></g><g transform="translate(1159 0)"><path class="a" d="M89 -670Q110 -719 116 -672L139 -427Q177 -96 130 -7Q123 5 119 -1Q115 -6 115 -18Q117 -102 103 -207Q103 -211 82 -397L60 -578Q58 -598 64 -612Z"/></g><g transform="translate(1359 464)"><path class="h" style="--d:1" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1376 0)"><path class="r1" d="M473 0Q386 45 329 114Q303 145 283 172Q263 199 249 222Q175 343 100 329Q58 322 32 282Q9 249 15 180Q21 114 77 8Q81 2 87 0Q93 -2 95 3Q97 9 96 12Q95 14 89 26Q83 39 72 62Q52 102 46 142Q35 220 99 241Q140 255 172 232Q204 211 234 158Q271 93 310 44Q349 -5 392 -39Q409 -53 430 -66Q450 -78 473 -90Q492 -100 492 -82Q491 -63 490 -46Q488 -28 485 -13Q484 -6 473 0Z"/></g><g transform="translate(1757 0)"><path class="h" style="--d:0" d="M311 -1146Q326 -1149 339 -1130Q364 -1091 339 -1026Q347 -1022 352 -1018Q358 -1015 362 -1013Q375 -1007 368 -993L357 -972Q351 -962 342 -965Q338 -967 331 -970Q324 -973 315 -978Q246 -886 158 -843Q139 -833 132 -845Q124 -860 146 -872Q235 -924 289 -993Q259 -1009 247 -1021Q223 -1043 234 -1070Q262 -1138 311 -1146ZM300 -1082Q278 -1102 264 -1079Q260 -1073 269 -1064Q279 -1054 311 -1039Q316 -1070 300 -1082Z"/></g><g transform="translate(1849 0)"><path class="a" d="M0 -90Q56 -120 131 -144Q138 -147 129 -150L112 -157Q97 -163 100 -177Q114 -236 130 -260Q140 -273 153 -273Q213 -270 255 -246Q295 -223 288 -157Q281 -119 238 -96Q210 -81 182 -70Q153 -58 123 -49Q89 -39 58 -26Q28 -14 0 0Q-19 -10 -19 -31Q-19 -55 -10 -71Z"/></g></svg></a></li></ul></div></dialog>
 
-<main>
+<main id="isi">
 
-  <section id="mengajar" aria-labelledby="mengajar-t">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="mengajar-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0l2.9 4.1L17.1 2.9 15.9 7.1 20 10l-4.1 2.9 1.2 4.2-4.2-1.2L10 20l-2.9-4.1-4.2 1.2 1.2-4.2L0 10l4.1-2.9L2.9 2.9l4.2 1.2z"/></svg>Mengajar</h2>
-      </div>
-      <ul class="grid g2">
-        <li class="reveal">
-          <article class="card glass tilt">
-            <span class="wm" lang="ar" aria-hidden="true">صَرْف</span>
-            <h3>Shorof</h3>
-            <p class="meta">Kitab at-Tashrif Jilid 2, kelas 8</p>
-            <p>Perubahan bentuk kata dalam bahasa Arab, dari pola dasar ke turunan-turunannya, dilatih lewat tabel tashrif dan latihan harian. Didukung aplikasi <a href="#karya">Kitab at-Tashrif Digital</a>.</p>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass tilt">
-            <span class="wm" lang="ar" aria-hidden="true">سِيرَة</span>
-            <h3>Sirah Nabawiyah</h3>
-            <p class="meta">Kelas 7, SMP IT (Marhalah Mutawassithah)</p>
-            <p>Perjalanan hidup Rasulullah ﷺ, dibawakan dengan peta, garis waktu, dan diskusi agar santri memahami urutan dan makna peristiwa. Didukung aplikasi <a href="#karya">Sirah Nabawiyah Digital</a>.</p>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="karya" aria-labelledby="karya-t">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="karya-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0l2.9 4.1L17.1 2.9 15.9 7.1 20 10l-4.1 2.9 1.2 4.2-4.2-1.2L10 20l-2.9-4.1-4.2 1.2 1.2-4.2L0 10l4.1-2.9L2.9 2.9l4.2 1.2z"/></svg>Media Pembelajaran</h2>
-        <p class="note">Bisa dicoba langsung dari ponsel atau komputer.</p>
-      </div>
-      <ul class="grid g2">
-        <li class="reveal">
-          <article class="card glass glow">
-            <h3>Kitab at-Tashrif Digital <span class="badge">Jilid 1–3</span></h3>
-            <p class="meta">Aplikasi web latihan shorof untuk santri kelas 7, 8, dan 9</p>
-            <p>Kitab at-Tashrif dijadikan ruang latihan interaktif: santri memilih kelasnya, membuka tabel tashrif tiap dars, lalu mengetuk kata mana saja untuk melihat wazan, kaidah, dan langkah i’lal-nya. Tidak perlu membuat akun.</p>
-            <ul class="points">
-              <li>Tiga jilid dalam satu aplikasi, dengan pembahasan i’lal kata demi kata</li>
-              <li>Latihan soal otomatis dan permainan kelas, termasuk duel antarperangkat</li>
-              <li>Ujian daring: soal diacak tiap santri, ada batas waktu dan KKM</li>
-              <li>Dasbor ustadz: rekap nilai per rombel, unduh Excel, dan buka dars bertahap</li>
-              <li>Catatan setoran hafalan dan lembar kerja siap cetak (PDF)</li>
-            </ul>
-            <ul class="tags" aria-label="Teknologi"><li>Google Apps Script</li><li>Google Sheets</li><li>HTML, CSS, JavaScript</li></ul>
-            <a class="btn" href="https://script.google.com/macros/s/AKfycbzzG0dzgevLa301v6MV68gcABmLshY_z5omyCQC7gsuAELrKoUoSNqycYxN_DTz4t-0/exec" target="_blank" rel="noopener noreferrer">Buka aplikasi
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass glow">
-            <h3>Sirah Nabawiyah Digital <span class="badge">Kelas 7</span></h3>
-            <p class="meta">Aplikasi web belajar &amp; ujian Sirah, kitab <span lang="ar" dir="rtl">تلخيص خلاصة نور اليقين</span> Juz 1</p>
-            <p>Perjalanan hidup Rasulullah ﷺ disusun per bab dalam dua semester (Bab 1–48). Santri memilih namanya, lalu belajar dengan garis waktu dan peta sirah, mengerjakan ujian, dan bermain sambil mengumpulkan poin.</p>
-            <ul class="points">
-              <li>Pelajaran per bab, lengkap dengan garis waktu peristiwa</li>
-              <li>Peta Sirah untuk memahami tempat-tempat dalam perjalanan Nabi ﷺ</li>
-              <li>Ujian dengan ratusan soal, nilai tersimpan otomatis</li>
-              <li>Permainan, poin XP, tingkatan, dan lencana prestasi</li>
-              <li>Teks Arab dengan terjemah Indonesia dan audio</li>
-            </ul>
-            <ul class="tags" aria-label="Teknologi"><li>Google Apps Script</li><li>Google Sheets</li><li>HTML, CSS, JavaScript</li></ul>
-            <a class="btn" href="https://script.google.com/macros/s/AKfycbwCYBjCq9TfRtpHw_Aw0-YX9RRRVAtzQWklrfqRg5PgS37MBlWqguSjbhoSA44yy-CE7g/exec" target="_blank" rel="noopener noreferrer">Buka aplikasi
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-          </article>
-        </li>
-        <li class="reveal" style="grid-column: 1 / -1;">
-          <article class="card glass tilt">
-            <span class="wm" lang="ar" aria-hidden="true">نَفَس</span>
-            <h3>NAFAS</h3>
-            <p class="meta">Media pembelajaran interaktif IPA, kelas VIII</p>
-            <p>Media interaktif tentang sistem pernapasan manusia, dikembangkan bersama tim guru di sekolah.</p>
-            <!-- Subdomain ini perlu diarahkan dulu ke NAFAS di pengaturan DNS -->
-            <a class="btn ghost" href="https://nafas.hizbullahafdhal.my.id" target="_blank" rel="noopener noreferrer">Buka NAFAS
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="android" aria-labelledby="android-t">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="android-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0l2.9 4.1L17.1 2.9 15.9 7.1 20 10l-4.1 2.9 1.2 4.2-4.2-1.2L10 20l-2.9-4.1-4.2 1.2 1.2-4.2L0 10l4.1-2.9L2.9 2.9l4.2 1.2z"/></svg>Aplikasi Android</h2>
-        <p class="note">Dibangun untuk kebutuhan kerja sehari-hari di sekolah.</p>
-      </div>
-      <ul class="grid g3">
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>LMS UBZ</h3>
-            <p class="meta">Portal belajar &amp; akademik santri</p>
-            <p>Pintu masuk tunggal ke layanan akademik sekolah dari ponsel. Sebelumnya bernama Portal SIAKAD Terpadu.</p>
-            <ul class="tags" aria-label="Teknologi"><li>Android</li><li>Web app</li></ul>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>Rekam &amp; Transkrip</h3>
-            <p class="meta">Notulen otomatis dari rekaman suara</p>
-            <p>Merekam rapat atau kajian berjam-jam, tetap berjalan walau aplikasi ditutup, lalu mengubahnya menjadi transkrip lengkap dan notulen berformat Word dan PDF.</p>
-            <ul class="tags" aria-label="Teknologi"><li>Android</li><li>Gemini AI</li></ul>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>APK Khusus</h3>
-            <p class="meta">Peluncur aplikasi lembaga</p>
-            <p>Satu aplikasi berisi semua web app sekolah, sehingga guru dan staf tidak perlu menyimpan banyak tautan.</p>
-            <ul class="tags" aria-label="Teknologi"><li>Android</li><li>Google Apps Script</li></ul>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="sistem" aria-labelledby="sistem-t">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="sistem-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0l2.9 4.1L17.1 2.9 15.9 7.1 20 10l-4.1 2.9 1.2 4.2-4.2-1.2L10 20l-2.9-4.1-4.2 1.2 1.2-4.2L0 10l4.1-2.9L2.9 2.9l4.2 1.2z"/></svg>Sistem Sekolah</h2>
-        <p class="note">Dipakai di internal sekolah. Tidak dibuka untuk umum karena memuat data santri.</p>
-      </div>
-      <ul class="grid g-sys">
-        <li class="reveal">
-          <article class="card glass glow">
-            <h3>SIAKAD Urwah Bin Zubair</h3>
-            <p class="meta">Sistem informasi akademik pesantren</p>
-            <p>Satu pusat data untuk seluruh urusan akademik, dipakai pimpinan, guru, wali kelas, dan musyrif.</p>
-            <ul class="points">
-              <li>Data santri, penempatan rombel, dan tahun ajaran</li>
-              <li>Jadwal pelajaran, kalender akademik, dan piket harian guru</li>
-              <li>Rekap kehadiran guru dan guru pengganti</li>
-              <li>Laporan bulanan kepala divisi kepada Direktur Pendidikan</li>
-              <li>Supervisi guru, evaluasi pembelajaran, serta poin pelanggaran dan penghargaan santri</li>
-            </ul>
-            <p>Rancangannya sudah diadaptasi menjadi SIAKAD untuk Pondok Pesantren Imam Nawawi.</p>
-            <ul class="tags" aria-label="Teknologi"><li>Google Apps Script</li><li>Google Sheets</li><li>Aplikasi Android</li></ul>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>Rapor Digital SMP &amp; SMA</h3>
-            <p class="meta">Pengolahan nilai dan cetak rapor</p>
-            <p>Guru mengisi nilai mata pelajarannya sendiri dengan PIN, lalu rapor sekolah dan rapor pondok (Arab–Indonesia) tersusun otomatis. Nilai tiap santri tersimpan per tahun ajaran, termasuk santri yang sudah lulus atau pindah.</p>
-            <ul class="tags" aria-label="Teknologi"><li>Google Apps Script</li><li>Google Sheets</li></ul>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>Dasbor Tugas Guru–Musyrif</h3>
-            <p class="meta">Penghubung kelas dan asrama</p>
-            <p>Tugas yang diberikan guru di kelas diteruskan ke musyrif asrama sesuai kamar santri, dengan pengingat WhatsApp otomatis sehari sebelum tenggat.</p>
-            <ul class="tags" aria-label="Teknologi"><li>Google Apps Script</li><li>WhatsApp API</li></ul>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="mutu" aria-labelledby="mutu-t">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="mutu-t"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0l2.9 4.1L17.1 2.9 15.9 7.1 20 10l-4.1 2.9 1.2 4.2-4.2-1.2L10 20l-2.9-4.1-4.2 1.2 1.2-4.2L0 10l4.1-2.9L2.9 2.9l4.2 1.2z"/></svg>Kurikulum &amp; Mutu</h2>
-      </div>
-      <ul class="grid g2">
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>Perencanaan Berbasis Data (SPMI)</h3>
-            <p class="meta">SMP IT Urwah Bin Zubair, Rapor Pendidikan 2025</p>
-            <p>Mengolah Rapor Pendidikan menjadi analisis indikator prioritas dan rencana aksi penjaminan mutu: karakter dan kreativitas, kualitas pembelajaran, serta iklim kebinekaan.</p>
-          </article>
-        </li>
-        <li class="reveal">
-          <article class="card glass tilt">
-            <h3>Penataan Kurikulum Pesantren</h3>
-            <p class="meta">Bidang kurikulum</p>
-            <p>Menyusun pembagian mata pelajaran diniyah (berbahasa Arab) dan umum, termasuk jenjang Kitab at-Tashrif Jilid 1–3 untuk kelas 7 sampai 9.</p>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="kontak" aria-labelledby="kontak-t">
-    <div class="wrap">
-      <div class="contact glass glow reveal">
-        <h2 id="kontak-t" style="justify-content:center; margin-bottom:.75rem;">Kontak</h2>
-        <p>Untuk kerja sama media pembelajaran, diskusi shorof, atau sekadar bertukar materi ajar:</p>
-        <a class="mail" href="mailto:hizbullahafdhal@urwahbinzubair.sch.id">hizbullahafdhal@urwahbinzubair.sch.id</a>
-        <div class="actions">
-          <a class="btn" href="mailto:hizbullahafdhal@urwahbinzubair.sch.id">Kirim email</a>
-          <button class="btn ghost" type="button" data-copy="hizbullahafdhal@urwahbinzubair.sch.id">Salin alamat</button>
+<!-- ============ PEMBUKA: tiga huruf akar menjadi sebuah nama ============ -->
+<section class="pembuka" aria-label="Pembuka">
+  <div class="panggung">
+    <div class="kata"><svg class="aksara" viewBox="-160 -1220 3878 1740" role="img" aria-label="Tiga huruf akar: fa, dhad, lam"><path class="r3" transform="translate(0 0)" d="M463 -744Q466 -751 473 -751Q480 -751 483 -742Q501 -693 524 -669Q533 -660 523 -645Q518 -638 514 -632Q510 -626 507 -622Q501 -615 501 -602Q503 -569 508 -524Q513 -478 520 -420Q528 -362 532 -318Q537 -273 539 -241Q547 -139 512 -58Q491 -7 407 29Q322 65 257 64Q64 61 63 -104Q62 -213 139 -313Q144 -320 150 -318Q157 -316 158 -311Q160 -304 156 -298Q103 -202 107 -159Q121 -36 290 -42Q435 -47 499 -129Q498 -161 492 -216Q487 -272 476 -352Q466 -432 458 -507Q450 -582 445 -652L441 -686Q441 -694 444 -700Z"/><path class="r2" transform="translate(983 0)" d="M1039 -393Q1114 -394 1147 -305Q1155 -277 1133 -235Q1111 -193 1097 -177Q1025 -97 829 -81Q718 -72 626 -93Q607 68 562 114Q460 219 298 229Q119 241 71 96Q65 77 63 54Q61 32 65 7Q71 -37 85 -78Q99 -120 120 -158Q129 -174 138 -187Q146 -200 153 -210Q158 -217 164 -215Q171 -213 172 -208Q173 -203 170 -196Q155 -175 143 -145Q112 -69 121 -10Q143 122 288 127Q415 130 528 62Q565 40 583 -3Q586 -8 584 -18Q569 -113 533 -164Q525 -175 528 -181L559 -263Q568 -279 576 -266L613 -203Q647 -182 726 -179Q813 -267 901 -330Q990 -393 1039 -393ZM1088 -245Q1028 -301 957 -283Q887 -265 773 -178Q984 -166 1088 -245ZM805 -601Q807 -604 813 -603Q853 -589 884 -561Q888 -557 885 -553L838 -477Q835 -472 828 -478Q824 -481 807 -492Q790 -503 758 -522Q753 -525 756 -528Z"/><path class="r1" transform="translate(2575 0)" d="M796 -504Q836 -516 875 -455Q914 -394 920 -281Q923 -241 911 -212Q884 -150 787 -99Q738 -74 682 -54Q627 -35 564 -21Q501 -7 444 0Q386 8 333 8Q80 10 64 -149Q61 -179 71 -227Q82 -278 114 -323Q118 -329 125 -329Q132 -329 134 -322Q136 -315 132 -310Q60 -196 132 -144Q236 -69 461 -96Q553 -107 646 -136Q738 -165 830 -212Q885 -239 892 -275Q887 -300 866 -317Q864 -319 860 -312Q833 -260 792 -254Q712 -242 698 -318Q689 -369 755 -471Q772 -497 796 -504ZM807 -363Q817 -372 806 -381Q770 -411 750 -375Q746 -366 751 -361Q779 -337 807 -363ZM619 -718Q621 -721 627 -720Q667 -706 698 -678Q702 -674 699 -670L652 -594Q649 -589 642 -595Q638 -598 621 -609Q604 -620 572 -639Q567 -642 570 -645Z"/></svg></div>
+    <div class="bawah">
+      <div class="naskah">
+        <div class="on">
+          <h1>Satu akar, banyak bentuk.</h1>
+          <p>Saya Hizbullah Afdhal, guru Shorof dan Sirah di Ma’had Urwah Bin Zubair, Maros. Saya juga membuat aplikasi yang dipakai santri dan guru di sana.</p>
+        </div>
+        <div>
+          <p class="bentuk"><span>Fi’il madhi</span><span lang="ar">فَعَلَ</span></p>
+          <p class="arti">“ia telah unggul”</p>
+        </div>
+        <div>
+          <p class="bentuk"><span>Fi’il mudhari’</span><span lang="ar">يَفْعُلُ</span></p>
+          <p class="arti">“ia sedang atau akan unggul”</p>
+        </div>
+        <div>
+          <p class="bentuk"><span>Mashdar</span><span lang="ar">فَعْلٌ</span></p>
+          <p class="arti">“keutamaan”</p>
+        </div>
+        <div>
+          <p class="bentuk"><span>Isim fa’il</span><span lang="ar">فَاعِلٌ</span></p>
+          <p class="arti">“yang memiliki keutamaan”</p>
+        </div>
+        <div>
+          <p class="bentuk"><span>Isim maf’ul</span><span lang="ar">مَفْعُولٌ</span></p>
+          <p class="arti">“yang diungguli”</p>
+        </div>
+        <div>
+          <p class="bentuk"><span>Isim tafdhil</span><span lang="ar">أَفْعَلُ</span></p>
+          <p class="arti">“yang paling utama”</p>
+          <p>Itulah nama belakang saya. Nama bentuknya, isim tafdhil, lahir dari akar yang sama.</p>
         </div>
       </div>
+      <div>
+        <div class="legenda" aria-label="Arti warna">
+          <span><i style="--w:var(--emas)"></i>huruf akar</span>
+          <span><i style="--w:var(--zamrud)"></i>tambahan</span>
+          <span><i style="--w:var(--merah)"></i>harakat</span>
+        </div>
+        <p class="ajak">Gulir untuk mengubah katanya</p>
+      </div>
     </div>
-  </section>
+    <div class="langkah" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
 
+<!-- ============ PERNYATAAN DAN ANGKA ============ -->
+<section class="lapis pernyataan" aria-label="Ringkasan">
+  <p>Di kelas, saya mengajarkan bagaimana tiga huruf menjadi puluhan kata. Di luar kelas, polanya sama: satu kebutuhan di pondok, lalu lahir satu aplikasi. Kini ada sepuluh.</p>
+  <dl class="angka">
+    <div><dt data-hitung="9205">9.205</dt><dd>kata tashrif yang bisa diketuk, dalam tiga jilid</dd></div>
+    <div><dt data-hitung="48">48</dt><dd>bab Sirah Nabawiyah dengan 476 soal</dd></div>
+    <div><dt data-hitung="12">12</dt><dd>kitab aqidah, terbagi dalam 242 pelajaran</dd></div>
+    <div><dt data-hitung="10">10</dt><dd>aplikasi dan sistem yang sudah dipakai atau siap dicoba</dd></div>
+  </dl>
+</section>
+
+<!-- ============ SHOROF ============ -->
+<section class="bab kertas" id="shorof">
+  <div class="lapis">
+  <div class="kepala">
+    <div class="lafal"><svg class="aksara muncul" style="--l:0.986" viewBox="49 -1230 2543 1743" role="img" aria-label="تَصْرِيفٌ"><g transform="translate(435 0)"><path class="h" style="--d:4" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M785 -282Q849 -376 892 -337Q946 -288 928 -182Q925 -164 917 -144Q909 -123 897 -100Q916 -93 943 -90Q970 -87 1006 -90Q1015 -91 1021 -86Q1030 -80 1030 -60Q1030 -2 1006 0Q899 8 832 -25Q771 16 673 46Q459 110 271 85Q173 71 118 32Q63 -8 63 -70Q63 -102 78 -142Q94 -181 123 -229Q128 -235 133 -235Q141 -235 143 -230Q146 -224 142 -217Q102 -147 119 -114Q176 -9 375 -12Q607 -16 753 -73Q717 -100 729 -158Q741 -218 785 -282ZM840 -249Q799 -254 771 -173Q773 -165 778 -157Q784 -149 791 -142Q804 -129 819 -124Q833 -119 856 -131Q880 -143 887 -156Q884 -245 840 -249ZM668 -547Q670 -550 676 -549Q716 -535 747 -507Q751 -503 748 -499L701 -423Q698 -418 691 -424Q687 -427 670 -438Q653 -449 621 -468Q616 -471 619 -474Z"/></g><g transform="translate(1005 0)"><path class="a" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM149 113Q151 110 157 111Q177 118 194 128Q212 138 228 152Q232 156 229 161L181 237Q179 240 172 235Q169 232 155 224Q141 215 115 200L77 259Q74 264 67 258Q63 255 46 244Q29 233 -3 214Q-7 211 -4 208L45 135Q47 132 53 133Q70 138 85 146Q100 155 113 166Z"/></g><g transform="translate(1285 0)"><path class="h" style="--d:2" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(1317 0)"><path class="r2" d="M555 0Q522 0 502 -11Q492 -16 484 -25Q477 -34 470 -45Q383 -34 324 -11Q309 -5 309 12Q306 79 287 123Q271 160 248 194Q226 228 197 258Q141 317 94 317Q49 317 -5 296Q-32 285 -50 276Q-68 266 -78 259Q-86 253 -83 245Q-80 237 -69 242Q-28 258 -2 259Q12 260 30 259Q47 258 68 255Q108 249 176 195Q244 141 277 65Q279 62 277 59Q267 18 247 -7Q237 -18 265 -81Q271 -93 284 -97Q337 -114 387 -128Q437 -142 486 -152Q499 -155 502 -144Q505 -122 516 -108Q527 -95 555 -90Q569 -87 573 -65Q577 -43 571 -21Q565 0 555 0Z"/></g><g transform="translate(1822 0)"><path class="h" style="--d:1" d="M117 -984Q157 -1057 220 -1009Q261 -977 264 -934Q267 -880 231 -854Q204 -836 166 -839Q86 -845 101 -939Q103 -952 108 -963Q112 -974 117 -984ZM223 -909Q252 -917 222 -947Q200 -969 169 -969Q132 -970 130 -937Q130 -915 146 -909Q181 -897 223 -909Z"/></g><g transform="translate(1870 0)"><path class="r1" d="M285 -26Q189 5 36 1Q35 4 32 10Q29 16 26 26Q23 36 20 43Q17 50 15 55Q11 65 1 62Q-8 59 -8 45Q-8 29 -4 16Q-2 8 -1 4Q0 0 0 0Q-21 -9 -27 -31Q-33 -54 -26 -73Q-18 -93 0 -90Q15 -88 25 -88Q35 -87 41 -88Q150 -230 260 -300Q310 -332 340 -329Q389 -324 437 -285Q462 -265 459 -235Q456 -205 435 -157Q425 -133 416 -118Q406 -103 399 -96Q460 -86 510 -90Q523 -91 529 -73Q539 -39 523 -12Q514 0 510 0Q402 9 285 -26ZM388 -182Q361 -200 324 -212Q288 -224 265 -216Q216 -200 170 -168Q125 -135 82 -84Q121 -86 166 -94Q210 -101 259 -115Q359 -144 389 -172Q394 -177 388 -182Z"/></g><g transform="translate(2168 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(2380 0)"><path class="a" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM117 -471Q119 -474 125 -473Q145 -466 162 -456Q180 -446 196 -432Q200 -428 197 -423L149 -347Q147 -344 140 -349Q137 -352 123 -360Q109 -369 83 -384L45 -325Q42 -320 35 -326Q31 -329 14 -340Q-3 -351 -35 -370Q-39 -373 -36 -376L13 -449Q15 -452 21 -451Q38 -446 53 -438Q68 -429 81 -418Z"/></g></svg><p><span>Wazan<span lang="ar">تَفْعِيلٌ</span></span><span>Akar<span lang="ar">ص ر ف</span></span></p></div>
+    <div><h2>Shorof yang bisa diketuk</h2><p class="uraian">Di Kitab at-Tashrif, satu kata kerja berubah menjadi sekitar seratus bentuk. Di aplikasinya, setiap bentuk bisa diketuk untuk melihat wazan, kaidah, dan langkah perubahannya.</p><div class="aksi"><a class="tombol" href="/tashrif/">Buka aplikasi</a><a href="/karya/tashrif/">Baca selengkapnya</a></div></div>
+  </div>
+
+  <div class="mesin" data-akar="0">
+    <h3>Coba sendiri: ganti akarnya, atau ganti bentuknya</h3>
+    <div class="akar" role="group" aria-label="Pilih akar kata"><button type="button" aria-pressed="true"><span>menolong</span><span lang="ar">ن ص ر</span></button><button type="button" aria-pressed="false"><span>mengetahui</span><span lang="ar">ع ل م</span></button><button type="button" aria-pressed="false"><span>menulis</span><span lang="ar">ك ت ب</span></button><button type="button" aria-pressed="false"><span>memuji</span><span lang="ar">ح م د</span></button><button type="button" aria-pressed="false"><span>membuka</span><span lang="ar">ف ت ح</span></button><button type="button" aria-pressed="false"><span>unggul</span><span lang="ar">ف ض ل</span></button></div>
+    <div class="papan">
+      <svg class="aksara" role="img" aria-label="نَصَرَ"></svg>
+      <div class="hasil" aria-live="polite"><span class="wz" lang="ar">فَعَلَ</span><span class="ar">telah menolong</span></div>
+      <div class="bentuk" role="group" aria-label="Pilih bentuk kata"><button type="button" aria-pressed="true" title="kata kerja lampau"><span lang="ar">نَصَرَ</span><span>Fi’il madhi</span></button><button type="button" aria-pressed="false" title="kata kerja kini dan nanti"><span lang="ar">يَنْصُرُ</span><span>Fi’il mudhari’</span></button><button type="button" aria-pressed="false" title="kata benda dari perbuatan"><span lang="ar">نَصْرًا</span><span>Mashdar</span></button><button type="button" aria-pressed="false" title="pelaku"><span lang="ar">نَاصِرٌ</span><span>Isim fa’il</span></button><button type="button" aria-pressed="false" title="yang dikenai perbuatan"><span lang="ar">مَنْصُورٌ</span><span>Isim maf’ul</span></button><button type="button" aria-pressed="false" title="perintah"><span lang="ar">اُنْصُرْ</span><span>Fi’il amr</span></button><button type="button" aria-pressed="false" title="larangan"><span lang="ar">لَا تَنْصُرْ</span><span>Fi’il nahy</span></button><button type="button" aria-pressed="false" title="lebih atau paling"><span lang="ar">أَنْصَرُ</span><span>Isim tafdhil</span></button></div>
+      <p class="kode"><b class="nm">Fi’il madhi</b>. <span class="bb">Bab 2</span> <span class="bw" lang="ar">فَعَلَ يَفْعُلُ</span></p>
+    </div>
+  </div>
+
+  <div class="bingkai-dua">
+    <figure class="layar"><button type="button" data-besar="/aset/gambar/tashrif-kata-1600.webp" aria-label="Perbesar gambar: Jendela kata qaala di aplikasi Tashrif: wazan fa’ala dan langkah i’lal dari qawala menjadi qaala"><img src="/aset/gambar/tashrif-kata-800.webp" srcset="/aset/gambar/tashrif-kata-800.webp 800w, /aset/gambar/tashrif-kata-1600.webp 1600w" sizes="(max-width: 48rem) 94vw, 62vw" width="1600" height="1000" alt="Jendela kata qaala di aplikasi Tashrif: wazan fa’ala dan langkah i’lal dari qawala menjadi qaala" loading="lazy" decoding="async"></button><figcaption>Ketuk <span lang="ar">قَالَ</span>, dan aplikasi menunjukkan asalnya <span lang="ar">قَوَلَ</span> beserta kaidah yang mengubahnya.</figcaption></figure>
+    <figure class="layar hp"><button type="button" data-besar="/aset/gambar/tashrif-hp-tabel.webp" aria-label="Perbesar gambar: Tabel tashrif di layar ponsel"><img src="/aset/gambar/tashrif-hp-tabel.webp" width="640" height="1313" alt="Tabel tashrif di layar ponsel" loading="lazy" decoding="async"></button><figcaption>Tabel yang sama di ponsel santri.</figcaption></figure>
+  </div>
+  </div>
+</section>
+
+<!-- ============ SIRAH: atlas ============ -->
+<section class="gapura" id="sirah" data-penuh="1" aria-label="Sirah di atas peta">
+  <div class="atlas">
+    <div class="tampil">
+      <canvas role="img" aria-label="Peta Jazirah Arab, Syam, dan Habasyah yang berpindah mengikuti dua belas peristiwa Sirah"></canvas>
+      <div class="tirai"></div>
+      <div class="cerita" aria-live="polite">
+        <p class="waktu">Tahun Gajah</p>
+        <h2 class="tempat">Makkah</h2>
+        <p class="arab" lang="ar">مَكَّةُ</p>
+        <p class="isi-kisah">Rasulullah ﷺ lahir di Makkah pada hari Senin, 12 Rabi’ul Awwal.</p>
+        <p class="bab-ke">Bab 3 di aplikasi</p>
+      </div>
+      <div class="kendali">
+        <button class="putar" type="button">Putar tur</button>
+        <div class="rel" role="group" aria-label="Garis waktu"><span class="isi-rel" aria-hidden="true"></span><button type="button" style="left:0.00%" aria-label="Makkah, Tahun Gajah"><i></i><span>Makkah</span></button><button type="button" style="left:9.09%" aria-label="Al-Abwa’, Usia 6 tahun"><i></i><span>Abwa’</span></button><button type="button" style="left:18.18%" aria-label="Bushra, Syam, Usia 9 tahun"><i></i><span>Bushra</span></button><button type="button" style="left:27.27%" aria-label="Gua Hira’, Usia 40 tahun"><i></i><span>Hira’</span></button><button type="button" style="left:36.36%" aria-label="Bukit Shafa, Setelah tiga tahun berdakwah diam-diam"><i></i><span>Shafa</span></button><button type="button" style="left:45.45%" aria-label="Habasyah, Tahun ke-5 kenabian"><i></i><span>Habasyah</span></button><button type="button" style="left:54.55%" aria-label="Thaif, Tahun ke-10 kenabian"><i></i><span>Thaif</span></button><button type="button" style="left:63.64%" aria-label="Baitul Maqdis, Tahun ke-11 kenabian"><i></i><span>Baitul Maqdis</span></button><button type="button" style="left:72.73%" aria-label="‘Aqabah, Mina, Tahun ke-12 dan ke-13 kenabian"><i></i><span>‘Aqabah</span></button><button type="button" style="left:81.82%" aria-label="Gua Tsur, Malam hijrah"><i></i><span>Tsur</span></button><button type="button" style="left:90.91%" aria-label="Quba’, 2 Rabi’ul Awwal"><i></i><span>Quba’</span></button><button type="button" style="left:100.00%" aria-label="Madinah, Akhir perjalanan hijrah"><i></i><span>Madinah</span></button></div>
+        <button class="lanjut" type="button">Berikutnya</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bab" style="--bidang:var(--malam)">
+  <div class="lapis">
+  <div class="kepala">
+    <div class="lafal"><svg class="aksara muncul" style="--l:0.539" viewBox="46 -1230 1391 1743" role="img" aria-label="سِيرَةٌ"><g transform="translate(-69 0)"><path class="h" style="--d:3" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="a" d="M158 -326Q174 -337 199 -323Q263 -286 290 -227Q317 -169 303 -106Q290 -46 252 -11Q214 24 165 24Q97 26 75 -24Q53 -73 74 -153Q95 -234 151 -299Q153 -301 153 -312Q153 -324 158 -326ZM253 -111Q265 -120 248 -141Q201 -199 159 -197Q138 -197 123 -168Q108 -139 112 -123Q121 -86 170 -86Q221 -86 253 -111ZM214 -613Q216 -616 222 -615Q242 -608 260 -598Q277 -588 293 -574Q297 -570 294 -565L246 -489Q244 -486 237 -491Q234 -494 220 -502Q206 -511 180 -526L142 -467Q139 -462 132 -468Q128 -471 111 -482Q94 -493 62 -512Q58 -515 61 -518L110 -591Q112 -594 118 -593Q135 -588 150 -580Q165 -571 178 -560Z"/></g><g transform="translate(271 0)"><path class="h" style="--d:2" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(369 0)"><path class="r3" d="M-75 148Q-82 144 -83 139Q-84 135 -80 131Q-77 128 -70 130Q26 158 101 129Q230 78 288 -26Q289 -28 290 -29Q290 -30 290 -31Q290 -68 239 -131Q237 -135 238 -137L267 -239Q271 -253 294 -216Q322 -172 329 -109Q333 -79 320 -15Q307 48 243 121Q180 193 124 199Q23 210 -75 148Z"/></g><g transform="translate(660 0)"><path class="r2" d="M168 -309Q178 -307 179 -293Q180 -286 182 -266Q185 -245 189 -212Q196 -147 211 -122Q226 -96 258 -90Q291 -84 283 -52Q271 0 259 0Q195 0 174 -60Q169 -76 164 -96Q160 -117 158 -143Q156 -169 154 -184Q153 -199 153 -201Q153 -203 152 -202Q151 -202 149 -198Q116 -116 24 -113Q-16 -112 -24 -152Q-30 -186 -18 -201Q-6 -216 6 -208Q17 -200 23 -200Q85 -194 114 -220Q133 -235 155 -300Q158 -311 168 -309ZM168 79Q170 76 176 77Q196 84 214 94Q231 104 247 118Q251 122 248 127L200 203Q198 206 191 201Q188 198 174 190Q160 181 134 166L96 225Q93 230 86 224Q82 221 65 210Q48 199 16 180Q12 177 15 174L64 101Q66 98 72 99Q89 104 104 112Q119 121 132 132Z"/></g><g transform="translate(950 0)"><path class="h" style="--d:0" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(918 0)"><path class="r1" d="M485 -285Q489 -290 496 -279Q504 -267 505 -229Q507 -189 498 -153Q477 -72 446 -71Q373 -68 321 -122Q287 -40 225 -23Q164 -7 100 -75Q48 0 0 0Q-10 0 -18 -44Q-25 -87 0 -90Q98 -101 150 -191Q153 -196 157 -196Q162 -196 165 -192Q170 -185 150 -148Q166 -119 231 -117Q309 -115 350 -252Q352 -259 356 -259Q362 -259 365 -255Q368 -250 367 -245L357 -203Q378 -181 418 -169Q459 -157 465 -172Q471 -186 456 -230Q454 -236 485 -285Z"/></g></svg><p><span>Wazan<span lang="ar">فِعْلَةٌ</span></span><span>Akar<span lang="ar">س ي ر</span></span></p></div>
+    <div><h2>Sirah di atas peta</h2><p class="uraian">Beginilah saya mengajar Sirah di kelas 7: setiap peristiwa punya tempat dan urutannya. Dua belas perhentian tadi hanya sebagian. Aplikasinya memuat 48 bab.</p><div class="aksi"><a class="tombol" href="/sirah/">Buka aplikasi</a><a href="/karya/sirah/">Baca selengkapnya</a></div></div>
+  </div>
+  <div class="bingkai-dua balik">
+    <figure class="layar hp"><button type="button" data-besar="/aset/gambar/sirah-hp-peta.webp" aria-label="Perbesar gambar: Peta Sirah di layar ponsel"><img src="/aset/gambar/sirah-hp-peta.webp" width="640" height="1313" alt="Peta Sirah di layar ponsel" loading="lazy" decoding="async"></button><figcaption>Peta Sirah di ponsel.</figcaption></figure>
+    <figure class="layar"><button type="button" data-besar="/aset/gambar/sirah-pelajaran-1600.webp" aria-label="Perbesar gambar: Halaman pelajaran Sirah bab 9 dengan teks Arab dan terjemah"><img src="/aset/gambar/sirah-pelajaran-800.webp" srcset="/aset/gambar/sirah-pelajaran-800.webp 800w, /aset/gambar/sirah-pelajaran-1600.webp 1600w" sizes="(max-width: 48rem) 94vw, 62vw" width="1600" height="1000" alt="Halaman pelajaran Sirah bab 9 dengan teks Arab dan terjemah" loading="lazy" decoding="async"></button><figcaption>Pelajaran bab 9, tentang peletakan Hajar Aswad.</figcaption></figure>
+  </div>
+  <p class="catatan" style="margin-top:2.4rem">Peristiwa, tahun, dan tanggalnya mengikuti kitab <span lang="ar">تلخيص خلاصة نور اليقين</span> juz 1, seperti di aplikasi. Jalur bergaris putus dan letak Habasyah pada peta adalah perkiraan.</p>
+  </div>
+</section>
+
+<!-- ============ AQIDAH: rak kitab ============ -->
+<section class="bab" id="aqidah" style="--bidang:#241709">
+  <div class="lapis">
+  <div class="kepala">
+    <div class="lafal"><svg class="aksara muncul" style="--l:0.715" viewBox="46 -1230 1845 1743" role="img" aria-label="عَقِيدَةٌ"><g transform="translate(-69 0)"><path class="h" style="--d:4" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="a" d="M158 -326Q174 -337 199 -323Q263 -286 290 -227Q317 -169 303 -106Q290 -46 252 -11Q214 24 165 24Q97 26 75 -24Q53 -73 74 -153Q95 -234 151 -299Q153 -301 153 -312Q153 -324 158 -326ZM253 -111Q265 -120 248 -141Q201 -199 159 -197Q138 -197 123 -168Q108 -139 112 -123Q121 -86 170 -86Q221 -86 253 -111ZM214 -613Q216 -616 222 -615Q242 -608 260 -598Q277 -588 293 -574Q297 -570 294 -565L246 -489Q244 -486 237 -491Q234 -494 220 -502Q206 -511 180 -526L142 -467Q139 -462 132 -468Q128 -471 111 -482Q94 -493 62 -512Q58 -515 61 -518L110 -591Q112 -594 118 -593Q135 -588 150 -580Q165 -571 178 -560Z"/></g><g transform="translate(330 0)"><path class="h" style="--d:3" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(369 0)"><path class="r3" d="M471 -90Q487 -85 491 -64Q496 -40 490 -20Q484 0 471 0Q406 -4 382 -109Q378 -126 376 -134Q374 -143 374 -143Q371 -151 368 -142Q336 -57 288 -38Q227 -13 120 -20Q37 -26 77 -151Q82 -166 92 -167Q102 -168 106 -154Q115 -125 133 -121Q230 -100 308 -131Q346 -146 359 -187Q360 -193 345 -294Q338 -344 334 -376Q330 -407 328 -418Q325 -440 331 -452Q339 -469 345 -482Q351 -494 354 -502Q357 -510 364 -509Q372 -507 373 -499Q385 -394 398 -310Q412 -227 426 -165Q441 -97 471 -90Z"/></g><g transform="translate(840 0)"><path class="a" d="M244 -90Q262 -85 263 -79Q265 -71 263 -55Q256 0 244 0Q190 0 136 -61Q90 -6 0 0Q-10 0 -13 -15L-21 -57Q-24 -66 -17 -78Q-11 -88 0 -90Q110 -99 148 -156Q153 -164 162 -164Q171 -164 171 -155Q171 -147 173 -143Q206 -98 244 -90ZM168 64Q170 61 176 62Q196 69 214 79Q231 89 247 103Q251 107 248 112L200 188Q198 191 191 186Q188 183 174 174Q160 166 134 151L96 210Q93 215 86 209Q82 206 65 195Q48 184 16 165Q12 162 15 159L64 86Q66 83 72 84Q89 89 104 98Q119 106 132 117Z"/></g><g transform="translate(984 0)"><path class="h" style="--d:1" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(1084 0)"><path class="r2" d="M283 -379Q286 -379 288 -378Q290 -378 292 -377Q316 -362 323 -322Q336 -246 306 -179Q299 -163 290 -147Q281 -131 270 -115Q301 -104 328 -98Q355 -91 378 -90Q388 -90 390 -65Q396 -2 378 0Q298 9 172 -58Q134 -39 77 -20Q17 0 0 0Q-12 0 -18 -22Q-21 -33 -20 -44Q-20 -55 -18 -66Q-13 -89 0 -90Q29 -95 55 -102Q81 -108 106 -116Q99 -160 118 -211Q134 -252 162 -288Q189 -324 230 -355Q262 -379 283 -379ZM238 -273Q190 -278 151 -222Q140 -208 162 -178Q185 -148 213 -148Q242 -148 279 -187Q282 -262 238 -273ZM235 -667Q237 -670 243 -669Q263 -662 280 -652Q298 -642 314 -628Q318 -624 315 -619L267 -543Q265 -540 258 -545Q255 -548 241 -556Q227 -565 201 -580L163 -521Q160 -516 153 -522Q149 -525 132 -536Q115 -547 83 -566Q79 -569 82 -572L131 -645Q133 -648 139 -647Q156 -642 171 -634Q186 -625 199 -614Z"/></g><g transform="translate(1386 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1462 0)"><path class="r1" d="M414 -251 394 -171Q391 -163 376 -157Q347 -147 310 -132Q274 -118 230 -100L0 0Q-23 0 -30 -37Q-37 -74 0 -90Q2 -91 20 -98Q37 -106 69 -119Q23 -157 34 -210Q59 -341 192 -397Q216 -407 257 -386Q299 -364 328 -331Q339 -319 331 -310Q323 -301 311 -306Q253 -330 180 -313Q109 -297 91 -255Q84 -239 113 -213Q141 -188 169 -183Q250 -171 354 -238Q365 -245 375 -251Q385 -257 393 -261Q420 -277 414 -251Z"/></g></svg><p><span>Wazan<span lang="ar">فَعِيلَةٌ</span></span><span>Akar<span lang="ar">ع ق د</span></span></p></div>
+    <div><h2>Dua belas kitab dalam satu rak</h2><p class="uraian">Kajian Kitab Aqidah memuat teks Arab, terjemah, dan tautan ke halaman kitab aslinya. Tebal setiap buku di rak ini mengikuti jumlah pelajarannya.</p><div class="aksi"><a class="tombol" href="/aqidah/">Buka aplikasi</a><a href="/karya/aqidah/">Baca selengkapnya</a></div></div>
+  </div>
+  <div class="rak" data-mulai="2">
+    <div class="deret" role="group" aria-label="Pilih kitab"><button type="button" aria-pressed="false" aria-label="I‘tiqad al-Imam asy-Syafi‘i" style="--t:39;--h:78;--k:#5b2a1c" data-ar="اعْتِقَادُ الْإِمَامِ الشَّافِعِيِّ" data-id="I‘tiqad al-Imam asy-Syafi‘i" data-penulis="Imam Muhammad bin Idris asy-Syafi‘i (w. 204 H)" data-jml="8" data-soal="40" data-label="bagian"><span lang="ar">اعْتِقَادُ الْإِمَامِ الشَّافِعِيِّ</span></button><button type="button" aria-pressed="false" aria-label="Kasyf asy-Syubuhat" style="--t:50;--h:84;--k:#1f4a3a" data-ar="كَشْفُ الشُّبُهَاتِ" data-id="Kasyf asy-Syubuhat" data-penulis="Imam Muhammad bin ‘Abdul Wahhab (w. 1206 H)" data-jml="17" data-soal="85" data-label="bagian"><span lang="ar">كَشْفُ الشُّبُهَاتِ</span></button><button type="button" aria-pressed="true" aria-label="Kitab at-Tauhid" style="--t:109;--h:96;--k:#5a3a14" data-ar="كِتَابُ التَّوْحِيدِ" data-id="Kitab at-Tauhid" data-penulis="Imam Muhammad bin ‘Abdul Wahhab (w. 1206 H)" data-jml="67" data-soal="335" data-label="bab"><span lang="ar">كِتَابُ التَّوْحِيدِ</span></button><button type="button" aria-pressed="false" aria-label="Badzl al-Masa‘i (Syarah Risalah I‘tiqad al-Imam asy-Syafi‘i)" style="--t:51;--h:88;--k:#23344f" data-ar="بَذْلُ الْمَسَاعِي" data-id="Badzl al-Masa‘i (Syarah Risalah I‘tiqad al-Imam asy-Syafi‘i)" data-penulis="Syaikh ‘Abdul ‘Aziz bin ‘Abdillah ar-Rajihi" data-jml="18" data-soal="90" data-label="bagian"><span lang="ar">بَذْلُ الْمَسَاعِي</span></button><button type="button" aria-pressed="false" aria-label="At-Ta‘liq ‘ala al-‘Aqidah ath-Thahawiyyah" style="--t:49;--h:80;--k:#4a1f2a" data-ar="التَّعْلِيقُ عَلَى الطَّحَاوِيَّةِ" data-id="At-Ta‘liq ‘ala al-‘Aqidah ath-Thahawiyyah" data-penulis="Syaikh Shalih bin ‘Abdillah al-‘Ushaimi" data-jml="16" data-soal="80" data-label="bagian"><span lang="ar">التَّعْلِيقُ عَلَى الطَّحَاوِيَّةِ</span></button><button type="button" aria-pressed="false" aria-label="Al-Ihkam fi Sabr Ahwal al-Hukkam" style="--t:47;--h:76;--k:#33401e" data-ar="الْإِحْكَامُ فِي سَبْرِ أَحْوَالِ الْحُكَّامِ" data-id="Al-Ihkam fi Sabr Ahwal al-Hukkam" data-penulis="Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili" data-jml="14" data-soal="70" data-label="bagian"><span lang="ar">الْإِحْكَامُ فِي سَبْرِ أَحْوَالِ الْحُكَّامِ</span></button><button type="button" aria-pressed="false" aria-label="Al-Ilhad: Sarana, Bahaya, dan Cara Menghadapinya" style="--t:47;--h:82;--k:#3a2a4a" data-ar="الْإِلْحَادُ" data-id="Al-Ilhad: Sarana, Bahaya, dan Cara Menghadapinya" data-penulis="Dr. Shalih bin ‘Abdul ‘Aziz bin ‘Utsman Sindi" data-jml="14" data-soal="70" data-label="bagian"><span lang="ar">الْإِلْحَادُ</span></button><button type="button" aria-pressed="false" aria-label="At-Ta‘rif bi Ahl as-Sunnah: Mengenal Ahlus Sunnah, Akidah dan Keistimewaannya, serta Tingkatan Agama" style="--t:45;--h:86;--k:#6a3a1a" data-ar="التَّعْرِيفُ بِأَهْلِ السُّنَّةِ" data-id="At-Ta‘rif bi Ahl as-Sunnah: Mengenal Ahlus Sunnah, Akidah dan Keistimewaannya, serta Tingkatan Agama" data-penulis="Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili" data-jml="13" data-soal="65" data-label="bagian"><span lang="ar">التَّعْرِيفُ بِأَهْلِ السُّنَّةِ</span></button><button type="button" aria-pressed="false" aria-label="At-Ta‘liq ‘ala Mawadhi‘ min Syarh al-‘Aqidah ath-Thahawiyyah" style="--t:72;--h:98;--k:#18413f" data-ar="التَّعْلِيقُ عَلَى شَرْحِ الطَّحَاوِيَّةِ" data-id="At-Ta‘liq ‘ala Mawadhi‘ min Syarh al-‘Aqidah ath-Thahawiyyah" data-penulis="Syaikh Muhammad bin Shalih al-‘Utsaimin" data-jml="36" data-soal="175" data-label="bagian"><span lang="ar">التَّعْلِيقُ عَلَى شَرْحِ الطَّحَاوِيَّةِ</span></button><button type="button" aria-pressed="false" aria-label="At-Tanbihat al-Jaliyyah: Peringatan dari Istighatsah Syirik" style="--t:41;--h:79;--k:#54261a" data-ar="التَّنْبِيهَاتُ الْجَلِيَّةُ" data-id="At-Tanbihat al-Jaliyyah: Peringatan dari Istighatsah Syirik" data-penulis="Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili" data-jml="9" data-soal="45" data-label="bagian"><span lang="ar">التَّنْبِيهَاتُ الْجَلِيَّةُ</span></button><button type="button" aria-pressed="false" aria-label="‘Aqidah Ahl as-Sunnah fi al-Bid‘ah wa at-Tabdi‘" style="--t:51;--h:90;--k:#2b3a2a" data-ar="الْبِدْعَةُ وَالتَّبْدِيعُ" data-id="‘Aqidah Ahl as-Sunnah fi al-Bid‘ah wa at-Tabdi‘" data-penulis="Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili" data-jml="18" data-soal="90" data-label="bagian"><span lang="ar">الْبِدْعَةُ وَالتَّبْدِيعُ</span></button><button type="button" aria-pressed="false" aria-label="Qawa‘id Ahl as-Sunnah fi al-Asma’ wa ash-Shifat" style="--t:44;--h:83;--k:#463015" data-ar="قَوَاعِدُ الْأَسْمَاءِ وَالصِّفَاتِ" data-id="Qawa‘id Ahl as-Sunnah fi al-Asma’ wa ash-Shifat" data-penulis="Prof. Dr. Shalih bin ‘Abdul ‘Aziz bin ‘Utsman Sindi" data-jml="12" data-soal="60" data-label="bagian"><span lang="ar">قَوَاعِدُ الْأَسْمَاءِ وَالصِّفَاتِ</span></button></div>
+    <div class="ket" aria-live="polite">
+      <p lang="ar">كِتَابُ التَّوْحِيدِ</p><h3>Kitab at-Tauhid</h3><p class="penulis">Imam Muhammad bin ‘Abdul Wahhab (w. 1206 H)</p>
+      <p class="isi-kitab"><span><b class="jp">67</b><span class="jl">bab</span></span><span><b class="js">335</b>soal</span></p>
+    </div>
+  </div>
+  <div class="bingkai-dua">
+    <figure class="layar"><button type="button" data-besar="/aset/gambar/aqidah-pelajaran-1600.webp" aria-label="Perbesar gambar: Pelajaran Kitab at-Tauhid bab 1 dengan ayat, hadits, dan terjemah"><img src="/aset/gambar/aqidah-pelajaran-800.webp" srcset="/aset/gambar/aqidah-pelajaran-800.webp 800w, /aset/gambar/aqidah-pelajaran-1600.webp 1600w" sizes="(max-width: 48rem) 94vw, 62vw" width="1600" height="1000" alt="Pelajaran Kitab at-Tauhid bab 1 dengan ayat, hadits, dan terjemah" loading="lazy" decoding="async"></button><figcaption>Setiap potongan teks mencantumkan sumbernya dan tombol menuju halaman PDF aslinya.</figcaption></figure>
+    <figure class="layar hp"><button type="button" data-besar="/aset/gambar/aqidah-hp.webp" aria-label="Perbesar gambar: Pelajaran Kitab at-Tauhid di ponsel"><img src="/aset/gambar/aqidah-hp.webp" width="640" height="1313" alt="Pelajaran Kitab at-Tauhid di ponsel" loading="lazy" decoding="async"></button><figcaption>Teks yang sama di ponsel.</figcaption></figure>
+  </div>
+  </div>
+</section>
+
+<!-- ============ NAFAS ============ -->
+<section class="bab" id="nafas" style="--bidang:var(--malam)">
+  <div class="lapis">
+  <div class="nafas-atas">
+    <div>
+      <div class="kepala" style="grid-template-columns:1fr">
+        <div class="lafal"><svg class="aksara muncul" style="--l:0.614" viewBox="49 -1230 1584 1594" role="img" aria-label="نَفَسٌ"><g transform="translate(483 0)"><path class="h" style="--d:2" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M941 -183Q944 -194 954 -198Q966 -203 977 -183Q1026 -89 1079 -90Q1109 -91 1101 -34Q1096 0 1079 0Q1005 0 958 -113Q954 -125 949 -112Q924 -31 912 -8Q900 17 875 17Q817 18 767 -28Q714 31 625 20Q623 74 615 116Q607 158 593 189Q574 234 535 264Q417 353 281 350Q112 345 69 209Q57 171 71 100Q85 29 135 -63Q139 -70 144 -70Q151 -70 154 -65Q157 -60 154 -54Q92 62 103 109Q130 225 291 243Q360 251 448 217Q540 182 582 119Q604 41 545 -47Q539 -57 542 -66L565 -149Q571 -168 581 -155Q594 -132 605 -99Q615 -66 711 -80Q760 -88 786 -137Q790 -143 793 -150Q796 -158 799 -166Q805 -183 812 -184Q818 -185 824 -179Q830 -174 828 -166L818 -137Q813 -118 828 -110Q867 -88 909 -99Q922 -102 941 -183Z"/></g><g transform="translate(1028 0)"><path class="h" style="--d:1" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1079 0)"><path class="r2" d="M283 -379Q286 -379 288 -378Q290 -378 292 -377Q316 -362 323 -322Q336 -246 306 -179Q299 -163 290 -147Q281 -131 270 -115Q301 -104 328 -98Q355 -91 378 -90Q388 -90 390 -65Q396 -2 378 0Q298 9 172 -58Q134 -39 77 -20Q17 0 0 0Q-12 0 -18 -22Q-21 -33 -20 -44Q-20 -55 -18 -66Q-13 -89 0 -90Q29 -95 55 -102Q81 -108 106 -116Q99 -160 118 -211Q134 -252 162 -288Q189 -324 230 -355Q262 -379 283 -379ZM238 -273Q190 -278 151 -222Q140 -208 162 -178Q185 -148 213 -148Q242 -148 279 -187Q282 -262 238 -273ZM221 -645Q223 -648 229 -647Q269 -633 300 -605Q304 -601 301 -597L254 -521Q251 -516 244 -522Q240 -525 223 -536Q206 -547 174 -566Q169 -569 172 -572Z"/></g><g transform="translate(1245 0)"><path class="h" style="--d:0" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1457 0)"><path class="r1" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM69 -498Q71 -501 77 -500Q117 -486 148 -458Q152 -454 149 -450L102 -374Q99 -369 92 -375Q88 -378 71 -389Q54 -400 22 -419Q17 -422 20 -425Z"/></g></svg><p><span>Wazan<span lang="ar">فَعَلٌ</span></span><span>Akar<span lang="ar">ن ف س</span></span></p></div>
+        <div><h2>Pelajaran yang bernapas</h2><p class="uraian">NAFAS adalah media IPA kelas VIII tentang sistem pernapasan, saya kembangkan bersama tim guru di sekolah. Biru untuk oksigen, jingga untuk karbon dioksida.</p></div>
+      </div>
+      <div class="napas-kendali"><button type="button">Tahan untuk menarik napas</button><output><b style="font-weight:500">2.500</b> mL<small>volume udara di paru-paru</small></output></div>
+      <div class="aksi"><a class="tombol" href="/nafas/">Buka NAFAS</a><a href="/karya/nafas/">Baca selengkapnya</a></div>
+    </div>
+    <div class="paru"><canvas role="img" aria-label="Paru-paru dari titik-titik udara yang mengembang dan mengempis"></canvas></div>
+  </div>
+  <div class="banding">
+    <div class="geser">
+      <img src="/aset/gambar/nafas-tarik.webp" width="1126" height="1066" alt="Saat menarik napas: diafragma mendatar dan paru-paru mengembang" loading="lazy">
+      <div class="atas-g"><img src="/aset/gambar/nafas-embus.webp" width="1126" height="1066" alt="Saat mengembuskan napas: diafragma melengkung dan paru-paru mengempis" loading="lazy"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan embusan dan tarikan napas">
+      <span class="garis-g" aria-hidden="true"></span><span class="tag ki" aria-hidden="true">Embuskan</span><span class="tag ka" aria-hidden="true">Tarik</span>
+    </div>
+    <div><h3>Geser untuk membandingkan</h3><p>Paru-paru tidak punya otot sendiri. Diafragma yang bekerja: ia mendatar saat udara masuk, dan melengkung kembali saat udara keluar. Di NAFAS, siswa menggerakkannya sendiri.</p></div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ SISTEM SEKOLAH ============ -->
+<section class="bab kertas" id="sistem">
+  <div class="lapis">
+  <div class="kepala">
+    <div class="lafal"><svg class="aksara muncul" style="--l:0.540" viewBox="50 -1230 1392 1760" role="img" aria-label="نِظَامٌ"><g transform="translate(-54 0)"><path class="h" style="--d:3" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="r3" d="M104 -126Q109 -158 118 -190Q126 -221 140 -250Q169 -309 202 -321Q249 -339 316 -282Q334 -267 350 -250Q366 -233 381 -214Q390 -203 389 -193Q382 -150 377 -124Q372 -99 370 -94Q365 -83 353 -86Q188 -125 104 -26Q96 -16 99 -6Q135 126 165 280Q210 512 173 516Q161 517 158 490Q154 442 143 386Q132 330 116 267Q56 37 65 -20Q70 -58 80 -84Q91 -111 104 -126ZM156 -163Q174 -171 196 -176Q218 -182 243 -185Q206 -216 188 -210Q161 -202 156 -163Z"/></g><g transform="translate(452 0)"><path class="a" d="M77 -720Q81 -727 84 -726Q89 -726 92 -705Q110 -550 116 -440Q121 -336 124 -273Q128 -210 129 -188Q136 -96 229 -90Q256 -88 250 -54Q241 0 229 0Q98 0 89 -122Q85 -173 82 -224Q80 -276 78 -328Q75 -432 66 -496Q57 -561 42 -643Q39 -658 45 -668Z"/></g><g transform="translate(654 0)"><path class="h" style="--d:1" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(681 0)"><path class="r2" d="M334 -24Q259 1 142 2Q83 3 48 2Q12 1 0 0Q-8 -2 -15 -23Q-36 -87 0 -90L43 -91L98 -150Q99 -246 91 -362Q83 -478 66 -613Q64 -633 62 -645Q61 -657 59 -661Q55 -675 83 -729Q86 -735 91 -735Q96 -735 99 -728Q120 -674 141 -653Q153 -642 141 -627L124 -605Q119 -599 121 -583Q147 -379 142 -295Q141 -279 136 -250Q131 -220 123 -178Q246 -281 306 -309Q369 -338 399 -328Q446 -315 474 -257Q479 -248 476 -228Q462 -151 408 -103Q446 -93 482 -90Q518 -86 552 -90Q566 -92 570 -72Q579 -33 569 -17Q558 0 552 0Q454 8 334 -24ZM367 -207Q304 -254 192 -177Q164 -158 138 -136Q113 -114 90 -91Q269 -101 404 -169Q394 -187 367 -207ZM326 -547Q328 -550 334 -549Q374 -535 405 -507Q409 -503 406 -499L359 -423Q356 -418 349 -424Q345 -427 328 -438Q311 -449 279 -468Q274 -471 277 -474Z"/></g><g transform="translate(1054 0)"><path class="h" style="--d:0" d="M354 317Q379 302 372 327L362 359Q359 372 340 383L146 495Q137 500 132 498Q128 495 128 486V469Q128 461 146 446Z"/></g><g transform="translate(1232 0)"><path class="r1" d="M60 -211 88 -273Q96 -291 106 -274Q126 -237 130 -194Q134 -150 121 -98Q97 0 0 0Q-10 0 -21 -51Q-26 -77 -16 -86Q-10 -91 0 -90Q59 -87 89 -122Q91 -124 89 -129Q83 -157 62 -187Q54 -198 60 -211ZM69 -498Q71 -501 77 -500Q117 -486 148 -458Q152 -454 149 -450L102 -374Q99 -369 92 -375Q88 -378 71 -389Q54 -400 22 -419Q17 -422 20 -425Z"/></g></svg><p><span>Wazan<span lang="ar">فِعَالٌ</span></span><span>Akar<span lang="ar">ن ظ م</span></span></p></div>
+    <div><h2>Satu tugas, sampai ke asrama</h2><p class="uraian">Di pondok, guru bertemu santri di kelas dan musyrif mendampingi mereka di asrama. Dasbor Tugas menyambungkan keduanya.</p></div>
+  </div>
+  <ol class="alur">
+    <li><h3>Guru memberi tugas</h3><p>Tugas dari kelas dicatat sekali di dasbor.</p></li>
+    <li><h3>Kamar ditemukan</h3><p>Santri di kelas itu dicocokkan dengan kamar asramanya.</p></li>
+    <li><h3>Musyrif menerima</h3><p>Tugas sampai ke musyrif sesuai kamar santri.</p></li>
+    <li><h3>WhatsApp mengingatkan</h3><p>Pengingat terkirim otomatis sehari sebelum tenggat.</p></li>
+  </ol>
+  <div class="baris">
+    <div><h3>Rapor Digital</h3><p class="ket-3">Untuk SMP dan SMA</p><span class="status">Khusus internal sekolah</span></div>
+    <div><p>Guru mengisi nilai mata pelajarannya sendiri dengan PIN. Rapor sekolah dan rapor pondok (Arab–Indonesia) lalu tersusun otomatis, dan tersimpan per tahun ajaran.</p><figure class="layar"><button type="button" data-besar="/aset/gambar/rapor-nilai-1600.webp" aria-label="Perbesar gambar: Layar input nilai Rapor Digital dengan data contoh"><img src="/aset/gambar/rapor-nilai-800.webp" srcset="/aset/gambar/rapor-nilai-800.webp 800w, /aset/gambar/rapor-nilai-1600.webp 1600w" sizes="(max-width: 48rem) 94vw, 62vw" width="1600" height="1000" alt="Layar input nilai Rapor Digital dengan data contoh" loading="lazy" decoding="async"></button><figcaption>Nama dan nilai pada gambar ini hanya contoh.</figcaption></figure></div>
+  </div>
+  <div class="baris">
+    <div><h3>SIAKAD</h3><p class="ket-3">Pusat data akademik pesantren</p><span class="status">Khusus internal sekolah</span></div>
+    <div><ul class="poin"><li>Data santri, rombel, jadwal, dan kalender akademik.</li><li>Piket harian, kehadiran guru, dan guru pengganti.</li><li>Laporan bulanan kepala divisi kepada Direktur Pendidikan.</li><li>Supervisi guru, serta poin pelanggaran dan penghargaan santri.</li></ul><div class="aksi"><a href="/karya/sistem/">Baca tentang ketiga sistem ini</a></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ SEMUA KARYA ============ -->
+<section class="bab" id="semua" style="--bidang:var(--malam)">
+  <div class="lapis">
+  <h2 class="judul-2">Semua karya</h2>
+  <ul class="daftar">
+    <li><a class="br" href="/karya/tashrif/"><b>Kitab <span style="white-space:nowrap">at-Tashrif</span> Digital</b><span>Santri kelas 7, 8, dan 9</span><span class="st buka">Bisa dicoba</span></a></li>
+    <li><a class="br" href="/karya/sirah/"><b>Sirah Nabawiyah Digital</b><span>Santri kelas 7</span><span class="st buka">Bisa dicoba</span></a></li>
+    <li><a class="br" href="/karya/aqidah/"><b>Kajian Kitab Aqidah</b><span>Santri dan ustadz</span><span class="st buka">Bisa dicoba</span></a></li>
+    <li><a class="br" href="/karya/nafas/"><b>NAFAS</b><span>Siswa IPA kelas VIII</span><span class="st buka">Bisa dicoba</span></a></li>
+    <li><a class="br" href="/karya/sistem/#siakad"><b>SIAKAD Urwah Bin Zubair</b><span>Pimpinan, guru, wali kelas, dan musyrif</span><span class="st">Internal sekolah</span></a></li>
+    <li><a class="br" href="/karya/sistem/#rapor"><b>Rapor Digital SMP dan SMA</b><span>Guru dan wali kelas</span><span class="st">Internal sekolah</span></a></li>
+    <li><a class="br" href="/karya/sistem/#dasbor"><b>Dasbor Tugas <span style="white-space:nowrap">Guru–Musyrif</span></b><span>Guru dan musyrif asrama</span><span class="st">Internal sekolah</span></a></li>
+    <li><a class="br" href="/karya/android/#lms"><b>LMS UBZ</b><span>Santri dan guru, lewat ponsel</span><span class="st">Internal sekolah</span></a></li>
+    <li><a class="br" href="/karya/android/#rekam"><b>Rekam &amp; Transkrip</b><span>Notulen rapat dan kajian</span><span class="st">Internal sekolah</span></a></li>
+    <li><a class="br" href="/karya/android/#apk"><b>APK Khusus</b><span>Guru dan staf</span><span class="st">Internal sekolah</span></a></li>
+  </ul>
+  <div class="baris">
+    <div><h3>Kurikulum dan mutu</h3></div>
+    <div><ul class="poin"><li>Mengolah Rapor Pendidikan 2025 SMP IT Urwah Bin Zubair menjadi analisis indikator prioritas dan rencana aksi penjaminan mutu.</li><li>Menyusun pembagian mata pelajaran diniyah dan umum, termasuk jenjang Kitab at-Tashrif untuk kelas 7 sampai 9.</li></ul></div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ GILIRAN ANDA ============ -->
+<section class="bab" id="giliran" style="--bidang:#241709">
+  <div class="lapis kuis">
+    <div>
+      <h2 class="judul-2">Giliran Anda</h2>
+      <p class="pesan" aria-live="polite">Ketuk huruf tambahannya. Huruf yang tersisa adalah akarnya.</p>
+      <div class="urut" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="aksi"><button class="tombol lagi" type="button" hidden>Kata berikutnya</button></div>
+    </div>
+    <div class="papan-k"><svg class="aksara" role="group" aria-label="Kata latihan"></svg></div>
+  </div>
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section class="bab kontak" id="kontak" style="--bidang:var(--malam)">
+  <div class="lapis">
+  <div class="kepala">
+    <div class="lafal"><svg class="aksara muncul" style="--l:0.854" viewBox="-52 -1230 2204 1574" role="img" aria-label="مُرَاسَلَةٌ"><g transform="translate(-151 0)"><path class="h" style="--d:5" d="M298 -1106Q312 -1104 318 -1084Q321 -1074 323 -1063Q325 -1052 324 -1041Q323 -1031 322 -1020Q320 -1009 316 -998Q333 -988 340 -983Q348 -978 347 -974L340 -941Q337 -925 316 -938Q308 -943 302 -948Q295 -952 292 -955Q249 -875 158 -848Q136 -841 133 -855Q130 -869 154 -876Q237 -900 273 -968Q238 -994 234 -1008Q229 -1024 238 -1049Q243 -1062 249 -1073Q255 -1084 263 -1092Q279 -1108 298 -1106ZM213 -1012Q215 -1012 216 -1012Q219 -1009 216 -1000L208 -974Q202 -958 185 -962Q168 -968 159 -992Q150 -1016 156 -1042Q167 -1089 207 -1132Q298 -1232 337 -1213Q352 -1205 353 -1187Q355 -1167 342 -1147Q331 -1130 316 -1145Q289 -1172 250 -1143Q233 -1131 221 -1118Q209 -1106 201 -1094Q182 -1065 181 -1048Q180 -1030 190 -1020Q200 -1010 213 -1012ZM289 -1045Q278 -1057 259 -1047Q250 -1042 261 -1033Q269 -1026 277 -1022Q285 -1017 292 -1014Q296 -1013 294 -1028Q292 -1040 289 -1045Z"/></g><g transform="translate(0 0)"><path class="a" d="M315 -106Q345 -24 409 -17Q427 -15 432 13Q434 26 434 40Q434 54 430 68Q423 94 412 96Q378 99 349 78Q288 31 257 -109Q239 -23 209 -17Q194 -14 176 -13Q157 -12 134 -13Q88 -15 80 -23Q55 -44 63 -67Q90 -146 104 -161Q124 -184 154 -205Q184 -226 224 -245L218 -285Q217 -295 216 -302Q216 -309 218 -313L238 -360Q246 -379 255 -346Q266 -276 282 -216Q297 -156 315 -106ZM234 -193Q220 -189 204 -183Q188 -177 171 -166Q154 -156 141 -143Q128 -130 120 -114Q162 -87 233 -111Q245 -116 245 -140ZM116 -483Q118 -486 124 -485Q144 -478 162 -468Q179 -458 195 -444Q199 -440 196 -435L148 -359Q146 -356 139 -361Q136 -364 122 -372Q108 -381 82 -396L44 -337Q41 -332 34 -338Q30 -341 13 -352Q-4 -363 -36 -382Q-40 -385 -37 -388L12 -461Q14 -464 20 -463Q37 -458 52 -450Q67 -441 80 -430Z"/></g><g transform="translate(130 0)"><path class="h" style="--d:4" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(404 0)"><path class="r3" d="M-21 21Q-12 -19 5 -17Q29 -14 36 -22Q56 -45 42 -133Q11 -330 -6 -445Q-24 -560 -29 -593Q-33 -624 -29 -636L-7 -688Q12 -719 15 -693Q44 -461 66 -330Q88 -200 101 -170Q136 -90 188 -90Q205 -90 212 -63Q218 -41 209 -20Q200 0 188 0Q114 0 70 -86Q74 84 7 96Q-9 99 -17 92Q-27 84 -26 63Q-25 52 -24 42Q-23 31 -21 21Z"/></g><g transform="translate(637 0)"><path class="h" style="--d:3" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(591 0)"><path class="r2" d="M485 -285Q489 -290 496 -279Q504 -267 505 -229Q507 -189 498 -153Q477 -72 446 -71Q373 -68 321 -122Q287 -40 225 -23Q164 -7 100 -75Q48 0 0 0Q-10 0 -18 -44Q-25 -87 0 -90Q98 -101 150 -191Q153 -196 157 -196Q162 -196 165 -192Q170 -185 150 -148Q166 -119 231 -117Q309 -115 350 -252Q352 -259 356 -259Q362 -259 365 -255Q368 -250 367 -245L357 -203Q378 -181 418 -169Q459 -157 465 -172Q471 -186 456 -230Q454 -236 485 -285Z"/></g><g transform="translate(1159 0)"><path class="a" d="M89 -670Q110 -719 116 -672L139 -427Q177 -96 130 -7Q123 5 119 -1Q115 -6 115 -18Q117 -102 103 -207Q103 -211 82 -397L60 -578Q58 -598 64 -612Z"/></g><g transform="translate(1359 464)"><path class="h" style="--d:1" d="M354 -1021Q379 -1036 372 -1011L362 -979Q359 -966 340 -955L146 -843Q137 -838 132 -840Q128 -843 128 -852V-869Q128 -877 146 -892Z"/></g><g transform="translate(1376 0)"><path class="r1" d="M473 0Q386 45 329 114Q303 145 283 172Q263 199 249 222Q175 343 100 329Q58 322 32 282Q9 249 15 180Q21 114 77 8Q81 2 87 0Q93 -2 95 3Q97 9 96 12Q95 14 89 26Q83 39 72 62Q52 102 46 142Q35 220 99 241Q140 255 172 232Q204 211 234 158Q271 93 310 44Q349 -5 392 -39Q409 -53 430 -66Q450 -78 473 -90Q492 -100 492 -82Q491 -63 490 -46Q488 -28 485 -13Q484 -6 473 0Z"/></g><g transform="translate(1757 0)"><path class="h" style="--d:0" d="M311 -1146Q326 -1149 339 -1130Q364 -1091 339 -1026Q347 -1022 352 -1018Q358 -1015 362 -1013Q375 -1007 368 -993L357 -972Q351 -962 342 -965Q338 -967 331 -970Q324 -973 315 -978Q246 -886 158 -843Q139 -833 132 -845Q124 -860 146 -872Q235 -924 289 -993Q259 -1009 247 -1021Q223 -1043 234 -1070Q262 -1138 311 -1146ZM300 -1082Q278 -1102 264 -1079Q260 -1073 269 -1064Q279 -1054 311 -1039Q316 -1070 300 -1082Z"/></g><g transform="translate(1849 0)"><path class="a" d="M0 -90Q56 -120 131 -144Q138 -147 129 -150L112 -157Q97 -163 100 -177Q114 -236 130 -260Q140 -273 153 -273Q213 -270 255 -246Q295 -223 288 -157Q281 -119 238 -96Q210 -81 182 -70Q153 -58 123 -49Q89 -39 58 -26Q28 -14 0 0Q-19 -10 -19 -31Q-19 -55 -10 -71Z"/></g></svg><p><span>Wazan<span lang="ar">مُفَاعَلَةٌ</span></span><span>Akar<span lang="ar">ر س ل</span></span></p></div>
+    <div><h2>Mari berkirim surat</h2><p class="uraian">Untuk kerja sama media pembelajaran, diskusi shorof, atau bertukar materi ajar.</p></div>
+  </div>
+  <a class="surat" href="mailto:hizbullahafdhal@urwahbinzubair.sch.id">hizbullahafdhal<wbr>@urwahbinzubair.sch.id</a>
+  <div class="aksi"><button class="salin" type="button" data-salin="hizbullahafdhal@urwahbinzubair.sch.id">Salin alamat</button></div>
+  </div>
+</section>
 </main>
-
-<footer class="wrap">
-  <p>© <span id="y">2026</span> Hizbullah Afdhal</p>
-</footer>
-
-</div>
-
-<button class="to-top glass" type="button" aria-label="Kembali ke atas">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
-<div class="toast glass" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  var d = document, root = d.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = matchMedia('(pointer: fine)').matches;
-
-  try { d.getElementById('y').textContent = new Date().getFullYear(); } catch (e) {}
-
-  /* ---------- Intro (sekali per sesi) ---------- */
-  var intro = d.getElementById('intro');
-  var seen = false;
-  try { seen = sessionStorage.getItem('afdhal-intro') === '1'; } catch (e) {}
-  function ready() { d.body.classList.add('ready'); }
-  function endIntro() {
-    if (!intro || intro.dataset.state) return;
-    intro.dataset.state = 'out';
-    intro.classList.add('leaving');
-    d.body.classList.remove('locked');
-    ready();
-    try { sessionStorage.setItem('afdhal-intro', '1'); } catch (e) {}
-    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 950);
-  }
-  if (!intro || seen || reduce) {
-    if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-    requestAnimationFrame(function () { requestAnimationFrame(ready); });
-  } else {
-    d.body.classList.add('locked');
-    var timer = setTimeout(endIntro, 3100);
-    intro.addEventListener('click', function () { clearTimeout(timer); endIntro(); });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') { clearTimeout(timer); endIntro(); } });
-  }
-
-  /* ---------- Muncul saat digulir ---------- */
-  var rev = [].slice.call(d.querySelectorAll('.reveal'));
-  rev.forEach(function (el) {
-    var sib = [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
-    el.style.setProperty('--i', sib.indexOf(el));
-  });
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
-    rev.forEach(function (el) { io.observe(el); });
-  } else {
-    rev.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* ---------- Sorotan dan kemiringan kartu ---------- */
-  if (fine && !reduce) {
-    [].forEach.call(d.querySelectorAll('.card'), function (c) {
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.setProperty('--mx', (x * 100) + '%');
-        c.style.setProperty('--my', (y * 100) + '%');
-        if (c.classList.contains('tilt')) {
-          c.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
-          c.style.setProperty('--ry', ((x - .5) * 6).toFixed(2) + 'deg');
-        }
-      });
-      c.addEventListener('pointerleave', function () {
-        c.style.setProperty('--rx', '0deg');
-        c.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  /* ---------- Bilah navigasi, progres, tombol ke atas ---------- */
-  var nav = d.querySelector('.nav'), bar = d.querySelector('.progress'), toTop = d.querySelector('.to-top'), hero = d.querySelector('.hero');
-  var ticking = false;
-  function onScroll() {
-    var sy = window.scrollY || 0, h = root.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, sy / h) : 0) + ')';
-    nav.classList.toggle('show', sy > (hero ? hero.offsetHeight * .6 : 400));
-    toTop.classList.toggle('show', sy > 900);
-    if (!reduce) root.style.setProperty('--sy', sy);
-    ticking = false;
-  }
-  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
-  toTop.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-
-  var links = [].slice.call(d.querySelectorAll('.nav-links a'));
-  var list = d.querySelector('.nav-links');
-  if ('IntersectionObserver' in window) {
-    var so = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) {
-          var on = a.getAttribute('href') === '#' + e.target.id;
-          a.classList.toggle('on', on);
-          if (on && list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    [].forEach.call(d.querySelectorAll('main section[id]'), function (s) { so.observe(s); });
-  }
-
-  /* ---------- Salin email ---------- */
-  var cp = d.querySelector('[data-copy]'), toast = d.querySelector('.toast'), tt;
-  function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2600); }
-  if (cp) cp.addEventListener('click', function () {
-    var v = cp.getAttribute('data-copy');
-    function fallback() {
-      var ok = false;
-      try {
-        var t = d.createElement('textarea'); t.value = v; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-        d.body.appendChild(t); t.select(); ok = d.execCommand('copy'); d.body.removeChild(t);
-      } catch (e) {}
-      showToast(ok ? 'Alamat email disalin' : 'Gagal menyalin. Salin manual: ' + v);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(v).then(function () { showToast('Alamat email disalin'); }, fallback);
-    } else { fallback(); }
-  });
-
-  /* ---------- Partikel emas ---------- */
-  var cv = d.getElementById('fx');
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d');
-  var W = 0, H = 0, P = [], rgb = '217,174,87', mx = 0, my = 0, px = 0, py = 0, run = true, raf = 0;
-  function readColor() { var c = getComputedStyle(root).getPropertyValue('--particle').trim(); if (c) rgb = c.replace(/\s+/g, ''); }
-  function mk() {
-    return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + .4,
-      vx: (Math.random() - .5) * .18, vy: -(Math.random() * .22 + .04),
-      z: Math.random() * .8 + .2, t: Math.random() * 6.28, s: Math.random() < .14 };
-  }
-  function size() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), nw = innerWidth, nh = innerHeight;
-    var regen = !P.length || Math.abs(nw - W) > 60;
-    W = nw; H = nh;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (regen) {
-      var n = Math.round(Math.min(85, Math.max(26, W * H / 20000)));
-      P = []; for (var i = 0; i < n; i++) P.push(mk());
-    }
-  }
-  function sparkle(x, y, r) {
-    ctx.beginPath();
-    for (var i = 0; i < 16; i++) {
-      var a = i * Math.PI / 8, rr = i % 2 ? r * .42 : r;
-      ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-    }
-    ctx.closePath(); ctx.fill();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    px += (mx - px) * .05; py += (my - py) * .05;
-    var pts = [];
-    for (var i = 0; i < P.length; i++) {
-      var p = P[i];
-      if (!reduce) { p.x += p.vx; p.y += p.vy; p.t += .018; }
-      if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
-      if (p.x < -12) p.x = W + 12; else if (p.x > W + 12) p.x = -12;
-      var x = p.x + px * p.z * 26, y = p.y + py * p.z * 26;
-      var a = (.22 + .5 * (.5 + .5 * Math.sin(p.t))) * p.z;
-      ctx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
-      if (p.s) sparkle(x, y, p.r * 3.4);
-      else { ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.283); ctx.fill(); }
-      pts.push(x, y);
-    }
-    ctx.lineWidth = .6;
-    for (var j = 0; j < pts.length; j += 2) {
-      for (var k = j + 2; k < pts.length; k += 2) {
-        var dx = pts[j] - pts[k], dy = pts[j + 1] - pts[k + 1], q = dx * dx + dy * dy;
-        if (q < 12100) {
-          ctx.strokeStyle = 'rgba(' + rgb + ',' + ((1 - Math.sqrt(q) / 110) * .14).toFixed(3) + ')';
-          ctx.beginPath(); ctx.moveTo(pts[j], pts[j + 1]); ctx.lineTo(pts[k], pts[k + 1]); ctx.stroke();
-        }
-      }
-    }
-    if (run && !reduce) raf = requestAnimationFrame(draw);
-  }
-  readColor(); size(); draw();
-  addEventListener('resize', function () { size(); if (reduce) draw(); });
-  if (fine && !reduce) {
-    addEventListener('pointermove', function (e) {
-      mx = e.clientX / W - .5; my = e.clientY / H - .5;
-      root.style.setProperty('--px', mx.toFixed(3));
-      root.style.setProperty('--py', my.toFixed(3));
-    }, { passive: true });
-  }
-  d.addEventListener('visibilitychange', function () {
-    run = !d.hidden; cancelAnimationFrame(raf);
-    if (run && !reduce) raf = requestAnimationFrame(draw);
-  });
-  var scheme = matchMedia('(prefers-color-scheme: light)');
-  if (scheme.addEventListener) scheme.addEventListener('change', function () { readColor(); if (reduce) draw(); });
-})();
-</script>
+<footer class="lapis kaki"><p>© 2026 Hizbullah Afdhal</p><p>Huruf Amiri dan Alegreya. Peta dasar dari Natural Earth.</p></footer>
+<dialog class="besar" aria-label="Gambar diperbesar"><div class="dalam"><button type="button">Tutup</button><img alt=""><p></p></div></dialog>
+<script src="/aset/pengaturan.js"></script>
+<script src="/aset/data.js?v=91c3e219"></script>
+<script src="/aset/situs.js?v=91c3e219"></script>
 </body>
 </html>

@@ -1,0 +1,785 @@
+{
+ "tashrif7": {
+  "dars": 22,
+  "kata": 2170,
+  "ilal": 0,
+  "kaidah": 19,
+  "amtsilah": 249,
+  "quizBank": 76,
+  "game": 16
+ },
+ "tashrif8": {
+  "dars": 39,
+  "kata": 3927,
+  "ilal": 81,
+  "kaidah": 17,
+  "amtsilah": 323,
+  "quizBank": 30,
+  "game": 17
+ },
+ "tashrif9": {
+  "dars": 32,
+  "kata": 3108,
+  "ilal": 120,
+  "kaidah": 34,
+  "amtsilah": 260,
+  "quizBank": 149,
+  "game": 17
+ },
+ "sirah": {
+  "bab": 48,
+  "s1": 23,
+  "s2": 25,
+  "soal1": 276,
+  "soal2": 200,
+  "vocab": 235,
+  "butir": 198,
+  "timeline": [
+   {
+    "age": "قَبْلَ وِلَادَتِهِ",
+    "ev": "وَفَاةُ وَالِدِهِ عَبْدِ اللَّهِ وَهُوَ فِي بَطْنِ أُمِّهِ",
+    "id": "Sebelum lahir: ayahanda, 'Abdullah, wafat saat beliau masih dalam kandungan.",
+    "l": 2
+   },
+   {
+    "age": "عَامَ الْفِيلِ",
+    "ev": "وِلَادَتُهُ ﷺ بِمَكَّةَ يَوْمَ الِاثْنَيْنِ",
+    "id": "Tahun Gajah: beliau ﷺ lahir di Makkah pada hari Senin.",
+    "l": 3
+   },
+   {
+    "age": "٤ سَنَوَاتٍ",
+    "ev": "رَضَاعَتُهُ عِنْدَ حَلِيمَةَ السَّعْدِيَّةِ",
+    "id": "Hingga usia 4 tahun: disusui oleh Halimah as-Sa'diyyah.",
+    "l": 3
+   },
+   {
+    "age": "٦ سَنَوَاتٍ",
+    "ev": "وَفَاةُ أُمِّهِ آمِنَةَ بِالْأَبْوَاءِ",
+    "id": "Usia 6 tahun: ibunda, Aminah, wafat di Abwa'.",
+    "l": 4
+   },
+   {
+    "age": "٨ سَنَوَاتٍ",
+    "ev": "وَفَاةُ جَدِّهِ عَبْدِ الْمُطَّلِبِ، وَكَفَالَةُ عَمِّهِ أَبِي طَالِبٍ",
+    "id": "Usia 8 tahun: kakek beliau, 'Abdul Muththalib, wafat; beliau diasuh pamannya, Abu Thalib.",
+    "l": 5
+   },
+   {
+    "age": "٩ سَنَوَاتٍ",
+    "ev": "سَفْرَتُهُ الْأُولَى إِلَى الشَّامِ وَرُؤْيَةُ بَحِيرَى لَهُ",
+    "id": "Usia 9 tahun: perjalanan pertama ke Syam dan bertemu pendeta Bahira.",
+    "l": 6
+   },
+   {
+    "age": "٢٥ سَنَةً",
+    "ev": "سَفْرَتُهُ الثَّانِيَةُ إِلَى الشَّامِ، ثُمَّ زَوَاجُهُ بِخَدِيجَةَ",
+    "id": "Usia 25 tahun: perjalanan kedua ke Syam, lalu menikah dengan Khadijah.",
+    "l": 7
+   },
+   {
+    "age": "٣٥ سَنَةً",
+    "ev": "تَجْدِيدُ بِنَاءِ الْكَعْبَةِ وَحُكْمُهُ فِي وَضْعِ الْحَجَرِ الْأَسْوَدِ",
+    "id": "Usia 35 tahun: Ka'bah dibangun ulang; beliau menjadi penengah dalam peletakan Hajar Aswad.",
+    "l": 9
+   },
+   {
+    "age": "قُرْبَ الْأَرْبَعِينَ",
+    "ev": "تَعَبُّدُهُ فِي غَارِ حِرَاءٍ",
+    "id": "Menjelang 40 tahun: beribadah menyendiri di Gua Hira'.",
+    "l": 11
+   },
+   {
+    "age": "٤٠ سَنَةً",
+    "ev": "بَدْءُ نُزُولِ الْوَحْيِ وَبِعْثَتُهُ ﷺ",
+    "id": "Usia 40 tahun: wahyu mulai turun dan beliau ﷺ diutus menjadi rasul.",
+    "l": 12
+   },
+   {
+    "age": "٣ سَنَوَاتٍ",
+    "ev": "الدَّعْوَةُ سِرًّا",
+    "id": "Selama 3 tahun: dakwah secara sembunyi-sembunyi.",
+    "l": 14
+   },
+   {
+    "age": "بَعْدَهَا",
+    "ev": "الْجَهْرُ بِالدَّعْوَةِ عَلَى الصَّفَا",
+    "id": "Sesudahnya: dakwah secara terang-terangan di bukit Shafa.",
+    "l": 16
+   },
+   {
+    "age": "السَّنَةُ ٥ مِنَ النُّبُوَّةِ",
+    "ev": "الْهِجْرَةُ الْأُولَى إِلَى الْحَبَشَةِ",
+    "id": "Tahun ke-5 kenabian: hijrah pertama ke Habasyah.",
+    "l": 24
+   },
+   {
+    "age": "السَّنَةُ ٥",
+    "ev": "إِسْلَامُ حَمْزَةَ وَعُمَرَ",
+    "id": "Tahun ke-5: Hamzah dan 'Umar masuk Islam.",
+    "l": 25
+   },
+   {
+    "age": "السَّنَةُ ٧",
+    "ev": "حِصَارُ النَّبِيِّ ﷺ وَأَهْلِ بَيْتِهِ فِي الشِّعْبِ",
+    "id": "Tahun ke-7: Nabi ﷺ dan keluarganya dikepung di syi'b.",
+    "l": 26
+   },
+   {
+    "age": "السَّنَةُ ٧",
+    "ev": "الْهِجْرَةُ الثَّانِيَةُ إِلَى الْحَبَشَةِ",
+    "id": "Tahun ke-7: hijrah kedua ke Habasyah.",
+    "l": 27
+   },
+   {
+    "age": "السَّنَةُ ٧",
+    "ev": "إِسْلَامُ النَّجَاشِيِّ مَلِكِ الْحَبَشَةِ",
+    "id": "Tahun ke-7: an-Najasyi, raja Habasyah, masuk Islam.",
+    "l": 28
+   },
+   {
+    "age": "السَّنَةُ ١٠",
+    "ev": "نَقْضُ الصَّحِيفَةِ وَالْخُرُوجُ مِنَ الْحِصَارِ",
+    "id": "Tahun ke-10: piagam dibatalkan, keluar dari pengepungan.",
+    "l": 29
+   },
+   {
+    "age": "السَّنَةُ ١٠",
+    "ev": "وَفْدُ نَصَارَى نَجْرَانَ يُسْلِمُونَ",
+    "id": "Tahun ke-10: utusan Nasrani Najran masuk Islam.",
+    "l": 30
+   },
+   {
+    "age": "السَّنَةُ ١٠",
+    "ev": "وَفَاةُ السَّيِّدَةِ خَدِيجَةَ",
+    "id": "Tahun ke-10: Sayyidah Khadijah wafat.",
+    "l": 31
+   },
+   {
+    "age": "بَعْدَهَا بِنَحْوِ شَهْرٍ",
+    "ev": "وَفَاةُ أَبِي طَالِبٍ – عَامُ الْحُزْنِ",
+    "id": "Sekitar sebulan kemudian: Abu Thalib wafat ('Amul Huzn).",
+    "l": 32
+   },
+   {
+    "age": "بَعْدَهَا",
+    "ev": "اشْتِدَادُ إِيذَاءِ قُرَيْشٍ لِلرَّسُولِ ﷺ",
+    "id": "Sesudahnya: gangguan Quraisy terhadap Rasul ﷺ makin keras.",
+    "l": 33
+   },
+   {
+    "age": "السَّنَةُ ١٠",
+    "ev": "الْهِجْرَةُ إِلَى الطَّائِفِ",
+    "id": "Tahun ke-10: hijrah ke Thaif.",
+    "l": 34
+   },
+   {
+    "age": "السَّنَةُ ١١",
+    "ev": "الْإِسْرَاءُ وَالْمِعْرَاجُ وَفَرْضُ الصَّلَوَاتِ الْخَمْسِ",
+    "id": "Tahun ke-11: Isra' Mi'raj dan diwajibkannya shalat lima waktu.",
+    "l": 35
+   },
+   {
+    "age": "السَّنَةُ ١١",
+    "ev": "دَعْوَةُ الْقَبَائِلِ فِي الْأَسْوَاقِ",
+    "id": "Tahun ke-11: dakwah kepada kabilah-kabilah di pasar.",
+    "l": 36
+   },
+   {
+    "age": "السَّنَةُ ١١",
+    "ev": "إِسْلَامُ سِتَّةِ نَفَرٍ مِنْ يَثْرِبَ",
+    "id": "Tahun ke-11: enam orang dari Yatsrib masuk Islam.",
+    "l": 37
+   },
+   {
+    "age": "السَّنَةُ ١٢",
+    "ev": "بَيْعَةُ الْعَقَبَةِ الْأُولَى",
+    "id": "Tahun ke-12: Bai'at 'Aqabah pertama.",
+    "l": 38
+   },
+   {
+    "age": "السَّنَةُ ١٣",
+    "ev": "بَيْعَةُ الْعَقَبَةِ الثَّانِيَةِ",
+    "id": "Tahun ke-13: Bai'at 'Aqabah kedua.",
+    "l": 39
+   },
+   {
+    "age": "بَعْدَهَا",
+    "ev": "هِجْرَةُ الْمُسْلِمِينَ إِلَى الْمَدِينَةِ",
+    "id": "Sesudahnya: kaum muslimin berhijrah ke Madinah.",
+    "l": 40
+   },
+   {
+    "age": "بَعْدَهَا",
+    "ev": "اتِّفَاقُ قُرَيْشٍ عَلَى قَتْلِ الرَّسُولِ ﷺ",
+    "id": "Sesudahnya: Quraisy sepakat membunuh Rasul ﷺ.",
+    "l": 41
+   },
+   {
+    "age": "لَيْلَةَ الْهِجْرَةِ",
+    "ev": "خُرُوجُهُ ﷺ مِنْ بَيْتِهِ إِلَى غَارِ ثَوْرٍ",
+    "id": "Malam hijrah: beliau ﷺ keluar dari rumah menuju Gua Tsur.",
+    "l": 42
+   },
+   {
+    "age": "صَبَاحَ تِلْكَ اللَّيْلَةِ",
+    "ev": "قُرَيْشٌ تَطْلُبُهُ حَتَّى تَصِلَ إِلَى الْغَارِ",
+    "id": "Pagi harinya: Quraisy mencari beliau sampai ke gua.",
+    "l": 43
+   },
+   {
+    "age": "بَعْدَ ثَلَاثِ لَيَالٍ",
+    "ev": "الْخُرُوجُ مِنَ الْغَارِ وَلَحَاقُ سُرَاقَةَ",
+    "id": "Setelah tiga malam: keluar dari gua, Suraqah menyusul.",
+    "l": 44
+   },
+   {
+    "age": "٢ رَبِيعٍ الْأَوَّلِ",
+    "ev": "الْوُصُولُ إِلَى قُبَاءَ وَبِنَاءُ مَسْجِدِهَا",
+    "id": "2 Rabi'ul Awwal: tiba di Quba' dan membangun masjidnya.",
+    "l": 45
+   },
+   {
+    "age": "فِي الطَّرِيقِ",
+    "ev": "أَوَّلُ جُمُعَةٍ وَأَوَّلُ خُطْبَةٍ فِي الْإِسْلَامِ",
+    "id": "Di perjalanan: Jumat dan khutbah pertama dalam Islam.",
+    "l": 46
+   },
+   {
+    "age": "فِي الْمَدِينَةِ",
+    "ev": "النُّزُولُ عِنْدَ أَبِي أَيُّوبَ وَالْمُؤَاخَاةُ",
+    "id": "Di Madinah: singgah di rumah Abu Ayyub dan mempersaudarakan Muhajirin–Anshar.",
+    "l": 47
+   },
+   {
+    "age": "بَعْدَ الِاسْتِقْرَارِ",
+    "ev": "هِجْرَةُ آلِ الْبَيْتِ وَأَصْلُ الْقُنُوتِ",
+    "id": "Setelah menetap: keluarga Nabi menyusul; asal mula qunut.",
+    "l": 48
+   }
+  ],
+  "bab_judul": [
+   [
+    1,
+    "سَيِّدُنَا مُحَمَّدٌ ﷺ",
+    "Junjungan Kita Muhammad ﷺ"
+   ],
+   [
+    2,
+    "نَسَبُهُ وَوَفَاةُ وَالِدِهِ",
+    "Nasab Beliau dan Wafatnya Ayah Beliau"
+   ],
+   [
+    3,
+    "وِلَادَتُهُ وَرَضَاعَتُهُ",
+    "Kelahiran Beliau dan Masa Menyusu"
+   ],
+   [
+    4,
+    "وَفَاةُ أُمِّهِ وَحَضَانَتُهُ",
+    "Wafatnya Ibu Beliau dan Pengasuhan Beliau"
+   ],
+   [
+    5,
+    "تَرْبِيَتُهُ وَوَفَاةُ جَدِّهِ",
+    "Pengasuhan Beliau dan Wafatnya Kakek Beliau"
+   ],
+   [
+    6,
+    "رَعْيُهُ الْغَنَمَ وَسَفْرَتُهُ الْأُولَى إِلَى الشَّامِ",
+    "Menggembala Kambing dan Perjalanan Pertama ke Syam"
+   ],
+   [
+    7,
+    "سَفْرَتُهُ الثَّانِيَةُ إِلَى الشَّامِ",
+    "Perjalanan Kedua Beliau ke Syam"
+   ],
+   [
+    8,
+    "زَوَاجُهُ بِالسَّيِّدَةِ خَدِيجَةَ",
+    "Pernikahan Beliau dengan Sayyidah Khadijah"
+   ],
+   [
+    9,
+    "حُكْمُهُ بَيْنَ قُرَيْشٍ فِي وَضْعِ الْحَجَرِ الْأَسْوَدِ",
+    "Keputusan Beliau di Antara Quraisy dalam Meletakkan Hajar Aswad"
+   ],
+   [
+    10,
+    "نَشْأَتُهُ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ",
+    "Masa Pertumbuhan Beliau ﷺ"
+   ],
+   [
+    11,
+    "حَيَاتُهُ قُبَيْلَ الرِّسَالَةِ",
+    "Kehidupan Beliau Menjelang Kerasulan"
+   ],
+   [
+    12,
+    "بَدْءُ نُزُولِ الْوَحْيِ",
+    "Permulaan Turunnya Wahyu"
+   ],
+   [
+    13,
+    "حَالَةُ الْعَرَبِ قَبْلَ الْإِسْلَامِ",
+    "Keadaan Bangsa Arab Sebelum Islam"
+   ],
+   [
+    14,
+    "الدَّعْوَةُ سِرًّا",
+    "Dakwah Secara Sembunyi-sembunyi"
+   ],
+   [
+    15,
+    "أَوَّلُ الْمُؤْمِنِينَ",
+    "Orang-orang yang Pertama Beriman"
+   ],
+   [
+    16,
+    "الدَّعْوَةُ جَهْرًا",
+    "Dakwah Secara Terang-terangan"
+   ],
+   [
+    17,
+    "جَمْعُهُ لِعَشِيرَتِهِ",
+    "Rasulullah ﷺ Mengumpulkan Kerabatnya"
+   ],
+   [
+    18,
+    "تَعَصُّبُ قُرَيْشٍ عَلَى النَّبِيِّ ﷺ",
+    "Fanatisme Quraisy terhadap Nabi ﷺ"
+   ],
+   [
+    19,
+    "مَجِيءُ قُرَيْشٍ لِأَبِي طَالِبٍ مَرَّةً ثَانِيَةً",
+    "Quraisy Mendatangi Abu Thalib untuk Kedua Kalinya"
+   ],
+   [
+    20,
+    "مَجِيءُ قُرَيْشٍ لِأَبِي طَالِبٍ مَرَّةً ثَالِثَةً",
+    "Quraisy Mendatangi Abu Thalib untuk Ketiga Kalinya"
+   ],
+   [
+    21,
+    "إِيذَاءُ قُرَيْشٍ لِلرَّسُولِ ﷺ",
+    "Gangguan Quraisy terhadap Rasulullah ﷺ"
+   ],
+   [
+    22,
+    "إِيذَاءُ قُرَيْشٍ لِلصَّحَابَةِ",
+    "Gangguan Quraisy terhadap Para Sahabat"
+   ],
+   [
+    23,
+    "مَطَالِبُ قُرَيْشٍ مِنَ النَّبِيِّ ﷺ",
+    "Tuntutan Quraisy kepada Nabi ﷺ"
+   ],
+   [
+    24,
+    "هِجْرَةُ الْحَبَشَةِ الْأُولَى",
+    "Hijrah Pertama ke Habasyah"
+   ],
+   [
+    25,
+    "إِسْلَامُ حَمْزَةَ وَعُمَرَ",
+    "Masuk Islamnya Hamzah dan 'Umar"
+   ],
+   [
+    26,
+    "حِصَارُ النَّبِيِّ ﷺ وَأَهْلِ بَيْتِهِ",
+    "Pengepungan Nabi ﷺ dan Keluarganya"
+   ],
+   [
+    27,
+    "هِجْرَةُ الْحَبَشَةِ الثَّانِيَةُ",
+    "Hijrah Kedua ke Habasyah"
+   ],
+   [
+    28,
+    "إِسْلَامُ مَلِكِ الْحَبَشَةِ",
+    "Masuk Islamnya Raja Habasyah"
+   ],
+   [
+    29,
+    "خُرُوجُ النَّبِيِّ ﷺ مِنَ الْحِصَارِ",
+    "Keluarnya Nabi ﷺ dari Pengepungan"
+   ],
+   [
+    30,
+    "وَفْدُ نَجْرَانَ",
+    "Utusan Najran"
+   ],
+   [
+    31,
+    "وَفَاةُ خَدِيجَةَ – زَوَاجُ سَوْدَةَ، وَعَائِشَةَ رَضِيَ اللهُ عَنْهُنَّ",
+    "Wafatnya Khadijah; Pernikahan dengan Saudah dan 'Aisyah radhiyallahu 'anhunna"
+   ],
+   [
+    32,
+    "وَفَاةُ عَمِّهِ",
+    "Wafatnya Paman Beliau"
+   ],
+   [
+    33,
+    "إِيذَاءُ قُرَيْشٍ لِلرَّسُولِ ﷺ",
+    "Gangguan Quraisy terhadap Rasulullah ﷺ"
+   ],
+   [
+    34,
+    "الْهِجْرَةُ إِلَى الطَّائِفِ",
+    "Hijrah ke Thaif"
+   ],
+   [
+    35,
+    "إِسْرَاؤُهُ ﷺ وَمِعْرَاجُهُ",
+    "Isra' dan Mi'raj Beliau ﷺ"
+   ],
+   [
+    36,
+    "دَعْوَةُ الْقَبَائِلِ إِلَى الدِّينِ",
+    "Dakwah kepada Kabilah-kabilah"
+   ],
+   [
+    37,
+    "بَدْءُ إِسْلَامِ الْأَنْصَارِ",
+    "Awal Masuk Islamnya Kaum Anshar"
+   ],
+   [
+    38,
+    "بَيْعَةُ الْعَقَبَةِ الْأُولَى",
+    "Bai'at 'Aqabah Pertama"
+   ],
+   [
+    39,
+    "الْعَقَبَةُ الثَّانِيَةُ",
+    "'Aqabah Kedua"
+   ],
+   [
+    40,
+    "هِجْرَةُ الْمُسْلِمِينَ إِلَى الْمَدِينَةِ",
+    "Hijrahnya Kaum Muslimin ke Madinah"
+   ],
+   [
+    41,
+    "اتِّفَاقُ قُرَيْشٍ عَلَى قَتْلِ الرَّسُولِ ﷺ",
+    "Kesepakatan Quraisy untuk Membunuh Rasulullah ﷺ"
+   ],
+   [
+    42,
+    "هِجْرَةُ الْمُصْطَفَى ﷺ",
+    "Hijrahnya al-Mushthafa ﷺ"
+   ],
+   [
+    43,
+    "طَلَبُ قُرَيْشٍ رَسُولَ اللهِ ﷺ",
+    "Quraisy Mencari Rasulullah ﷺ"
+   ],
+   [
+    44,
+    "خُرُوجُ النَّبِيِّ ﷺ مِنَ الْغَارِ",
+    "Keluarnya Nabi ﷺ dari Gua"
+   ],
+   [
+    45,
+    "النُّزُولُ بِقُبَاءَ – أَوَّلُ مَسْجِدٍ بُنِيَ فِي الْإِسْلَامِ",
+    "Singgah di Quba' — Masjid Pertama yang Dibangun dalam Islam"
+   ],
+   [
+    46,
+    "الْوُصُولُ إِلَى الْمَدِينَةِ – أَوَّلُ جُمُعَةٍ فِي الْإِسْلَامِ، أَوَّلُ خُطْبَةٍ فِي الْإِسْلَامِ",
+    "Tiba di Madinah — Jumat dan Khutbah Pertama dalam Islam"
+   ],
+   [
+    47,
+    "دُخُولُ الرَّسُولِ ﷺ الْمَدِينَةَ – نُزُولُهُ – حُبُّ الْأَنْصَارِ لِلْمُهَاجِرِينَ – أُخُوَّةُ الْإِسْلَامِ",
+    "Masuknya Rasulullah ﷺ ke Madinah, Tempat Singgahnya, Cinta Anshar kepada Muhajirin, dan Persaudaraan Islam"
+   ],
+   [
+    48,
+    "هِجْرَةُ آلِ الْبَيْتِ – مَنْعُ الْمُسْتَضْعَفِينَ – أَصْلُ الْقُنُوتِ – حُمَّى الْمَدِينَةِ",
+    "Hijrahnya Keluarga Nabi, Tertahannya Kaum Lemah, Asal Qunut, dan Demam Madinah"
+   ]
+  ],
+  "keys": [
+   "id",
+   "dawr",
+   "title",
+   "title_id",
+   "points",
+   "vocab",
+   "book_q",
+   "khulasah",
+   "khulasah_id",
+   "ibrah",
+   "quiz"
+  ]
+ },
+ "aqidah": [
+  {
+   "kode": "K1",
+   "versi": "2026-11-28a-bff34b05e0",
+   "judul": "اعْتِقَادُ الإِمَامِ الشَّافِعِيِّ",
+   "judulId": "I‘tiqad al-Imam asy-Syafi‘i",
+   "labelBab": "Bagian",
+   "penulis": "الإِمَامُ مُحَمَّدُ بْنُ إِدْرِيسَ الشَّافِعِيُّ",
+   "penulisId": "Imam Muhammad bin Idris asy-Syafi‘i (w. 204 H)",
+   "edisi": "Riwayat ‘Abdurrahman bin Abi Hatim ar-Razi. Tahqiq Syaikh ‘Abdul Muhsin bin Muhammad al-Qasim, seri “Mutun Thalib al-‘Ilm”, Madinah, cet. ke-1, 1447 H. Rujukan halaman memakai nomor halaman cetak: matan tanpa catatan hlm. 45–46, matan bertahqiq hlm. 49–55.",
+   "pengantar": "[3] \"Risalah ini adalah jawaban Imam asy-Syafi‘i ketika ditanya tentang sifat-sifat Allah dan apa yang semestinya diimani, d",
+   "ki": 1,
+   "jml": 8,
+   "soal": 40,
+   "poin": 41,
+   "daftar": "[8] [0,\"مُقَدِّمَةُ التَّحْقِيقِ: المُقَدِّمَةُ، وَالمَنْهَجُ، وَتَرْجَمَةُ الإِمَامِ الشَّافِعِيِّ، وَاسْمُ الكِتَابِ وَأَه",
+   "pendek": "اعْتِقَادُ الْإِمَامِ الشَّافِعِيِّ",
+   "pendekId": "I‘tiqad asy-Syafi‘i"
+  },
+  {
+   "kode": "K2",
+   "versi": "2026-11-28a-a5a52d895d",
+   "judul": "كَشْفُ الشُّبُهَاتِ",
+   "judulId": "Kasyf asy-Syubuhat",
+   "labelBab": "Bagian",
+   "penulis": "الإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الوَهَّابِ",
+   "penulisId": "Imam Muhammad bin ‘Abdul Wahhab (w. 1206 H)",
+   "edisi": "Dari sebuah majmu‘ karya penulis (kitab kedelapan dalam himpunan tersebut), hlm. 825–911 menurut nomor halaman cetak pada PDF. Rujukan halaman memakai nomor halaman cetak.",
+   "pengantar": "[3] \"Kasyf asy-Syubuhat (Menyingkap Syubhat-syubhat) adalah risalah ringkas yang membantah argumen-argumen yang biasa dipaka",
+   "ki": 2,
+   "jml": 17,
+   "soal": 85,
+   "poin": 55,
+   "daftar": "[17] [1,\"مَعْنَى التَّوْحِيدِ وَدِينُ الرُّسُلِ\",\"Makna tauhid dan agama para rasul; kaum musyrik mengakui tauhid rububiyyah\"",
+   "pendek": "كَشْفُ الشُّبُهَاتِ",
+   "pendekId": "Kasyf asy-Syubuhat"
+  },
+  {
+   "kode": "K3",
+   "versi": "2026-11-28a-842efbb86c",
+   "judul": "كِتَابُ التَّوْحِيدِ الَّذِي هُوَ حَقُّ اللهِ عَلَى العَبِيدِ",
+   "judulId": "Kitab at-Tauhid",
+   "labelBab": "Bab",
+   "penulis": "الإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الوَهَّابِ",
+   "penulisId": "Imam Muhammad bin ‘Abdul Wahhab (w. 1206 H)",
+   "edisi": "Tahqiq Dr. Da‘isy bin Syabib al-‘Ajmi; taqrizh Syaikh Shalih al-Luhaidan. Maktabah Ahl al-Atsar, Kuwait, cet. ke-5, 1435 H/2014 M. Rujukan halaman memakai nomor halaman cetak edisi ini.",
+   "pengantar": "[4] \"Kitab at-Tauhid berisi muqaddimah dan 66 bab. Setiap bab dibuka dengan judul (tarjamah), lalu ayat-ayat, hadits, dan at",
+   "ki": 3,
+   "jml": 67,
+   "soal": 335,
+   "poin": 230,
+   "daftar": "[67] [0,\"مُقَدِّمَةُ كِتَابِ التَّوْحِيدِ\",\"Taqrizh, kajian muhaqqiq, dan muqaddimah Kitab at-Tauhid\"]",
+   "pendek": "كِتَابُ التَّوْحِيدِ",
+   "pendekId": "Kitab at-Tauhid"
+  },
+  {
+   "kode": "K4",
+   "versi": "2026-11-28a-baa854b7c4",
+   "judul": "بَذْلُ المَسَاعِي فِي شَرْحِ رِسَالَةٍ فِي اعْتِقَادِ الإِمَامِ الشَّافِعِيِّ",
+   "judulId": "Badzl al-Masa‘i (Syarah Risalah I‘tiqad al-Imam asy-Syafi‘i)",
+   "labelBab": "Bagian",
+   "penulis": "الشَّيْخُ عَبْدُ العَزِيزِ بْنُ عَبْدِ اللهِ الرَّاجِحِيُّ",
+   "penulisId": "Syaikh ‘Abdul ‘Aziz bin ‘Abdillah ar-Rajihi (pensyarah); matan dihimpun Abul Hasan al-Hakkari (w. 486 H)",
+   "edisi": "Syarah atas risalah akidah Imam asy-Syafi‘i yang dihimpun al-Hakkari. Rujukan halaman memakai nomor halaman cetak (sama dengan nomor halaman PDF), hlm. 5–193.",
+   "pengantar": "[3] \"Matan kitab ini adalah himpunan perkataan Imam asy-Syafi‘i dalam pokok-pokok akidah, dengan sanad, yang dikumpulkan ole",
+   "ki": 4,
+   "jml": 18,
+   "soal": 90,
+   "poin": 113,
+   "daftar": "[18] [0,\"مُقَدِّمَةُ الشَّارِحِ: التَّعْرِيفُ بِالرِّسَالَةِ وَجَامِعِهَا وَسَنَدِهَا\",\"Pengantar pensyarah: mengenal risalah",
+   "pendek": "بَذْلُ الْمَسَاعِي",
+   "pendekId": "Badzl al-Masa‘i"
+  },
+  {
+   "kode": "K5",
+   "versi": "2026-11-28a-3418c1e891",
+   "judul": "التَّعْلِيقُ عَلَى العَقِيدَةِ الطَّحَاوِيَّةِ",
+   "judulId": "At-Ta‘liq ‘ala al-‘Aqidah ath-Thahawiyyah",
+   "labelBab": "Bagian",
+   "penulis": "الشَّيْخُ صَالِحُ بْنُ عَبْدِ اللهِ العُصَيْمِيُّ",
+   "penulisId": "Syaikh Shalih bin ‘Abdillah al-‘Ushaimi (ta‘liq); matan: Abu Ja‘far ath-Thahawi (w. 321 H)",
+   "edisi": "Transkrip pelajaran program “Taisir al-‘Ilm” (tahap 1, tahun 2, kitab ke-9); di sampul tertulis bahwa Syaikh belum mengoreksi transkripnya. Rujukan halaman memakai nomor halaman cetak (sama dengan nomor halaman PDF), hlm. 1–53.",
+   "pengantar": "[3] \"Al-‘Aqidah ath-Thahawiyyah adalah matan akidah yang ditulis Abu Ja‘far ath-Thahawi, ulama besar Mesir bermazhab Hanafi,",
+   "ki": 5,
+   "jml": 16,
+   "soal": 80,
+   "poin": 44,
+   "daftar": "[16] [0,\"مُقَدِّمَةٌ: التَّعْرِيفُ بِالكِتَابِ وَالشَّرْحِ\",\"Pengantar: mengenal matan ath-Thahawiyyah dan ta‘liq ini\"]",
+   "pendek": "التَّعْلِيقُ عَلَى الطَّحَاوِيَّةِ",
+   "pendekId": "Ta‘liq ath-Thahawiyyah"
+  },
+  {
+   "kode": "K6",
+   "versi": "2026-11-28a-40fbedb006",
+   "judul": "الإِحْكَامُ فِي سَبْرِ أَحْوَالِ الحُكَّامِ وَمَا يُشْرَعُ لِلرَّعِيَّةِ فِيهَا مِنَ الأَحْكَامِ",
+   "judulId": "Al-Ihkam fi Sabr Ahwal al-Hukkam",
+   "labelBab": "Bagian",
+   "penulis": "أ.د. إِبْرَاهِيمُ بْنُ عَامِرٍ الرُّحَيْلِيُّ",
+   "penulisId": "Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili (Jurusan Akidah, Universitas Islam Madinah)",
+   "edisi": "Cetakan pertama. Rujukan halaman memakai nomor halaman cetak (sama dengan nomor halaman PDF), hlm. 5–62.",
+   "pengantar": "[3] \"Risalah ini menjelaskan akidah Ahlus Sunnah dalam bermuamalah dengan penguasa muslim: dalil-dalil ketaatan dan larangan",
+   "ki": 6,
+   "jml": 14,
+   "soal": 70,
+   "poin": 20,
+   "daftar": "[14] [0,\"مُقَدِّمَةُ الرِّسَالَةِ\",\"Pengantar risalah: latar belakang dan sistematika\"]",
+   "pendek": "الْإِحْكَامُ فِي سَبْرِ أَحْوَالِ الْحُكَّامِ",
+   "pendekId": "Al-Ihkam"
+  },
+  {
+   "kode": "K7",
+   "versi": "2026-11-28a-dee9fc0dc3",
+   "judul": "الإِلْحَادُ: وَسَائِلُهُ، وَخَطَرُهُ، وَسُبُلُ مُوَاجَهَتِهِ",
+   "judulId": "Al-Ilhad: Sarana, Bahaya, dan Cara Menghadapinya",
+   "labelBab": "Bagian",
+   "penulis": "د. صَالِحُ بْنُ عَبْدِ العَزِيزِ بْنِ عُثْمَانَ سِنْدِي",
+   "penulisId": "Dr. Shalih bin ‘Abdul ‘Aziz bin ‘Utsman Sindi (disunting oleh Rabi‘ bin Ahmad al-Baithar)",
+   "edisi": "Dar al-Lu’lu’ah, Beirut, cetakan pertama 1434 H/2013 M. Asalnya ceramah di Universitas Islam Madinah (19/4/1433 H), disunting oleh Rabi‘ bin Ahmad al-Baithar dan diperiksa penceramah. Rujukan halaman memakai nomor halaman cetak (sampul s.d. hlm. 80).",
+   "pengantar": "[3] \"Risalah ini membahas ateisme modern (ilhad): definisi dan sejarahnya, aliran-alirannya, lalu empat poros: sebab-sebab a",
+   "ki": 7,
+   "jml": 14,
+   "soal": 70,
+   "poin": 20,
+   "daftar": "[14] [0,\"مُقَدِّمَةٌ: وُجُودُ اللهِ أَظْهَرُ الأَشْيَاءِ\",\"Pengantar: Wujud Allah adalah perkara yang paling jelas\"]",
+   "pendek": "الْإِلْحَادُ",
+   "pendekId": "Al-Ilhad"
+  },
+  {
+   "kode": "K8",
+   "versi": "2026-11-28a-3e4e314c12",
+   "judul": "التَّعْرِيفُ بِأَهْلِ السُّنَّةِ وَبِعَقِيدَتِهِمْ وَبَيَانُ خَصَائِصِهَا وَبَيَانُ مَرَاتِبِ الدِّينِ",
+   "judulId": "At-Ta‘rif bi Ahl as-Sunnah: Mengenal Ahlus Sunnah, Akidah dan Keistimewaannya, serta Tingkatan Agama",
+   "labelBab": "Bagian",
+   "penulis": "أ.د. إِبْرَاهِيمُ بْنُ عَامِرٍ الرُّحَيْلِيُّ",
+   "penulisId": "Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili",
+   "edisi": "Materi Daurah ‘Ilmiyyah Madaniyyah ke-13 (Masjid Hammad al-Balawi, Madinah), 1448 H; bagian dari kitab “Sabil ar-Rasyad fi Taqrir Masa’il al-I‘tiqad”. Rujukan halaman memakai nomor halaman cetak (sampul s.d. hlm. 61).",
+   "pengantar": "[3] \"Risalah ini memperkenalkan Ahlus Sunnah wal Jama‘ah: definisi dan nama-nama mereka, definisi akidah dan nama-namanya, s",
+   "ki": 8,
+   "jml": 13,
+   "soal": 65,
+   "poin": 15,
+   "daftar": "[13] [0,\"تَعْرِيفُ أَهْلِ السُّنَّةِ\",\"Pengantar dan definisi Ahlus Sunnah\"]",
+   "pendek": "التَّعْرِيفُ بِأَهْلِ السُّنَّةِ",
+   "pendekId": "At-Ta‘rif bi Ahlis Sunnah"
+  },
+  {
+   "kode": "K9",
+   "versi": "2026-11-28a-932d0d07cb",
+   "judul": "التَّعْلِيقُ عَلَى مَوَاضِعَ مِنْ شَرْحِ العَقِيدَةِ الطَّحَاوِيَّةِ",
+   "judulId": "At-Ta‘liq ‘ala Mawadhi‘ min Syarh al-‘Aqidah ath-Thahawiyyah",
+   "labelBab": "Bagian",
+   "penulis": "الشَّيْخُ مُحَمَّدُ بْنُ صَالِحٍ العُثَيْمِينُ",
+   "penulisId": "Syaikh Muhammad bin Shalih al-‘Utsaimin (ta‘liq); syarah: Ibnu Abil ‘Izz al-Hanafi (w. 792 H); matan: Abu Ja‘far ath-Thahawi (w. 321 H)",
+   "edisi": "Terbitan Mu’assasah asy-Syaikh Muhammad bin Shalih al-‘Utsaimin al-Khairiyyah, cetakan kedua. Rujukan halaman memakai nomor halaman cetak (nomor halaman PDF dikurangi satu), hlm. 5–520.",
+   "pengantar": "[3] \"Kitab ini berisi catatan Syaikh Ibnu ‘Utsaimin atas bagian-bagian Syarh al-‘Aqidah ath-Thahawiyyah, ditambah butir-buti",
+   "ki": 9,
+   "jml": 36,
+   "soal": 175,
+   "poin": 324,
+   "daftar": "[36] [0,\"المُقَدِّمَةُ وَنُبْذَةٌ عَنِ الشَّيْخِ\",\"Muqaddimah dan profil singkat Syaikh Ibnu ‘Utsaimin\"]",
+   "pendek": "التَّعْلِيقُ عَلَى شَرْحِ الطَّحَاوِيَّةِ",
+   "pendekId": "Ta‘liq Syarh ath-Thahawiyyah"
+  },
+  {
+   "kode": "K10",
+   "versi": "2026-11-28a-8f0ad314c0",
+   "judul": "التَّنْبِيهَاتُ الجَلِيَّةُ فِي التَّحْذِيرِ مِنَ الاسْتِغَاثَاتِ الشِّرْكِيَّةِ",
+   "judulId": "At-Tanbihat al-Jaliyyah: Peringatan dari Istighatsah Syirik",
+   "labelBab": "Bagian",
+   "penulis": "أ.د. إِبْرَاهِيمُ بْنُ عَامِرٍ الرُّحَيْلِيُّ",
+   "penulisId": "Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili",
+   "edisi": "Rujukan halaman memakai nomor halaman cetak (sampul s.d. hlm. 73).",
+   "pengantar": "[3] \"Risalah ini ditulis untuk meluruskan polemik tentang sebuah qasidah kontemporer yang menyeru laut agar menyayangi dan m",
+   "ki": 10,
+   "jml": 9,
+   "soal": 45,
+   "poin": 18,
+   "daftar": "[9] [0,\"سَبَبُ الكِتَابَةِ وَالتَّنْبِيهُ الأَوَّلُ\",\"Sebab penulisan dan peringatan pertama: hukum menyeru benda mati\"]",
+   "pendek": "التَّنْبِيهَاتُ الْجَلِيَّةُ",
+   "pendekId": "At-Tanbihat al-Jaliyyah"
+  },
+  {
+   "kode": "K11",
+   "versi": "2026-11-28a-ef51de7ba8",
+   "judul": "عَقِيدَةُ أَهْلِ السُّنَّةِ فِي البِدْعَةِ وَالتَّبْدِيعِ",
+   "judulId": "‘Aqidah Ahl as-Sunnah fi al-Bid‘ah wa at-Tabdi‘",
+   "labelBab": "Bagian",
+   "penulis": "أ.د. إِبْرَاهِيمُ بْنُ عَامِرٍ الرُّحَيْلِيُّ",
+   "penulisId": "Prof. Dr. Ibrahim bin ‘Amir ar-Ruhaili",
+   "edisi": "Dipetik penulis dari kitabnya “Sabil ar-Rasyad fi Taqrir Masa’il al-I‘tiqad”. Rujukan halaman memakai nomor halaman cetak (nomor halaman PDF dikurangi dua), hlm. 1–131.",
+   "pengantar": "[3] \"Risalah ini menjelaskan akidah Ahlus Sunnah tentang bid‘ah (definisi dan pembagiannya) dan tabdi‘ (memvonis bid‘ah): ka",
+   "ki": 11,
+   "jml": 18,
+   "soal": 90,
+   "poin": 226,
+   "daftar": "[18] [0,\"المُقَدِّمَةُ\",\"Muqaddimah: pentingnya akidah Ahlus Sunnah tentang bid‘ah dan tabdi‘\"]",
+   "pendek": "الْبِدْعَةُ وَالتَّبْدِيعُ",
+   "pendekId": "Al-Bid‘ah wa at-Tabdi‘"
+  },
+  {
+   "kode": "K12",
+   "versi": "2026-11-28a-1cd637333f",
+   "judul": "قَوَاعِدُ أَهْلِ السُّنَّةِ فِي الأَسْمَاءِ وَالصِّفَاتِ",
+   "judulId": "Qawa‘id Ahl as-Sunnah fi al-Asma’ wa ash-Shifat",
+   "labelBab": "Bagian",
+   "penulis": "أ.د. صَالِحُ بْنُ عَبْدِ العَزِيزِ بْنِ عُثْمَانَ سِنْدِي",
+   "penulisId": "Prof. Dr. Shalih bin ‘Abdul ‘Aziz bin ‘Utsman Sindi",
+   "edisi": "Seri Ceramah dan Kajian Ilmiah no. 5, cetakan pertama. Aslinya episode-episode di Radio Al-Qur’an al-Karim; transkripnya belum dimuraja‘ah oleh Syaikh (sebagaimana tertulis di sampul). Rujukan halaman sama dengan nomor halaman PDF, hlm. 5–54.",
+   "pengantar": "[3] \"Risalah ringkas ini menjelaskan pentingnya ilmu tentang nama dan sifat Allah, kaidah-kaidah Ahlus Sunnah dalam sifat (t",
+   "ki": 12,
+   "jml": 12,
+   "soal": 60,
+   "poin": 105,
+   "daftar": "[12] [0,\"أَهَمِّيَّةُ العِلْمِ بِأَسْمَاءِ اللهِ وَصِفَاتِهِ\",\"Muqaddimah: keutamaan dan pentingnya ilmu tentang nama dan sif",
+   "pendek": "قَوَاعِدُ الْأَسْمَاءِ وَالصِّفَاتِ",
+   "pendekId": "Qawa‘id al-Asma’ wa ash-Shifat"
+  }
+ ],
+ "nafas": {
+  "bank": 37,
+  "tipe": {
+   "pg": 21,
+   "bs": 5,
+   "label": 1,
+   "isian": 3,
+   "jodoh": 2,
+   "uraian": 5
+  },
+  "game": [
+   "jalur",
+   "label",
+   "jodoh",
+   "ie",
+   "detektif",
+   "hindari",
+   "kelas",
+   "respirasi",
+   "difusi"
+  ],
+  "urutan": [
+   "pembuka",
+   "masuk",
+   "petunjuk",
+   "tp",
+   "ayo",
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "lab",
+   "main",
+   "evaluasi",
+   "rangkuman",
+   "refleksi",
+   "peta"
+  ],
+  "organ": [
+   "Rongga Hidung",
+   "Faring (Tekak)",
+   "Laring (Pangkal Tenggorokan)",
+   "Trakea (Batang Tenggorokan)",
+   "Bronkus",
+   "Bronkiolus",
+   "Paru-paru & Alveolus"
+  ]
+ }
+}

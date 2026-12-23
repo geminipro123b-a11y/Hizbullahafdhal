@@ -1,0 +1,150 @@
+/* Seluruh isi situs. Angka dihitung dari isi aplikasinya langsung (lihat facts.json). */
+const F = require(require('fs').existsSync(__dirname + '/facts.json') ? './facts.json' : '../facts.json');
+const T = ['tashrif7', 'tashrif8', 'tashrif9'].map(k => F[k]);
+const jumlah = k => T.reduce((s, t) => s + t[k], 0);
+const id = n => n.toLocaleString('id-ID');
+const ar = t => `<span lang="ar">${t}</span>`;
+
+const SITUS = 'https://hizbullahafdhal.my.id';
+const EMAIL = 'hizbullahafdhal@urwahbinzubair.sch.id';
+const EXEC = {
+  tashrif: 'https://script.google.com/macros/s/AKfycbzzG0dzgevLa301v6MV68gcABmLshY_z5omyCQC7gsuAELrKoUoSNqycYxN_DTz4t-0/exec',
+  sirah: 'https://script.google.com/macros/s/AKfycbwCYBjCq9TfRtpHw_Aw0-YX9RRRVAtzQWklrfqRg5PgS37MBlWqguSjbhoSA44yy-CE7g/exec',
+  aqidah: 'https://script.google.com/macros/s/AKfycby86YO1lsGV_0Y6gcAXVWNA4L3pFOxEtItj_aqHpLuM81-CUJUGmJz19Vg71khj6rYv/exec'
+};
+
+const angka = {
+  pelajaran: jumlah('dars'), kata: jumlah('kata'), ilal: jumlah('ilal'), kaidah: jumlah('kaidah'), contoh: jumlah('amtsilah'),
+  permainanTashrif: Math.max(...T.map(t => t.game)),
+  babSirah: F.sirah.bab, soalSirah: F.sirah.soal1 + F.sirah.soal2, peristiwa: F.sirah.timeline.length, kosakata: F.sirah.vocab,
+  kitab: F.aqidah.length, pelajaranAqidah: F.aqidah.reduce((s, k) => s + k.jml, 0), soalAqidah: F.aqidah.reduce((s, k) => s + k.soal, 0),
+  soalNafas: F.nafas.bank, permainanNafas: F.nafas.game.length, organ: F.nafas.organ.length, langkahNafas: 16
+};
+
+/* ------------------------------------------------ dua belas perhentian peta */
+const kisah = [
+  { k: 'makkah', pendek: 'Makkah', tempat: 'Makkah', ar: 'مَكَّةُ', waktu: 'Tahun Gajah', isi: 'Rasulullah ﷺ lahir di Makkah pada hari Senin, 12 Rabi’ul Awwal.', bab: 'Bab 3 di aplikasi', c: [-10, -40], v: 980 },
+  { k: 'abwa', pendek: 'Abwa’', tempat: 'Al-Abwa’', nama: 'Abwa’', ar: 'الْأَبْوَاءُ', waktu: 'Usia 6 tahun', isi: 'Ibunda beliau wafat dalam perjalanan pulang dari Madinah dan dimakamkan di Abwa’.', bab: 'Bab 4 di aplikasi', c: [-28, -100], v: 330 },
+  { k: 'bushra', pendek: 'Bushra', tempat: 'Bushra, Syam', nama: 'Bushra', ar: 'بُصْرَى', waktu: 'Usia 9 tahun', isi: 'Beliau ke Syam bersama pamannya, Abu Thalib. Di dekat Bushra, seorang rahib bernama Bahira mengenali tanda kenabian beliau.', bab: 'Bab 6 di aplikasi', jalur: 'syam', c: [-110, -385], v: 1010 },
+  { k: 'hira', dalam: true, pendek: 'Hira’', tempat: 'Gua Hira’', ar: 'غَارُ حِرَاءٍ', waktu: 'Usia 40 tahun', isi: 'Jibril turun kepada beliau ketika sedang beribadah di Gua Hira’.', bab: 'Bab 12 di aplikasi', c: [1, -1.1], v: 7.5, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Masjidil Haram' }] },
+  { k: 'shafa', dalam: true, pendek: 'Shafa', tempat: 'Bukit Shafa', ar: 'الصَّفَا', waktu: 'Setelah tiga tahun berdakwah diam-diam', isi: 'Beliau naik ke bukit Shafa, memanggil kaumnya, dan mulai berdakwah terang-terangan.', bab: 'Bab 16 di aplikasi', c: [0.045, 0.02], v: 0.62, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Ka’bah', kiri: true }] },
+  { k: 'habasyah', pendek: 'Habasyah', tempat: 'Habasyah', ar: 'الْحَبَشَةُ', waktu: 'Tahun ke-5 kenabian', isi: 'Sepuluh sahabat dan lima perempuan berhijrah ke Habasyah. Itulah hijrah pertama dalam Islam.', bab: 'Bab 24 di aplikasi', jalur: 'habasyah', kira: true, c: [-32, 232], v: 640 },
+  { k: 'thaif', pendek: 'Thaif', tempat: 'Thaif', ar: 'الطَّائِفُ', waktu: 'Tahun ke-10 kenabian', isi: 'Beliau pergi ke Thaif bersama Zaid bin Haritsah, tinggal sebulan, lalu kembali ke Makkah.', bab: 'Bab 34 di aplikasi', jalur: 'thaif', c: [18, 4], v: 62 },
+  { k: 'maqdis', pendek: 'Baitul Maqdis', tempat: 'Baitul Maqdis', ar: 'بَيْتُ الْمَقْدِسِ', waktu: 'Tahun ke-11 kenabian', isi: 'Isra’ dari Masjidil Haram ke Masjidil Aqsha, lalu Mi’raj. Shalat lima waktu diwajibkan.', bab: 'Bab 35 di aplikasi', jalur: 'isra', c: [-140, -350], v: 950 },
+  { k: 'aqabah', dalam: true, pendek: '‘Aqabah', tempat: '‘Aqabah, Mina', nama: '‘Aqabah', ar: 'الْعَقَبَةُ', waktu: 'Tahun ke-12 dan ke-13 kenabian', isi: 'Penduduk Madinah berbai’at kepada beliau di ‘Aqabah: 12 orang pada bai’at pertama, 75 orang pada bai’at kedua.', bab: 'Bab 38 dan 39 di aplikasi', c: [1.3, 0], v: 6.4, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Masjidil Haram' }] },
+  { k: 'tsur', dalam: true, pendek: 'Tsur', tempat: 'Gua Tsur', ar: 'غَارُ ثَوْرٍ', waktu: 'Malam hijrah', isi: 'Beliau dan Abu Bakr bersembunyi tiga malam di Gua Tsur sebelum berangkat ke Madinah.', bab: 'Bab 42 sampai 44 di aplikasi', c: [0.7, 1.4], v: 7.5, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Masjidil Haram' }] },
+  { k: 'quba', dalam: true, pendek: 'Quba’', tempat: 'Quba’', ar: 'قُبَاءُ', waktu: '2 Rabi’ul Awwal', isi: 'Beliau tiba di Quba’ dan membangun masjid pertama dalam Islam.', bab: 'Bab 45 di aplikasi', jalur: 'hijrah', c: [-20, -98], v: 285 },
+  { k: 'madinah', pendek: 'Madinah', tempat: 'Madinah', ar: 'الْمَدِينَةُ', waktu: 'Akhir perjalanan hijrah', isi: 'Beliau singgah di rumah Abu Ayyub al-Anshari, lalu mempersaudarakan Muhajirin dan Anshar.', bab: 'Bab 47 di aplikasi', c: [-12.7, -197.5], v: 6, pusat: 'madinah', serta: [{ k: 'quba', nama: 'Quba’' }] }
+];
+
+/* ------------------------------------------------ dua belas kitab */
+const kulit = ['#5b2a1c', '#1f4a3a', '#5a3a14', '#23344f', '#4a1f2a', '#33401e', '#3a2a4a', '#6a3a1a', '#18413f', '#54261a', '#2b3a2a', '#463015'];
+const tinggi = [78, 84, 96, 88, 80, 76, 82, 86, 98, 79, 90, 83];
+const rapi = t => t.replace(/ \(ta‘liq\);.*$/, '').replace(/ \(pensyarah\);.*$/, '').replace(/ \(disunting.*$/, '').replace(/ \(Jurusan.*$/, '');
+const kitab = F.aqidah.map((k, i) => ({ kode: k.kode, ar: k.judul, arPendek: k.pendek || k.judul, id: k.judulId, penulis: rapi(k.penulisId), jml: k.jml, soal: k.soal, label: k.kode === 'K3' ? 'bab' : 'bagian', k: kulit[i], h: tinggi[i], t: Math.round(30 + k.jml * 1.18) }));
+
+/* ------------------------------------------------ semua karya */
+const karya = [
+  { slug: 'tashrif', nama: 'Kitab at-Tashrif Digital', untuk: 'Santri kelas 7, 8, dan 9', buka: true },
+  { slug: 'sirah', nama: 'Sirah Nabawiyah Digital', untuk: 'Santri kelas 7', buka: true },
+  { slug: 'aqidah', nama: 'Kajian Kitab Aqidah', untuk: 'Santri dan ustadz', buka: true },
+  { slug: 'nafas', nama: 'NAFAS', untuk: 'Siswa IPA kelas VIII', buka: true },
+  { slug: 'sistem', nama: 'SIAKAD Urwah Bin Zubair', untuk: 'Pimpinan, guru, wali kelas, dan musyrif', ke: '#siakad' },
+  { slug: 'sistem', nama: 'Rapor Digital SMP dan SMA', untuk: 'Guru dan wali kelas', ke: '#rapor' },
+  { slug: 'sistem', nama: 'Dasbor Tugas Guru–Musyrif', untuk: 'Guru dan musyrif asrama', ke: '#dasbor' },
+  { slug: 'android', nama: 'LMS UBZ', untuk: 'Santri dan guru, lewat ponsel', ke: '#lms' },
+  { slug: 'android', nama: 'Rekam & Transkrip', untuk: 'Notulen rapat dan kajian', ke: '#rekam' },
+  { slug: 'android', nama: 'APK Khusus', untuk: 'Guru dan staf', ke: '#apk' }
+];
+
+/* ------------------------------------------------ halaman karya */
+const halaman = {
+  tashrif: {
+    lafal: 'tashrif', judul: 'Kitab at-Tashrif Digital', og: 'Tiga jilid kitab shorof yang setiap katanya bisa diketuk',
+    uraian: 'Tiga jilid kitab shorof dalam satu aplikasi. Setiap kata di tabelnya bisa diketuk untuk melihat wazan, kaidah, dan langkah perubahannya.',
+    meta: 'Aplikasi latihan shorof untuk santri kelas 7, 8, dan 9: tabel tashrif, langkah i’lal, latihan otomatis, permainan, dan ujian.',
+    app: '/tashrif/', alamat: 'hizbullahafdhal.my.id/tashrif', sampul: ['tashrif-kata', `Ketuk ${ar('قَالَ')}, dan aplikasi menunjukkan asalnya ${ar('قَوَلَ')} beserta kaidah yang mengubahnya.`, 'Jendela kata qaala di aplikasi Tashrif: wazan fa’ala dan langkah i’lal dari qawala menjadi qaala'],
+    angka: [[angka.pelajaran, 'pelajaran di tiga jilid'], [angka.kata, 'kata di dalam tabel tashrif'], [angka.ilal, 'pembahasan i’lal'], [angka.permainanTashrif, 'permainan kelas']],
+    bagian: [
+      ['Mengapa dibuat', `<p>Kelas 7, 8, dan 9 di tempat saya mengajar memakai tiga jilid Kitab at-Tashrif susunan Syaikh Hasan bin Ahmad. Di kitab itu, satu kata kerja ditashrif menjadi sekitar seratus bentuk.</p><p>Menghafal tabelnya satu hal. Memahami mengapa ${ar('قَوَلَ')} berubah menjadi ${ar('قَالَ')} adalah hal lain. Aplikasi ini membantu yang kedua: alasannya bisa dilihat saat itu juga, tepat di kata yang membingungkan.</p>`],
+      ['Yang ada di dalamnya', `<ul class="poin"><li>Tabel sembilan bagian tashrif untuk setiap pelajaran, lengkap dengan suara.</li><li>Langkah i’lal dan idgham kata demi kata, dengan ${angka.kaidah} kaidah beserta nazham Alfiyah Ibnu Malik.</li><li>Latihan soal yang dibuat otomatis dari tabel, jadi soalnya tidak pernah habis.</li><li>Mode hafalan yang menyembunyikan kata, dan mode presentasi untuk proyektor.</li><li>Permainan kelas, sebagian bisa dimainkan antarperangkat oleh 2 sampai 16 pemain.</li><li>Ujian daring dengan soal acak, batas waktu, dan KKM.</li><li>Dasbor ustadz: rekap nilai per rombel, unduh Excel, dan catatan setoran hafalan.</li><li>Lembar kerja siap cetak dalam PDF.</li></ul>`],
+      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/tashrif/">hizbullahafdhal.my.id/tashrif</a> dan pilih kelas 7, 8, atau 9.</li><li>Pilih pelajaran, lalu ketuk kata mana saja di tabel.</li><li>Buka menu Latihan atau Permainan untuk menguji hafalan.</li><li>Masuk dengan nama bila ingin nilainya tercatat. Tidak perlu membuat akun.</li></ol>`]
+    ],
+    gambar: [['tashrif-tabel', `Tabel tashrif ${ar('قَالَ يَقُولُ')}. Kata berlatar merah mengalami perubahan khusus.`, 'Tabel tashrif kata qaala yaquulu di aplikasi'], ['tashrif-permainan', 'Permainan kelas, dari kuis kilat sampai tangga i’lal.', 'Daftar permainan di aplikasi Tashrif'], ['tashrif-latihan', 'Latihan “lanjutkan wazan” dibuat otomatis dari tabel.', 'Soal latihan melanjutkan tashrif'], ['tashrif-kaidah', 'Kaidah disertai penjelasan mudah dan nazham Alfiyah Ibnu Malik.', 'Halaman kaidah i’lal dan idgham']],
+    hp: [['tashrif-hp-kata', 'Di ponsel, penjelasan kata terbuka di tempat yang sama.', 'Penjelasan kata yaquulu di layar ponsel']]
+  },
+  sirah: {
+    lafal: 'sirah', judul: 'Sirah Nabawiyah Digital', og: 'Sirah Nabi ﷺ dalam 48 bab, dengan peta dan garis waktu',
+    uraian: 'Perjalanan hidup Rasulullah ﷺ dalam 48 bab, dengan peta, garis waktu, permainan, dan ujian.',
+    meta: 'Aplikasi belajar Sirah Nabawiyah kelas 7: 48 bab, peta sirah, garis waktu, permainan, dan ujian.',
+    app: '/sirah/', alamat: 'hizbullahafdhal.my.id/sirah', sampul: ['sirah-peta', 'Peta Sirah: ketuk sebuah tempat untuk melihat peristiwa yang terjadi di sana.', 'Peta Sirah di aplikasi: Makkah, Madinah, Abwa’, Bushra, dan Habasyah'],
+    angka: [[angka.babSirah, 'bab dalam dua semester'], [angka.soalSirah, 'soal di bank ujian'], [angka.peristiwa, 'peristiwa di garis waktu'], [angka.kosakata, 'kosakata Arab']],
+    bagian: [
+      ['Mengapa dibuat', `<p>Saya mengajar Sirah Nabawiyah di kelas 7 dengan kitab ${ar('تلخيص خلاصة نور اليقين')} juz 1. Nama tempat dan urutan peristiwa mudah tertukar bila hanya dibaca.</p><p>Karena itu setiap bab di aplikasi ini terhubung ke peta dan garis waktu. Santri melihat di mana sebuah peristiwa terjadi, dan apa yang terjadi sebelum dan sesudahnya.</p>`],
+      ['Yang ada di dalamnya', `<ul class="poin"><li>Teks Arab per bab dengan terjemah Indonesia dan suara.</li><li>Peta Sirah dan garis waktu ${angka.peristiwa} peristiwa.</li><li>Kartu peristiwa, pertanyaan kitab, dan ringkasan ibrah di setiap bab.</li><li>Latihan dan simulasi ujian akhir semester.</li><li>Permainan, poin XP, dan lencana.</li><li>Rekap nilai untuk ustadz, tersimpan otomatis.</li></ul>`],
+      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/sirah/">hizbullahafdhal.my.id/sirah</a>.</li><li>Tulis nama, kelas, dan nomor absen.</li><li>Pilih semester 1 (bab 1–23) atau semester 2 (bab 24–48).</li><li>Baca babnya, buka petanya, lalu uji diri di menu ujian atau permainan.</li></ol>`]
+    ],
+    gambar: [['sirah-beranda', 'Beranda setelah santri masuk.', 'Beranda aplikasi Sirah'], ['sirah-pelajaran', 'Pelajaran tentang peletakan Hajar Aswad, dengan terjemah yang bisa disembunyikan.', 'Halaman pelajaran Sirah bab 9'], ['sirah-garis-waktu', 'Garis waktu menghubungkan setiap peristiwa ke babnya.', 'Garis waktu peristiwa Sirah'], ['sirah-permainan', 'Permainan memakai bahan dari bab yang dipilih.', 'Daftar permainan Sirah']],
+    hp: [['sirah-hp-peta', 'Peta yang sama di layar ponsel.', 'Peta Sirah di ponsel']]
+  },
+  aqidah: {
+    lafal: 'aqidah', judul: 'Kajian Kitab Aqidah', og: 'Dua belas kitab aqidah dalam satu rak digital',
+    uraian: 'Dua belas kitab aqidah dalam satu rak, dari I‘tiqad al-Imam asy-Syafi‘i sampai Qawa‘id Ahl as-Sunnah. Teks Arab, terjemah, dan tautan ke halaman aslinya.',
+    meta: 'Aplikasi kajian dua belas kitab aqidah: teks Arab, terjemah Indonesia, tautan halaman PDF asli, indeks tema, dan soal latihan.',
+    app: '/aqidah/', alamat: 'hizbullahafdhal.my.id/aqidah', sampul: ['aqidah-pelajaran', 'Setiap potongan teks mencantumkan sumbernya dan tombol menuju halaman PDF aslinya.', 'Pelajaran Kitab at-Tauhid bab 1 dengan ayat, hadits, dan terjemah'],
+    angka: [[angka.kitab, 'kitab'], [angka.pelajaranAqidah, 'pelajaran'], [angka.soalAqidah, 'soal latihan']],
+    bagian: [
+      ['Mengapa dibuat', `<p>Kitab-kitab aqidah tersebar di banyak buku dan berkas PDF. Aplikasi ini mengumpulkannya dalam satu rak, sehingga santri dan ustadz bisa membukanya di kelas maupun lewat ponsel.</p><p>Karena menyangkut akidah, setiap potongan teks disertai nomor halaman dan bisa dicocokkan langsung dengan kitab aslinya.</p>`],
+      ['Yang ada di dalamnya', `<ul class="poin"><li>Teks Arab berharakat dengan terjemah Indonesia.</li><li>Ketuk kata bertanda untuk melihat maknanya.</li><li>Tombol “Halaman asli” yang membuka PDF kitab.</li><li>Indeks tema lintas kitab.</li><li>Soal latihan, kartu hafalan, dan permainan di setiap pelajaran.</li><li>Mode presentasi untuk dibaca bersama di kelas.</li></ul>`],
+      ['Isi rak', 'KITAB'],
+      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/aqidah/">hizbullahafdhal.my.id/aqidah</a>.</li><li>Tulis nama dan kelas, lalu pilih kitab di rak.</li><li>Baca pelajarannya, ketuk kata yang belum dipahami, dan buka halaman aslinya bila perlu.</li><li>Selesaikan soal di akhir pelajaran.</li></ol>`]
+    ],
+    gambar: [['aqidah-rak', 'Rak kitab: pengantar, edisi, dan daftar isi setiap kitab.', 'Rak dua belas kitab aqidah'], ['aqidah-beranda', 'Beranda setelah santri masuk.', 'Beranda aplikasi Kajian Kitab Aqidah']],
+    hp: [['aqidah-hp', 'Teks kitab tetap nyaman dibaca di ponsel.', 'Pelajaran Kitab at-Tauhid di ponsel']]
+  },
+  nafas: {
+    lafal: 'nafas', judul: 'NAFAS', og: 'Media interaktif sistem pernapasan untuk IPA kelas VIII',
+    uraian: 'Napas, Alveolus, Fungsi, dan Sehat: media interaktif sistem pernapasan manusia untuk IPA kelas VIII, dikembangkan bersama tim guru di sekolah.',
+    meta: 'NAFAS, media pembelajaran interaktif IPA kelas VIII tentang sistem pernapasan: simulasi, laboratorium virtual, permainan, dan evaluasi.',
+    app: '/nafas/', alamat: 'hizbullahafdhal.my.id/nafas', sampul: ['nafas-pembuka', 'Layar pembuka NAFAS: butiran oksigen dan karbon dioksida membentuk paru-paru.', 'Paru-paru dari titik biru dan jingga pada layar pembuka NAFAS'],
+    angka: [[angka.langkahNafas, 'langkah belajar'], [angka.organ, 'organ yang dijelajahi'], [angka.permainanNafas, 'permainan'], [angka.soalNafas, 'soal evaluasi']],
+    bagian: [
+      ['Mengapa dibuat', `<p>Pernapasan terjadi di dalam tubuh dan tidak terlihat. NAFAS membuatnya terlihat: siswa menggeser diafragma sendiri, mengamati oksigen berpindah ke darah, dan membangun model paru-paru dari botol di laboratorium virtual.</p>`],
+      ['Yang ada di dalamnya', `<ul class="poin"><li>Simulasi mekanisme pernapasan dada dan perut.</li><li>Simulasi difusi oksigen dan karbon dioksida di alveolus.</li><li>Laboratorium virtual model paru-paru botol dan balon, lengkap dengan LKPD digital.</li><li>Sembilan permainan, termasuk mode dua tim untuk proyektor.</li><li>Evaluasi dengan pembahasan, rangkuman, dan refleksi.</li><li>Semua gambarnya digambar sendiri, tanpa aset pihak lain.</li></ul>`],
+      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/nafas/">hizbullahafdhal.my.id/nafas</a>. Versi ini berjalan tanpa akun dan tanpa basis data; hasil belajar tersimpan di perangkat masing-masing.</li><li>Isi nama dan kelas.</li><li>Ikuti jalur belajar dari awal, atau langsung pilih simulasi yang dibutuhkan.</li></ol>`]
+    ],
+    gambar: [['nafas-mekanisme', 'Diafragma mendatar, rongga dada membesar, udara masuk.', 'Simulasi mekanisme pernapasan saat inspirasi'], ['nafas-alveolus', 'Oksigen (biru) masuk ke darah, karbon dioksida (jingga) keluar.', 'Simulasi pertukaran gas di alveolus'], ['nafas-lab', 'Laboratorium virtual: model botol bergerak bersama tubuh aslinya.', 'Laboratorium virtual model paru-paru'], ['nafas-peta', 'Peta belajar menunjukkan langkah yang sudah selesai.', 'Peta belajar NAFAS']],
+    hp: []
+  },
+  sistem: {
+    lafal: 'sistem', judul: 'Sistem sekolah', og: 'SIAKAD, Rapor Digital, dan Dasbor Tugas untuk pesantren',
+    uraian: 'Tiga sistem yang dipakai di Pondok Pesantren Urwah Bin Zubair: SIAKAD, Rapor Digital, dan Dasbor Tugas Guru–Musyrif.',
+    meta: 'SIAKAD, Rapor Digital, dan Dasbor Tugas Guru–Musyrif untuk Pondok Pesantren Urwah Bin Zubair, Maros.',
+    catatan: 'Ketiganya hanya untuk internal sekolah karena memuat data santri. Karena itu tidak ada tautan masuk di halaman ini.',
+    sampul: ['rapor-nilai', 'Pengisian nilai di Rapor Digital. Nama dan nilai pada gambar ini hanya contoh.', 'Layar input nilai Rapor Digital dengan data contoh'],
+    angka: [],
+    bagian: [
+      ['SIAKAD', `<p>Satu pusat data untuk urusan akademik, dipakai pimpinan, guru, wali kelas, dan musyrif.</p><ul class="poin" style="margin-top:1rem"><li>Data santri, penempatan rombel, dan tahun ajaran.</li><li>Jadwal pelajaran, kalender akademik, dan piket harian guru.</li><li>Rekap kehadiran guru dan guru pengganti.</li><li>Laporan bulanan kepala divisi kepada Direktur Pendidikan.</li><li>Supervisi guru, evaluasi pembelajaran, serta poin pelanggaran dan penghargaan santri.</li></ul><p style="margin-top:1rem">Rancangannya sudah diadaptasi untuk satu pesantren lain.</p>`, 'siakad'],
+      ['Rapor Digital', `<p>Guru mengisi nilai mata pelajarannya sendiri dengan PIN. Rapor sekolah dan rapor pondok (Arab–Indonesia) lalu tersusun otomatis, untuk SMP dan SMA.</p><p>Nilai tiap santri tersimpan per tahun ajaran, termasuk santri yang sudah lulus atau pindah.</p>`, 'rapor'],
+      ['Dasbor Tugas', `<p>Tugas yang diberikan guru di kelas diteruskan ke musyrif asrama sesuai kamar santri. Sehari sebelum tenggat, pengingat WhatsApp terkirim otomatis.</p>`, 'dasbor'],
+      ['Dibangun dengan', `<p>Google Apps Script, Google Sheets, WhatsApp API, dan aplikasi Android untuk akses dari ponsel.</p>`]
+    ],
+    gambar: [['rapor-masuk', 'Halaman masuk Rapor Digital.', 'Halaman masuk Rapor Digital']],
+    hp: []
+  },
+  android: {
+    lafal: 'android', judul: 'Aplikasi Android', og: 'Tiga aplikasi Android untuk kerja sehari-hari di sekolah',
+    uraian: 'Tiga aplikasi untuk pekerjaan sehari-hari di sekolah: portal belajar, perekam rapat, dan peluncur aplikasi lembaga.',
+    meta: 'LMS UBZ, Rekam & Transkrip, dan APK Khusus: tiga aplikasi Android untuk pekerjaan sehari-hari di sekolah.',
+    catatan: 'Ketiganya dibuat untuk kebutuhan sekolah. Belum ada tautan unduh untuk umum.',
+    sampul: null, angka: [],
+    bagian: [
+      ['LMS UBZ', `<p>Pintu masuk tunggal ke layanan akademik sekolah dari ponsel. Sebelumnya bernama Portal SIAKAD Terpadu.</p>`, 'lms'],
+      ['Rekam & Transkrip', `<p>Merekam rapat atau kajian berjam-jam dan tetap berjalan walau aplikasinya ditutup. Rekaman lalu diubah menjadi transkrip lengkap dan notulen berformat Word dan PDF, dengan bantuan Gemini AI.</p>`, 'rekam'],
+      ['APK Khusus', `<p>Satu aplikasi berisi semua aplikasi web sekolah, sehingga guru dan staf tidak perlu menyimpan banyak tautan.</p>`, 'apk']
+    ],
+    gambar: [], hp: []
+  }
+};
+
+module.exports = { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar };
