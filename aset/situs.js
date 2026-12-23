@@ -221,7 +221,7 @@
       /* cincin jarak saat kamera mendekat */
       if (lokal > .01 && s.pusat) { var pp = pt(P.titik[s.pusat]); c.font = '15px "Alegreya Sans",sans-serif'; c.textAlign = 'center'; [1, 3, 5, 10, 20].forEach(function (km) { var r = km * P.km * k; if (r < 34 || r > W) return; c.globalAlpha = lokal * .8; c.setLineDash([3, 7]); c.strokeStyle = 'rgba(220,170,69,.5)'; c.beginPath(); c.arc(pp[0], pp[1], r, 0, 7); c.stroke(); c.setLineDash([]); c.fillStyle = '#bfae90'; c.fillText(km + ' km', pp[0], pp[1] - r - 6); }); c.globalAlpha = 1; }
       /* nama wilayah */
-      if (lokal < .5) P.label.forEach(function (l) { var p = pt(l.p); if (p[0] < -80 || p[0] > W + 80 || p[1] < -40 || p[1] > H - (kecil() ? 0 : 112)) return; c.save(); c.translate(p[0], p[1]); c.rotate(l.r * Math.PI / 180); c.font = '500 ' + (kecil() ? 16 : 20) + 'px Alegreya,serif'; c.textAlign = 'center'; c.globalAlpha = (1 - lokal * 2) * .62; c.fillStyle = '#d7c4a0'; c.fillText(l.t, 0, 0); c.restore(); });
+      if (lokal < .5) P.label.forEach(function (l) { var p = pt(l.p); if (p[0] < -80 || p[0] > W + 80 || p[1] < -40 || p[1] > H - (kecil() ? H * .5 : 130)) return; c.save(); c.translate(p[0], p[1]); c.rotate(l.r * Math.PI / 180); c.font = '500 ' + (kecil() ? 16 : 20) + 'px Alegreya,serif'; c.textAlign = 'center'; c.globalAlpha = (1 - lokal * 2) * .62; c.fillStyle = '#d7c4a0'; c.fillText(l.t, 0, 0); c.restore(); });
       c.globalAlpha = 1;
       /* jalur */
       for (i = 0; i <= kini; i++) if (S[i].jalur) { var J = P.jalur[S[i].jalur]; if (!J) continue; jalurGambar(J, i === kini ? nyala : 1, i === kini); }
@@ -245,9 +245,11 @@
       var p = pt(P.titik[o.k]); if (p[0] < -60 || p[0] > W + 60 || p[1] < -40 || p[1] > H + 40) return;
       var t = o.nama || o.tempat, uk = aktif ? (kecil() ? 19 : 23) : 16; c.font = (aktif ? '700 ' : '500 ') + uk + 'px Alegreya,serif'; var w = c.measureText(t).width, x = p[0] + (aktif ? 17 : 10), y = p[1] + uk * .33; if (x + w > W - 12 || o.kiri) x = p[0] - w - (aktif ? 17 : 10);
       var kt = [x - 4, y - uk, x + w + 4, y + 6]; if (pesan) { kotak.push(kt); return; }
+      var kena = !aktif && kotak.some(function (q) { return kt[0] < q[2] && kt[2] > q[0] && kt[1] < q[3] && kt[3] > q[1]; });
+      if (kena && kotak.some(function (q) { return p[0] + 6 > q[0] && p[0] - 6 < q[2] && p[1] + 6 > q[1] && p[1] - 6 < q[3]; })) return; /* titiknya akan menimpa nama tempat lain */
       if (aktif) { var r = 11 + 15 * (1 - nyala); c.globalAlpha = .3 + .5 * nyala; c.lineWidth = 2; c.strokeStyle = '#ea7257'; if (o.kira) c.setLineDash([4, 6]); c.beginPath(); c.arc(p[0], p[1], o.kira ? 34 : r, 0, 7); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
       c.fillStyle = aktif ? '#ea7257' : '#dcaa45'; c.beginPath(); c.arc(p[0], p[1], aktif ? 6 : 4, 0, 7); c.fill();
-      if (!aktif) { if (kotak.some(function (q) { return kt[0] < q[2] && kt[2] > q[0] && kt[1] < q[3] && kt[3] > q[1]; })) return; kotak.push(kt); }
+      if (kena) return; if (!aktif) kotak.push(kt);
       c.lineWidth = 4.5; c.strokeStyle = 'rgba(24,16,8,.88)'; c.strokeText(t, x, y); c.fillStyle = aktif ? '#f4ead6' : '#d9c8a6'; c.fillText(t, x, y);
     }
     var tP = $('.putar', atlas), tM = $('.mundur', atlas), tL = $('.lanjut', atlas);
