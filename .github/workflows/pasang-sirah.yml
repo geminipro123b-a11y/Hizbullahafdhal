@@ -1,0 +1,35 @@
+name: Pasang Sirah Digital
+# Mengambil paket halaman aplikasi Sirah (tanpa data santri), memeriksa sidik jarinya, lalu menaruhnya di folder sirah-digital/
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pasang-sirah.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil dan periksa paket
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://script.google.com/macros/s/AKfycbzYT_lr3FZt3p3TRO6f7vVvXT7yZ4dr5JOOw-Bt-NIy1IaAHjY35MRhCQvyZQ4PpgyiGw/exec?action=paketweb" | base64 -d > /tmp/paket.txz
+          echo "5431520643c8cc7801d9be8d0d1cd0e2c0ee2a2cf861083bff246e250298d2b2  /tmp/paket.txz" | sha256sum -c
+          mkdir /tmp/isi && tar -xJf /tmp/paket.txz -C /tmp/isi
+          rm -rf sirah-digital && cp -r /tmp/isi/sirah-digital sirah-digital
+          ls -l sirah-digital
+      - name: Simpan ke repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sirah-digital
+          git diff --cached --quiet || git commit -m "Sirah Digital: aplikasi versi web"
+          git pull --rebase origin main
+          git push
+      - name: Terbitkan halaman
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
