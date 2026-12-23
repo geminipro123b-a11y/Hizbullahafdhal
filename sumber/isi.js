@@ -9,7 +9,7 @@ const SITUS = 'https://hizbullahafdhal.my.id';
 const EMAIL = 'hizbullahafdhal@urwahbinzubair.sch.id';
 const EXEC = {
   tashrif: 'https://script.google.com/macros/s/AKfycbzzG0dzgevLa301v6MV68gcABmLshY_z5omyCQC7gsuAELrKoUoSNqycYxN_DTz4t-0/exec',
-  sirah: 'https://script.google.com/macros/s/AKfycbwCYBjCq9TfRtpHw_Aw0-YX9RRRVAtzQWklrfqRg5PgS37MBlWqguSjbhoSA44yy-CE7g/exec',
+  sirah: 'https://hizbullahafdhal.my.id/sirah-digital/',
   aqidah: 'https://script.google.com/macros/s/AKfycby86YO1lsGV_0Y6gcAXVWNA4L3pFOxEtItj_aqHpLuM81-CUJUGmJz19Vg71khj6rYv/exec'
 };
 
