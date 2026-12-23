@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sirah Digital – السِّيرَةُ النَّبَوِيَّةُ</title>
+<meta name="description" content="Aplikasi belajar Sirah Nabawiyah kelas 7, Pondok Pesantren Urwah Bin Zubair Maros.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24160B">
+<meta property="og:title" content="Sirah Digital">
+<meta property="og:description" content="Belajar Sirah Nabawiyah kelas 7: pelajaran, latihan, dan permainan.">
+<meta property="og:image" content="https://hizbullahafdhal.my.id/aset/og/sirah.jpg">
+<meta property="og:url" content="https://hizbullahafdhal.my.id/sirah-digital/">
+<link rel="manifest" href="aplikasi.webmanifest">
+<link rel="icon" href="ikon-192.png" type="image/png"><link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sirah">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="aplikasi.css?v=390d6e52">
+</head>
+<body>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<input type="file" id="offlineProgressFileInput" accept=".json,application/json" hidden>
+<div id="offlineToast" class="offline-toast" role="status" aria-live="polite"></div>
+
+<!-- Projector Mode -->
+<div id="projectorOverlay" class="projector-overlay" role="dialog" aria-modal="true" aria-label="وضع العرض">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; border-bottom:1px solid rgba(201,162,39,0.4); padding-bottom:0.7rem;">
+    <div style="min-width:0;">
+      <span style="color:#D9B43A; font-weight:700;" id="projLessonTitle"></span>
+      <span style="margin-right:0.8rem; font-size:0.85rem; color:#E9D8A6;" id="projCounter"></span>
+    </div>
+    <div class="btn-row" style="flex:0 0 auto;">
+      <button class="btn-primary" id="projSpeakBtn" style="min-height:44px;">🔊 اسْتَمِعْ</button>
+      <button class="btn-gold" id="closeProjectorBtn" style="min-height:44px;">إِغْلَاقٌ ✕</button>
+    </div>
+  </div>
+  <div class="projector-content" id="projectorBody"></div>
+  <div style="display:flex; justify-content:center; gap:0.8rem; padding-top:0.8rem; border-top:1px solid rgba(201,162,39,0.4);">
+    <button class="btn-gold" id="projPrevBtn">→ السَّابِقَةُ</button>
+    <button class="btn-gold" id="projNextBtn">التَّالِيَةُ ←</button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="inst-badge">مَعْهَدُ عُرْوَةَ بْنِ الزُّبَيْرِ – مَارُوس</span>
+      <h2 class="amiri-font">السِّيرَةُ النَّبَوِيَّةُ</h2>
+      <p style="font-size:0.74rem; color:#E9D8A6; margin-top:0.2rem;">تَلْخِيصُ خُلَاصَةِ نُورِ الْيَقِينِ – الْجُزْءُ الْأَوَّلُ</p>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn" data-nav="home"><span class="bi">🏠</span><span>الرَّئِيسِيَّةُ وَخَطُّ الزَّمَنِ</span></button>
+      <button class="nav-btn" data-nav="lessons"><span class="bi">📖</span><span>الدُّرُوسُ</span></button>
+      <button class="nav-btn" data-nav="exam"><span class="bi">✍️</span><span>الِاخْتِبَارَاتُ</span></button>
+      <button class="nav-btn" data-nav="peta"><span class="bi">🗺️</span><span>خَرِيطَةُ السِّيرَةِ <small class="lat">(Peta)</small></span></button>
+      <button class="nav-btn" data-nav="games"><span class="bi">🎮</span><span>الْأَلْعَابُ <small class="lat">(Permainan)</small></span></button>
+      <button class="nav-btn" data-nav="nilai"><span class="bi">📊</span><span>الدَّرَجَاتُ <small class="lat">(Nilai)</small></span></button>
+      <button class="nav-btn" data-nav="achievements"><span class="bi">🏆</span><span>إِنْجَازَاتِي</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <div>مَادَّةُ السِّيرَةِ – الصَّفُّ السَّابِعُ</div>
+      <div style="margin-top:0.2rem;">Pesantren Urwah Bin Zubair Maros</div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="top-header" id="topHeader">
+      <div class="header-right">
+        <button class="brand-mark" id="brandMark" aria-label="السيرة النبوية" title="السيرة النبوية">
+          <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#C9A227" stroke-width="2"><rect x="9" y="9" width="22" height="22" rx="2"/><rect x="9" y="9" width="22" height="22" rx="2" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="5" fill="#C9A227"/></svg>
+        </button>
+        <span class="xp-pill" title="نقاط الخبرة"><span>★</span><span id="headerXp">٠</span><span>XP</span></span>
+        <span class="level-pill hide-sm" id="headerLevel">مُبْتَدِئٌ</span>
+      </div>
+      <div class="header-controls">
+        <button class="icon-btn ustadz-btn" id="ustadzBtn" hidden aria-label="Panel Ustadz" title="Panel Ustadz">🎓</button>
+        <button class="icon-btn trans-btn" id="transBtn" aria-pressed="false" aria-label="Terjemah Indonesia" title="Terjemahkan semua ke bahasa Indonesia">ID</button>
+        <button class="icon-btn listen" id="listenBtn" aria-label="Dengarkan halaman ini" title="Dengarkan halaman ini">🎧</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Pengaturan" title="Pengaturan">⚙️</button>
+      </div>
+      <div class="sem-switch" id="semSwitch" role="group" aria-label="Pilih semester"></div>
+    </header>
+
+    <div class="page-container">
+      <!-- VIEW: SPLASH -->
+      <section id="view-splash" class="view-section active">
+        <div class="mushaf-header" id="splashHeader" style="padding-block:1.8rem;">
+          <div class="mushaf-corner tr"></div><div class="mushaf-corner tl"></div><div class="mushaf-corner br"></div><div class="mushaf-corner bl"></div>
+          <div class="lesson-badge">مَعْهَدُ عُرْوَةَ بْنِ الزُّبَيْرِ الْإِسْلَامِيُّ – مَارُوس</div>
+          <h1 class="amiri-font" style="font-size:2.1rem; margin:0.4rem 0; color:#D9B43A;">السِّيرَةُ النَّبَوِيَّةُ</h1>
+          <h2 class="amiri-font" style="font-size:1.2rem; color:#FFFFFF; font-weight:400; line-height:1.7;">كِتَابُ: «تَلْخِيصُ خُلَاصَةِ نُورِ الْيَقِينِ فِي سِيرَةِ سَيِّدِ الْمُرْسَلِينَ ﷺ» – الْجُزْءُ الْأَوَّلُ</h2>
+          <p style="font-size:0.82rem; margin-top:0.35rem;" id="splashRange"></p>
+        </div>
+
+        <div class="ms-card" style="max-width:640px; margin:0 auto 1rem;">
+          <h3 class="amiri-font" style="font-size:1.3rem; color:var(--emerald); margin-bottom:0.5rem; text-align:center;">بَيَانَاتُ الطَّالِبِ</h3>
+          <div id="santriPickWrap" hidden style="margin-bottom:0.8rem;">
+            <label for="santriPick" style="display:block; font-weight:700; margin-bottom:0.25rem;">اخْتَرِ اسْمَكَ مِنَ الْقَائِمَةِ <span class="lat">(Pilih nama)</span>:</label>
+            <select id="santriPick" class="text-input"></select>
+          </div>
+          <div style="margin-bottom:0.8rem;">
+            <label for="studentNameInput" style="display:block; font-weight:700; margin-bottom:0.25rem;">الِاسْمُ الْكَامِلُ <span class="lat">(Nama lengkap)</span>:</label>
+            <input id="studentNameInput" class="text-input" type="text" placeholder="مِثَالٌ: عَبْدُ اللَّهِ" autocomplete="name">
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="studentClassInput" style="display:block; font-weight:700; margin-bottom:0.25rem;">الْفَصْلُ <span class="lat">(Kelas)</span>:</label>
+              <input id="studentClassInput" class="text-input" type="text" placeholder="7A">
+            </div>
+            <div>
+              <label for="studentAbsenSelect" style="display:block; font-weight:700; margin-bottom:0.25rem;">رَقْمُ الْغِيَابِ <span class="lat">(No. absen)</span>:</label>
+              <select id="studentAbsenSelect" class="text-input"></select>
+            </div>
+          </div>
+          <button class="btn-gold" id="startJourneyBtn" style="width:100%; font-size:1.1rem; margin-top:1rem;">ابْدَأِ الرِّحْلَةَ ←</button>
+          <p class="help-note" style="margin-top:0.8rem;" id="splashHelp">Isi nama, kelas, dan nomor absen. Nomor absen dipakai untuk nomor paket ujian.</p>
+        </div>
+
+        <div class="ms-card ustadz-entry" style="max-width:640px; margin:0 auto 1rem;">
+          <div class="ue-text">
+            <h3 class="amiri-font">🎓 لِلْأُسْتَاذِ</h3>
+            <p class="lat" dir="ltr" style="text-align:left;">Ustadz / guru masuk di sini dengan PIN — tidak perlu memakai akun santri.</p>
+          </div>
+          <button class="ctrl-btn" id="ustadzLoginBtn">Masuk sebagai Ustadz ←</button>
+        </div>
+      </section>
+
+      <!-- VIEW: HOME -->
+      <section id="view-home" class="view-section">
+        <div class="ms-card welcome-card">
+          <div>
+            <span style="font-size:0.78rem; color:#D9B43A; font-weight:700;">مَرْحَبًا بِكَ فِي رِحَابِ السِّيرَةِ النَّبَوِيَّةِ</span>
+            <h2 class="amiri-font" style="font-size:1.5rem; color:#FFFFFF; margin:0.15rem 0;" id="welcomeStudentName"></h2>
+            <p style="font-size:0.82rem; color:#E9D8A6;" id="welcomeMetaInfo"></p>
+            <div class="btn-row" style="margin-top:0.8rem;">
+              <button class="btn-gold" id="continueStudyBtn">تَابِعِ الدِّرَاسَةَ ←</button>
+              <button class="ctrl-btn" id="goGamesFromHomeBtn" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:#C9A227;">🎮 الْأَلْعَابُ</button>
+              <button class="ctrl-btn" id="goExamFromHomeBtn" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:#C9A227;">الِاخْتِبَارَاتُ</button>
+              <button class="ctrl-btn" id="homeLogoutBtn" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:#C9A227;">🚪 خُرُوجٌ <span class="lat" style="font-size:0.72rem;">(Keluar)</span></button>
+            </div>
+          </div>
+          <div class="ring-box">
+            <svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.18)" stroke-width="10" fill="none" />
+              <circle id="progressRingCircle" cx="50" cy="50" r="40" stroke="#C9A227" stroke-width="10" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" transform="rotate(-90 50 50)" style="transition: stroke-dashoffset 0.8s ease;" />
+              <text x="50" y="57" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="bold" id="progressRingText">٠٪</text>
+            </svg>
+            <div style="min-width:0;">
+              <div style="font-size:0.78rem; color:#E9D8A6;">إِنْجَازُ الدُّرُوسِ</div>
+              <div style="font-size:1.1rem; font-weight:700; color:#D9B43A;" id="completedLessonsCount"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="homeExtras"></div>
+
+        <div class="ms-card" style="padding-bottom:0.6rem;">
+          <div class="card-head" style="margin-bottom:0.3rem;">
+            <h3 class="amiri-font" style="color:var(--emerald); font-size:1.25rem; flex:1;">⏳ خَطُّ الزَّمَنِ فِي حَيَاةِ النَّبِيِّ ﷺ <span class="lat">(Linimasa)</span></h3>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.6rem;">اضْغَطْ عَلَى أَيِّ حَدَثٍ لِتَفْتَحَ دَرْسَهُ:</p>
+          <div class="timeline" id="timelineContainer"></div>
+        </div>
+
+        <h3 class="amiri-font" style="font-size:1.3rem; color:var(--emerald); margin:1rem 0 0.6rem;">🗺️ خَرِيطَةُ الدُّرُوسِ</h3>
+        <div class="journey-path" id="journeyMapContainer"></div>
+      </section>
+
+      <!-- VIEW: LESSONS -->
+      <section id="view-lessons" class="view-section">
+        <div class="lesson-selector" id="lessonSelectorBar"></div>
+
+        <div class="mushaf-header" id="lessonHeader">
+          <div class="mushaf-corner tr"></div><div class="mushaf-corner tl"></div><div class="mushaf-corner br"></div><div class="mushaf-corner bl"></div>
+          <span class="lesson-badge" id="activeLessonNumber"></span>
+          <h1 class="amiri-font" id="activeLessonTitle"></h1>
+          <p id="activeLessonSubtitle" class="lat-sub"></p>
+          <div class="mushaf-actions no-tts">
+            <button class="ctrl-btn trans-lesson" id="transLessonBtn">🇮🇩 Terjemahkan ke bahasa Indonesia</button>
+            <button class="btn-gold listen-lesson" id="listenLessonBtn">🎧 اسْتَمِعْ لِلدَّرْسِ كَامِلًا</button>
+            <button class="ctrl-btn" id="gamesLessonBtn" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:#C9A227;">🎮 أَلْعَابُ هَذَا الدَّرْسِ</button>
+            <button class="ctrl-btn" id="projectorLessonBtn" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:#C9A227;">📽️ وَضْعُ الْعَرْضِ</button>
+          </div>
+        </div>
+
+        <div class="lesson-tabs" role="tablist">
+          <button class="tab-btn active" data-ltab="nass">📜 الدَّرْسُ</button>
+          <button class="tab-btn" data-ltab="bookq">❓ أَسْئِلَةُ الْكِتَابِ</button>
+          <button class="tab-btn" data-ltab="cards">🗂️ الْبِطَاقَاتُ</button>
+          <button class="tab-btn" data-ltab="quiz">✍️ اخْتَبِرْ نَفْسَكَ</button>
+          <button class="tab-btn" data-ltab="summary">💎 الْخُلَاصَةُ وَالْعِبَرُ</button>
+        </div>
+
+        <div id="ltab-nass" class="ltab-pane"><div id="lessonPointsContainer"></div></div>
+        <div id="ltab-bookq" class="ltab-pane" hidden>
+          <div class="ms-card" style="padding-block:0.8rem;">
+            <p style="font-size:0.86rem; color:var(--text-muted);">أَجِبْ عَنْ كُلِّ سُؤَالٍ بِلِسَانِكَ أَوَّلًا، ثُمَّ اضْغَطْ «إِظْهَارُ الْجَوَابِ» لِتَتَأَكَّدَ.</p>
+            <div class="btn-row" style="margin-top:0.6rem;"><button class="ctrl-btn" id="revealAllAnswersBtn">إِظْهَارُ كُلِّ الْأَجْوِبَةِ</button><button class="ctrl-btn" id="hideAllAnswersBtn">إِخْفَاءُ الْأَجْوِبَةِ</button></div>
+          </div>
+          <div id="bookQContainer"></div>
+        </div>
+        <div id="ltab-cards" class="ltab-pane" hidden>
+          <p style="margin-bottom:0.8rem; color:var(--text-muted); font-size:0.86rem;">اضْغَطْ عَلَى الْبِطَاقَةِ لِقَلْبِهَا، وَعَلَى 🔊 لِسَمَاعِهَا:</p>
+          <div class="flashcards-grid" id="flashcardsContainer"></div>
+        </div>
+        <div id="ltab-quiz" class="ltab-pane" hidden><div id="lessonQuizContainer"></div></div>
+        <div id="ltab-summary" class="ltab-pane" hidden>
+          <div class="ms-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.8rem;">
+              <h3 class="amiri-font" style="color:var(--emerald); font-size:1.25rem;">💎 الْخُلَاصَةُ</h3>
+              <button class="btn-primary" id="toggleMemoModeBtn" style="min-height:42px; font-size:0.82rem;"></button>
+            </div>
+            <div id="summaryContainer"></div>
+          </div>
+          <div class="ms-card" id="ibrahCard"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: EXAM -->
+      <section id="view-exam" class="view-section">
+        <div id="examHub">
+          <div class="mushaf-header">
+            <div class="mushaf-corner tr"></div><div class="mushaf-corner tl"></div><div class="mushaf-corner br"></div><div class="mushaf-corner bl"></div>
+            <span class="lesson-badge" id="examBadge"></span>
+            <h1 class="amiri-font">الِاخْتِبَارَاتُ</h1>
+            <p>اخْتِبَارٌ تَدْرِيبِيٌّ لِلْمُرَاجَعَةِ، وَامْتِحَانٌ رَسْمِيٌّ تُرْسَلُ نَتِيجَتُهُ إِلَى الْأُسْتَاذِ</p>
+          </div>
+          <div id="practiceContainer"></div>
+          <div id="officialEntry"></div>
+        </div>
+        <div id="officialContainer" hidden></div>
+      </section>
+
+      <!-- VIEW: PETA -->
+      <section id="view-peta" class="view-section">
+        <div id="petaContainer"></div>
+      </section>
+
+      <!-- VIEW: LAPORAN (ustadz) -->
+      <section id="view-laporan" class="view-section">
+        <div id="laporanContainer"></div>
+      </section>
+
+      <!-- VIEW: GAMES -->
+      <section id="view-games" class="view-section">
+        <div id="gamesContainer"></div>
+      </section>
+
+      <!-- VIEW: NILAI -->
+      <section id="view-nilai" class="view-section">
+        <div class="mushaf-header">
+          <div class="mushaf-corner tr"></div><div class="mushaf-corner tl"></div><div class="mushaf-corner br"></div><div class="mushaf-corner bl"></div>
+          <span class="lesson-badge">Nilai Harian • UTS • UAS</span>
+          <h1 class="amiri-font">الدَّرَجَاتُ</h1>
+        </div>
+        <div id="nilaiContainer"></div>
+      </section>
+
+      <!-- VIEW: ACHIEVEMENTS -->
+      <section id="view-achievements" class="view-section">
+        <div class="mushaf-header">
+          <div class="mushaf-corner tr"></div><div class="mushaf-corner tl"></div><div class="mushaf-corner br"></div><div class="mushaf-corner bl"></div>
+          <span class="lesson-badge">سِجِلُّ التَّفَوُّقِ</span>
+          <h1 class="amiri-font">إِنْجَازَاتِي</h1>
+        </div>
+        <div id="achievementsContainer"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile bottom navigation -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bnav-btn active" data-nav="home"><span class="bi">🏠</span><span>الرَّئِيسِيَّةُ</span></button>
+  <button class="bnav-btn" data-nav="lessons"><span class="bi">📖</span><span>الدُّرُوسُ</span></button>
+  <button class="bnav-btn" data-nav="exam"><span class="bi">✍️</span><span>الِاخْتِبَارُ</span></button>
+  <button class="bnav-btn" data-nav="games"><span class="bi">🎮</span><span>الْأَلْعَابُ</span></button>
+  <button class="bnav-btn" data-nav="nilai"><span class="bi">📊</span><span>الدَّرَجَاتُ</span></button>
+  <button class="bnav-btn" data-nav="achievements"><span class="bi">🏆</span><span>إِنْجَازَاتِي</span></button>
+</nav>
+
+<!-- Audio player -->
+<div class="tts-player" id="ttsPlayer" hidden>
+  <div class="tts-player-inner">
+    <button class="tts-ctl" id="ttsStopBtn" aria-label="Berhenti">■</button>
+    <button class="tts-ctl opt" id="ttsPrevBtn" aria-label="Sebelumnya">⏭</button>
+    <button class="tts-ctl main" id="ttsPlayBtn" aria-label="Jeda / Lanjut">❚❚</button>
+    <button class="tts-ctl" id="ttsNextBtn" aria-label="Berikutnya">⏮</button>
+    <div class="tts-now"><span class="tts-label" id="ttsLabel"></span><span class="tts-count" id="ttsCount"></span></div>
+    <button class="tts-rate" id="ttsRateBtn" aria-label="Kecepatan suara">1×</button>
+  </div>
+</div>
+
+<!-- Settings sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Pengaturan" aria-hidden="true">
+  <div class="sheet-inner">
+    <div class="sheet-grip"></div>
+    <h3 class="amiri-font">⚙️ الْإِعْدَادَاتُ <button class="icon-btn" id="closeSheetBtn" aria-label="Tutup" style="width:40px; height:40px;">✕</button></h3>
+
+    <div class="set-group">
+      <span class="set-label">حَجْمُ الْخَطِّ <small>Ukuran huruf</small></span>
+      <div class="set-row">
+        <button class="ctrl-btn" id="fontDecBtn" aria-label="Perkecil huruf" style="font-size:1rem;">أ−</button>
+        <span id="fontSizeLabel" style="font-family:var(--font-latin); font-weight:700; min-width:3rem; text-align:center;">19</span>
+        <button class="ctrl-btn" id="fontIncBtn" aria-label="Perbesar huruf" style="font-size:1.1rem;">أ+</button>
+      </div>
+    </div>
+
+    <div class="set-group">
+      <label class="toggle-row" for="optTrans"><span class="tl">التَّرْجَمَةُ الْإِنْدُونِيسِيَّةُ<small>Tampilkan terjemah Indonesia</small></span><span class="switch"><input type="checkbox" id="optTrans"><span class="track"></span></span></label>
+      <label class="toggle-row" for="optHarakat"><span class="tl">إِخْفَاءُ الْحَرَكَاتِ<small>Sembunyikan harakat (latihan baca gundul)</small></span><span class="switch"><input type="checkbox" id="optHarakat"><span class="track"></span></span></label>
+      <label class="toggle-row" for="optDark"><span class="tl">الْوَضْعُ اللَّيْلِيُّ<small>Mode malam</small></span><span class="switch"><input type="checkbox" id="optDark"><span class="track"></span></span></label>
+      <label class="toggle-row" for="optSfx"><span class="tl">الْمُؤَثِّرَاتُ الصَّوْتِيَّةُ<small>Efek bunyi saat menjawab kuis</small></span><span class="switch"><input type="checkbox" id="optSfx" checked><span class="track"></span></span></label>
+    </div>
+
+    <div class="set-group">
+      <span class="set-label">🎧 الْقِرَاءَةُ الصَّوْتِيَّةُ <small>Suara pembaca teks</small></span>
+      <span class="set-label" style="font-weight:600; font-size:0.8rem;">سُرْعَةُ الْقِرَاءَةِ <small>Kecepatan</small></span>
+      <div class="set-row" id="rateChips"></div>
+      <label class="toggle-row" for="optMale" style="margin-top:0.4rem;"><span class="tl">صَوْتُ رَجُلٍ<small>Suara laki-laki (dipilih otomatis; jika HP hanya punya suara perempuan, nada dibuat lebih berat)</small></span><span class="switch"><input type="checkbox" id="optMale" checked><span class="track"></span></span></label>
+      <label for="voiceArSelect" class="set-label" style="font-weight:600; font-size:0.8rem; margin-top:0.7rem;">الصَّوْتُ الْعَرَبِيُّ <small>Suara bahasa Arab</small></label>
+      <select id="voiceArSelect"></select>
+      <label class="toggle-row" for="optReadTrans" style="margin-top:0.4rem;"><span class="tl">قِرَاءَةُ التَّرْجَمَةِ أَيْضًا<small>Bacakan juga terjemah Indonesia setelah teks Arab</small></span><span class="switch"><input type="checkbox" id="optReadTrans"><span class="track"></span></span></label>
+      <div id="voiceIdWrap" hidden>
+        <label for="voiceIdSelect" class="set-label" style="font-weight:600; font-size:0.8rem;">الصَّوْتُ الْإِنْدُونِيسِيُّ <small>Suara bahasa Indonesia</small></label>
+        <select id="voiceIdSelect"></select>
+      </div>
+      <div class="set-row" style="margin-top:0.6rem;"><button class="ctrl-btn" id="testVoiceBtn" style="border-color:var(--gold); font-weight:700;">▶ تَجْرِبَةُ الصَّوْتِ <span style="font-family:var(--font-latin); font-size:0.72rem;">(Tes suara)</span></button></div>
+      <div class="help-note" id="voiceHelp">Tekan 🎧 di atas untuk mendengarkan seluruh halaman, atau 🔊 pada setiap bagian untuk mulai membaca dari bagian itu. Suara memakai mesin baca bawaan HP (tanpa internet jika paket suara Arab sudah terpasang).</div>
+    </div>
+
+    <div class="set-group">
+      <span class="set-label">أَدَوَاتٌ <small>Alat</small></span>
+      <div class="set-row">
+        <button class="ctrl-btn" id="projectorBtn">📽️ وَضْعُ الْعَرْضِ <span style="font-family:var(--font-latin); font-size:0.72rem;">(Proyektor)</span></button>
+        <button class="ctrl-btn" id="editProfileBtn">🪪 تَعْدِيلُ الْبَيَانَاتِ <span style="font-family:var(--font-latin); font-size:0.72rem;">(Ubah nama/kelas)</span></button>
+        <button class="ctrl-btn" id="logoutBtn">🚪 خُرُوجٌ <span style="font-family:var(--font-latin); font-size:0.72rem;">(Keluar akun)</span></button>
+      </div>
+      <div class="set-row offline-only" style="margin-top:0.5rem;">
+        <button class="ctrl-btn" id="exportProgressSheetBtn">💾 حِفْظُ التَّقَدُّمِ</button>
+        <button class="ctrl-btn" id="importProgressSheetBtn">📂 اسْتِعَادَةُ التَّقَدُّمِ</button>
+        <button class="ctrl-btn" id="printSheetBtn">🖨️ طِبَاعَةٌ / PDF</button>
+      </div>
+      <p class="help-note">Ustadz: pilih <b>Masuk sebagai Ustadz</b> di halaman awal (atau ketuk logo 5 kali) untuk membuka Panel Ustadz.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Teacher sheet -->
+<div class="sheet" id="teacherSheet" role="dialog" aria-modal="true" aria-label="Mode Guru" aria-hidden="true">
+  <div class="sheet-inner" id="teacherInner"></div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="confirm-wrap" id="confirmWrap" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmText">
+    <p id="confirmText"></p>
+    <div class="btn-row" style="margin-top:1rem;"><button class="btn-gold" id="confirmYes">نَعَمْ</button><button class="ctrl-btn" id="confirmNo">رُجُوعٌ</button></div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+
+<script src="materi.js?v=05abae24"></script>
+<script src="aplikasi.js?v=e4437dfc"></script>
+</body>
+</html>
