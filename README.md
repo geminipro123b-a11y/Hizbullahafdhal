@@ -11,7 +11,7 @@ Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu klik **Commit changes**. 
 | Alamat `/exec` aplikasi Tashrif, Sirah, atau Aqidah | `tashrif/index.html`, `sirah/index.html`, `aqidah/index.html`: ganti alamat pada baris `TUJUAN` |
 | Kalimat di halaman utama | `index.html` |
 | Halaman setiap karya | `karya/tashrif/index.html`, `karya/sirah/index.html`, dan seterusnya |
-| Statistik pengunjung | `aset/pengaturan.js` (cara mendaftar tertulis di dalamnya) |
+| Statistik pengunjung | lihat di https://hizbullahafdhal.goatcounter.com, pengaturannya di `aset/pengaturan.js` |
 | Aplikasi NAFAS | `nafas/index.html` |
 
 ## Kalau NAFAS diganti dengan versi baru

@@ -389,6 +389,9 @@ nf = nf.replace(/<title>([^<]*)<\/title>/, (m, t) => `<title>${t}</title>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${SITUS}/nafas/">
 <link rel="icon" href="/aset/ikon.svg" type="image/svg+xml">`);
+/* menghitung kunjungan saja; isian dan nilai siswa tetap di perangkatnya */
+if (!/^[\s\S]{0,4000}<title>NAFAS[^<]*<\/title>/.test(nf)) throw Error('NAFAS berubah, periksa: judul halaman');
+nf = nf.replace(/<title>NAFAS[^<]*<\/title>/, m => m + `\n<script src="/aset/pengaturan.js"></script>\n<script>try { if (window.STATISTIK && location.protocol === "https:") navigator.sendBeacon("https://" + STATISTIK + ".goatcounter.com/count?p=/nafas"); } catch (e) {}</script>`);
 tulis('nafas/index.html', nf);
 }
 
@@ -412,16 +415,15 @@ tulis('CNAME', 'hizbullahafdhal.my.id'); tulis('.nojekyll', '');
 [[CSS, 'gaya.css'], [JS, 'situs.js']].forEach(([a, n]) => { const b = path.join(OUT, 'aset', n); if (a !== b) fs.copyFileSync(a, b); });
 const PK = { land: P.land, kasar: P.kasar, river: P.river, titik: P.titik, jalur: { ...P.jalur, isra: [P.titik.makkah, P.titik.maqdis] }, label: P.label, km: P.km };
 const data = { kata: K, peta: PK, kisah };
-tulis('aset/pengaturan.js', `/* =====================================================================
+/* pengaturan yang sudah ada tidak ditimpa, supaya kode statistik tidak hilang saat situs disusun ulang */
+if (!fs.existsSync(path.join(OUT, 'aset/pengaturan.js'))) tulis('aset/pengaturan.js', `/* =====================================================================
    PENGATURAN SITUS
 
-   Statistik pengunjung (gratis, tanpa kuki):
-   1. Daftar di https://www.goatcounter.com dan pilih sebuah kode, misalnya "afdhal".
-   2. Tulis kode itu di antara tanda kutip di bawah, lalu simpan.
-   3. Buka https://afdhal.goatcounter.com untuk melihat jumlah pengunjung.
-   Selama kosong, statistik tidak aktif.
+   Statistik pengunjung (GoatCounter, gratis, tanpa kuki)
+   Lihat jumlah pengunjung: https://hizbullahafdhal.goatcounter.com
+   Untuk mematikannya, kosongkan isi di antara tanda kutip di bawah ini.
    ===================================================================== */
-window.STATISTIK = "";
+window.STATISTIK = "hizbullahafdhal";
 `);
 tulis('aset/data.js', 'window.DATA=' + JSON.stringify(data) + ';\n');
 const af = K.bab.guru; /* ikon: huruf dhad emas */
