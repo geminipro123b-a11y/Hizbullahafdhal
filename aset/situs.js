@@ -18,10 +18,10 @@
   addEventListener('resize', gulir);
 
   /* tautan dalam halaman: digulirkan lewat skrip agar juga jalan di dalam bingkai Apps Script */
-  function keBagian(id) {
+  function keBagian(id, langsung) {
     var e = document.getElementById(id); if (!e) return false;
     var y = e.getBoundingClientRect().top + scrollY - (e.dataset.penuh ? 0 : 8);
-    scrollTo({ top: y, behavior: tenang ? 'auto' : 'smooth' });
+    scrollTo({ top: y, behavior: langsung ? 'instant' : tenang ? 'auto' : 'smooth' });
     return true;
   }
   document.addEventListener('click', function (ev) {
@@ -375,7 +375,10 @@
   }
 
   /* ---------- versi Apps Script: jangkar pada alamat luar dibaca lewat google.script.url ---------- */
-  try { if (window.google && google.script && google.script.url) google.script.url.getLocation(function (l) { if (l && l.hash) setTimeout(function () { keBagian(l.hash); }, 80); }); } catch (e) {}
+  try { if (window.google && google.script && google.script.url) google.script.url.getLocation(function (l) {
+    if (!l || !l.hash) return; var ke = function () { keBagian(l.hash, true); }; ke(); /* diulang setelah huruf dan halaman selesai dimuat, karena tinggi teksnya berubah */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ke); if (document.readyState !== 'complete') addEventListener('load', ke);
+  }); } catch (e) {}
 
   jalankan();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(jalankan);
