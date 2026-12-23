@@ -147,4 +147,24 @@ const halaman = {
   }
 };
 
-module.exports = { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar };
+/* ================================================= Tentang saya
+   Isian yang masih '' tampil sebagai garis kosong, seperti formulir di atas kertas.
+   Selama masih ada yang kosong, halamannya tidak masuk menu, peta situs, atau Google.
+   Begitu semuanya terisi, ketiganya menyala sendiri saat situs disusun ulang.
+   Baris pendidikan dan pelatihan boleh ditambah atau dihapus. */
+const tentang = {
+  pendidikan: [
+    { jenjang: '', tempat: '', tahun: '' },
+    { jenjang: '', tempat: '', tahun: '' },
+    { jenjang: '', tempat: '', tahun: '' }
+  ],
+  mengajar: { mulai: '', pelajaran: '' },
+  pelatihan: [
+    { nama: '', penyelenggara: '', tahun: '' },
+    { nama: '', penyelenggara: '', tahun: '' },
+    { nama: '', penyelenggara: '', tahun: '' }
+  ]
+};
+const tentangSiap = [...tentang.pendidikan, tentang.mengajar, ...tentang.pelatihan].every(b => Object.values(b).every(v => v.trim()));
+
+module.exports = { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar, tentang, tentangSiap };

@@ -14,8 +14,13 @@ Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu klik **Commit changes**. 
 | Statistik pengunjung | lihat di https://hizbullahafdhal.goatcounter.com, pengaturannya di `aset/pengaturan.js` |
 | Aplikasi NAFAS | `nafas/index.html` |
 | Kata hari ini: arti, bentuk, dan urutannya | `sumber/harian.json`, lalu susun ulang (lihat **Folder sumber**) |
+| Tentang saya: pendidikan, mengajar, pelatihan | `sumber/isi.js`, bagian `tentang`, lalu susun ulang |
 
 Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/data.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
+
+Halaman **Tentang saya** (`/tentang/`) sengaja belum ditautkan selama isiannya masih kosong. Begitu semua isian di `sumber/isi.js` terisi dan situs disusun ulang, halaman itu masuk ke menu, peta situs, dan boleh ditampilkan Google.
+
+Berkas `googled5a6dd5f7d7f635d.html` adalah bukti kepemilikan situs untuk Google Search Console. Jangan dihapus.
 
 ## Tanpa internet
 

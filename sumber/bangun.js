@@ -3,7 +3,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = fs.existsSync(path.join(ROOT, 'dist')) ? path.join(ROOT, 'dist') : ROOT;
 const bahan = (...f) => f.map(x => path.join(ROOT, x)).concat(f.map(x => path.join(__dirname, path.basename(x)))).find(x => fs.existsSync(x));
 const CSS = bahan('src/gaya.css', 'aset/gaya.css'), JS = bahan('src/situs.js', 'aset/situs.js');
-const I = require('./isi.js'); const { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar } = I;
+const I = require('./isi.js'); const { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar, tentang, tentangSiap } = I;
+/* Halaman Tentang saya baru ditautkan setelah semua isiannya lengkap. PRATINJAU=1 menampilkannya lebih awal, khusus untuk pratinjau pribadi. */
+const ADA_TENTANG = tentangSiap || !!process.env.PRATINJAU;
 const K = JSON.parse(fs.readFileSync(bahan('build/kata.json'), 'utf8'));
 const P = JSON.parse(fs.readFileSync(bahan('build/peta.json'), 'utf8'));
 const H = JSON.parse(fs.readFileSync(bahan('build/harian.json'), 'utf8'));
@@ -27,18 +29,19 @@ const gbr = (n, alt, o = {}) => fs.existsSync(path.join(OUT, `aset/gambar/${n}-1
   : `<img src="/aset/gambar/${n}.webp" width="640" height="1313" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const layar = (n, ket, alt, o = {}) => { const b = fs.existsSync(path.join(OUT, `aset/gambar/${n}-1600.webp`)) ? `/aset/gambar/${n}-1600.webp` : `/aset/gambar/${n}.webp`; return `<figure class="layar${o.cls ? ' ' + o.cls : ''}"><button type="button" data-besar="${b}" aria-label="Perbesar gambar: ${esc(alt)}">${gbr(n, alt, o)}</button><figcaption>${ket}</figcaption></figure>`; };
 
-const NAV = [['shorof', 'Shorof', 'tashrif'], ['sirah', 'Sirah', 'sirah'], ['aqidah', 'Aqidah', 'aqidah'], ['nafas', 'NAFAS', 'nafas'], ['sistem', 'Sistem', 'sistem'], ['semua', 'Semua karya', 'android'], ['kontak', 'Kontak', 'kontak']];
+const NAV = [['shorof', 'Shorof', 'tashrif'], ['sirah', 'Sirah', 'sirah'], ['aqidah', 'Aqidah', 'aqidah'], ['nafas', 'NAFAS', 'nafas'], ['sistem', 'Sistem', 'sistem'], ['semua', 'Semua karya', 'android'], ...(ADA_TENTANG ? [['/tentang/', 'Tentang', 'guru']] : []), ['kontak', 'Kontak', 'kontak']];
+const arah = (n, dasar) => n[0][0] === '/' ? n[0] : `${dasar ? '' : '/'}#${n[0]}`;
 const bilah = dasar => `<a class="lompat" href="#isi">Langsung ke isi</a>
 <header class="bar">
   <a class="merek" href="${dasar ? '#atas' : '/'}"><span>Hizbullah Afdhal</span><span lang="ar" aria-hidden="true">حزب الله أفضل</span></a>
   <div class="kanan">
-    <nav aria-label="Navigasi utama"><ul>${NAV.map(n => `<li><a href="${dasar ? '' : '/'}#${n[0]}">${n[1]}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="Navigasi utama"><ul>${NAV.map(n => `<li><a href="${arah(n, dasar)}">${n[1]}</a></li>`).join('')}</ul></nav>
     <a class="tombol-app" href="${dasar ? '' : '/'}#semua" data-pintu aria-haspopup="dialog"><span class="pj">Buka aplikasi</span><span class="pd" aria-hidden="true">Aplikasi</span></a>
     <button class="tombol-menu" type="button" aria-haspopup="dialog">Menu</button>
   </div>
   <span class="maju" aria-hidden="true"></span>
 </header>
-<dialog class="menu" aria-label="Menu"><div class="dalam"><div class="atas"><button class="tutup" type="button">Tutup</button></div><ul>${NAV.map(n => `<li><a href="${dasar ? '' : '/'}#${n[0]}"><span>${n[1]}</span>${lafal(K.bab[n[2]], '', '')}</a></li>`).join('')}</ul></div></dialog>
+<dialog class="menu" aria-label="Menu"><div class="dalam"><div class="atas"><button class="tutup" type="button">Tutup</button></div><ul>${NAV.map(n => `<li><a href="${arah(n, dasar)}"><span>${n[1]}</span>${lafal(K.bab[n[2]], '', '')}</a></li>`).join('')}</ul></div></dialog>
 <dialog class="pintu" aria-labelledby="judul-pintu"><div class="dalam">
   <div class="atas"><h2 id="judul-pintu">Buka aplikasi</h2><button class="tutup" type="button">Tutup</button></div>
   <ul>
@@ -400,6 +403,48 @@ ${kaki}
 `);
 tulis('aset/harian.js', 'window.HARIAN=' + JSON.stringify(H) + ';\n');
 
+/* ================================================= tentang saya */
+const kosong = l => `<span class="kosong"><small>${l}<span class="sr">, belum diisi</span></small></span>`, isian = (v, l) => v.trim() ? esc(v) : kosong(l);
+const barisT = (r, k, l) => `<li><div class="br"><b>${isian(r[k[0]], l[0])}</b><span>${isian(r[k[1]], l[1])}</span><span class="st">${isian(r[k[2]], l[2])}</span></div></li>`;
+tulis('tentang/index.html', `${kepala({ judul: 'Tentang saya | Hizbullah Afdhal', url: '/tentang/', og: 'beranda', meta: 'Tentang Hizbullah Afdhal, S.Pd., guru Shorof dan Sirah di Ma’had Urwah Bin Zubair, Maros: pendidikan, pengalaman mengajar, serta pelatihan dan penghargaan.', ogJudul: 'Tentang Hizbullah Afdhal, S.Pd.', ogKet: 'Pendidikan, pengalaman mengajar, serta pelatihan dan penghargaan.', ogAlt: 'Kata Arab afdhalu dengan huruf akar berwarna emas dan nama Hizbullah Afdhal',
+  ekstra: tentangSiap ? '' : `<meta name="robots" content="noindex">
+<style>
+/* garis kosong yang menunggu diisi; hilang sendiri setelah semua isiannya lengkap */
+.kosong{display:block;padding-top:1.9rem;font:400 1rem/1.35 var(--isi);color:var(--redup);background:radial-gradient(circle at 2px 50%,rgba(42,27,13,.36) 1.6px,transparent 1.9px) 0 1.5rem/8px 4px repeat-x}
+.kosong small{font-size:inherit}
+.isian .br{align-items:start;padding-block:.55rem 1rem}
+.isian .br>.st{text-align:left}
+.isian .br.ajar{align-items:baseline}
+.isian li:last-child{border-bottom:0}
+@media (max-width:52rem){.isian .br{grid-template-columns:minmax(0,1fr) 6.5rem}}
+</style>
+` })}
+<body id="atas">
+${bilah(false)}
+<main id="isi">
+<section class="lapis karya-atas">
+  <a class="balik-daftar" href="/">Halaman utama</a>
+  <div class="dua">
+    <div><h1>Tentang saya</h1><p class="uraian">Saya Hizbullah Afdhal, guru Shorof dan Sirah di Ma’had Urwah Bin Zubair, Maros, Sulawesi Selatan.</p>${tentangSiap ? '' : '<p><span class="status">Isinya menyusul</span></p>'}</div>
+    ${lafal(K.bab.guru, 'muncul', K.bab.guru.t + ', pengajar')}
+  </div>
+</section>
+<section class="kertas" style="background:var(--bidang);color:var(--teks)">
+  <div class="lapis karya-bagian">
+    <div class="dua-kol"><h2>Pendidikan</h2><div><ul class="daftar isian" style="margin-top:0">${tentang.pendidikan.map(r => barisT(r, ['jenjang', 'tempat', 'tahun'], ['Jenjang dan jurusan', 'Tempat', 'Tahun'])).join('')}</ul></div></div>
+    <div class="dua-kol"><h2>Mengajar</h2><div><ul class="daftar isian" style="margin-top:0"><li><div class="br ajar"><b>Mulai mengajar</b><span>${isian(tentang.mengajar.mulai, 'Tahun')}</span></div></li><li><div class="br ajar"><b>Yang diajarkan</b><span>${isian(tentang.mengajar.pelajaran, 'Pelajaran dan kelas')}</span></div></li></ul></div></div>
+    <div class="dua-kol"><h2>Pelatihan dan penghargaan</h2><div><ul class="daftar isian" style="margin-top:0">${tentang.pelatihan.map(r => barisT(r, ['nama', 'penyelenggara', 'tahun'], ['Nama kegiatan', 'Penyelenggara', 'Tahun'])).join('')}</ul></div></div>
+  </div>
+</section>
+<nav class="lapis lanjut-karya" aria-label="Halaman lain"><a href="/#semua"><small>Yang sudah dibuat</small>Semua karya</a><a href="/#kontak"><small>Hubungi saya</small>Mari berkirim surat</a></nav>
+</main>
+${kaki}
+<script src="/aset/pengaturan.js"></script>
+<script src="/aset/situs.js?v=${VER}"></script>
+</body>
+</html>
+`);
+
 /* ================================================= alamat pendek */
 const pendek = { tashrif: ['Kitab at-Tashrif Digital', EXEC.tashrif], sirah: ['Sirah Nabawiyah Digital', EXEC.sirah], aqidah: ['Kajian Kitab Aqidah', EXEC.aqidah] };
 for (const k in pendek) tulis(`${k}/index.html`, `<!doctype html>
@@ -498,8 +543,10 @@ tulis('situs.webmanifest', JSON.stringify({
 const HURUF = fs.readdirSync(path.join(OUT, 'aset/font')).filter(f => f.endsWith('.woff2')).map(f => '/aset/font/' + f);
 tulis('sw.js', fs.readFileSync(bahan('src/sw.js', 'sumber/sw.js'), 'utf8').replace('"VERSI"', JSON.stringify(VER)).replace('["DAFTAR"]', JSON.stringify(['/', '/kata/', '/nafas/', '/luring/', `/aset/gaya.css?v=${VER}`, `/aset/situs.js?v=${VER}`, `/aset/data.js?v=${VER}`, `/aset/harian.js?v=${VER}`, '/aset/pengaturan.js', '/aset/ikon.svg', ...HURUF])));
 const tgl = new Date().toISOString().slice(0, 10);
-tulis('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/kata/', ...urutan.map(s => `/karya/${s}/`), '/nafas/'].map(u => `  <url><loc>${SITUS}${u}</loc><lastmod>${tgl}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+tulis('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/kata/', ...(tentangSiap ? ['/tentang/'] : []), ...urutan.map(s => `/karya/${s}/`), '/nafas/'].map(u => `  <url><loc>${SITUS}${u}</loc><lastmod>${tgl}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 tulis('robots.txt', `User-agent: *\nDisallow: /sumber/\n\nSitemap: ${SITUS}/sitemap.xml\n`);
+/* bukti kepemilikan untuk Google Search Console (akun geminipro123b). Jangan dihapus. */
+tulis('googled5a6dd5f7d7f635d.html', 'google-site-verification: googled5a6dd5f7d7f635d.html\n');
 tulis('CNAME', 'hizbullahafdhal.my.id'); tulis('.nojekyll', '');
 const RELIEF = path.join(ROOT, 'build/relief/keluar'); if (fs.existsSync(RELIEF)) fs.readdirSync(RELIEF).filter(f => f.endsWith('.webp')).forEach(f => { fs.mkdirSync(path.join(OUT, 'aset/relief'), { recursive: true }); fs.copyFileSync(path.join(RELIEF, f), path.join(OUT, 'aset/relief', f)); });
 [[CSS, 'gaya.css'], [JS, 'situs.js']].forEach(([a, n]) => { const b = path.join(OUT, 'aset', n); if (a !== b) fs.copyFileSync(a, b); });
