@@ -1,0 +1,24 @@
+name: Pasang Lembar latihan dan tautan Aqidah
+on:
+  push:
+    paths: ['.github/workflows/pasang.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil paket dan pasang
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" situs && cd situs
+          curl -fsSL --retry 3 "https://drive.google.com/uc?export=download&id=1A1b5lH_p9JuaZHK31NkKCEZrMzdvMP_R" -o ../t.zip
+          echo "cdd7e82ed3d380adda7c8a779751aae2232afc24f9bee0246da695bad710a3a1  ../t.zip" | sha256sum -c
+          unzip -oq ../t.zip
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+          git add -A
+          git commit -qm "Lembar latihan, dan tautan Aqidah ke situs umumnya"
+          git push -q origin HEAD:main
+          git log --oneline -3
