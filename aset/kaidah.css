@@ -1,0 +1,166 @@
+/* =====================================================================
+   /kaidah/: papan gelap yang tetap di tempat, daftar kaidah di kertas.
+   Kerangkanya sama dengan halaman fi'il di Kamus Tashrif (gaya.css).
+   ===================================================================== */
+.kaidah-h h1{margin:0;display:block;font-weight:700;font-size:clamp(1.9rem,2.9vw,2.7rem);line-height:1.05;letter-spacing:-.014em;color:var(--kertas);text-wrap:balance}
+.kaidah-h .ket-t [lang=ar]{font-size:1.35em;line-height:1;color:var(--kertas)}
+.rp{white-space:nowrap}
+.kaidah-h .sisi-t{gap:.9rem;padding-top:calc(var(--bar) + 1.1rem);padding-bottom:1.1rem}
+
+/* ---------- papan contoh ---------- */
+.papan-kd{order:2;min-height:0}
+.kaidah-h .papan-t{flex:1 1 auto}
+.kaidah-h .papan-t .gambar{position:relative;flex:1 1 9rem;min-height:8rem;max-height:36rem}
+.kaidah-h .papan-t svg{position:absolute;inset:0;height:100%}
+.kaidah-h .urai{margin-top:.5rem}
+.papan-kd .garis rect{fill:var(--kertas)}
+.papan-kd .pergi{opacity:0;transition:opacity .22s}
+.jd-kd{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.kaidah-h .papan-t .nm-b{display:flex;align-items:baseline;gap:.7rem;font-size:clamp(1.25rem,1.8vw,1.6rem);min-height:1.2em}
+.papan-kd .nm-b .no{color:var(--emas)}
+.ulangi,.buka-n{flex:0 0 auto;background:none;border:1px solid rgba(244,234,214,.35);border-radius:.45rem;padding:.24rem .8rem;font-size:1rem}
+.ulangi:hover,.buka-n:hover{border-color:var(--emas);color:var(--emas)}
+.satu .ulangi{visibility:hidden}
+.buka-n{display:none}
+.tahap{margin-top:.55rem;border-top:1px solid var(--garis)}
+.tahap li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 1rem;border-bottom:1px solid var(--garis)}
+.tahap button{display:grid;grid-template-columns:minmax(6.6rem,auto) minmax(0,1fr);align-items:center;gap:.1rem 1.1rem;width:100%;min-height:3rem;padding:0;background:none;border:0;text-align:left;color:var(--redup)}
+.tahap b{font-weight:400;font-size:1.6rem;line-height:1.6;text-align:left;white-space:nowrap;color:#dccdb0}
+.tahap span{line-height:1.28}
+.tahap button:hover b{color:var(--kertas)}
+.tahap button[aria-current]{color:var(--kertas)}
+.tahap button[aria-current] b{color:var(--emas)}
+.tahap small{font-size:1rem;color:var(--redup);white-space:nowrap}
+.tahap small a{color:#dccdb0;padding:.35em 0}
+
+@media (min-width:62.01rem) and (max-height:47rem){.kaidah-h .ket-t{display:none}.tahap button{min-height:2.7rem}.kaidah-h .sisi-t{gap:.7rem;padding-block:calc(var(--bar) + .8rem) .8rem}}
+
+/* ---------- nomor kaidah ---------- */
+.nomor{order:3}
+.nomor ul{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:.22rem}
+.nomor a{display:grid;place-items:center;min-height:2rem;border-radius:.35rem;text-decoration:none;font-size:1rem;line-height:1;color:#dccdb0;border:1px solid var(--garis);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.nomor a:hover{border-color:var(--emas);color:var(--kertas)}
+.nomor a[aria-current]{background:var(--emas);border-color:var(--emas);color:#1b1209;font-weight:700}
+.nomor .p{grid-column:span 3}.nomor .q{grid-column:span 4}
+
+/* ---------- daftar kaidah ---------- */
+.kaidah-h .tabel-t{padding-top:1.5rem}
+.klp{margin-top:3.4rem} /* jarak ke bilah atas sudah diatur scroll-padding di gaya.css */
+.kpl-kd{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap}
+.kpl-kd>[lang=ar]{font-size:1.5rem;line-height:1.4;color:var(--redup)}
+.ket-g{margin-top:.45rem;color:var(--redup);max-width:36em;line-height:1.45}
+.kd{position:relative;margin-top:1.5rem;padding:1.15rem 0 1.35rem;border-top:1px solid var(--garis);scroll-margin-top:-.6rem}
+.kd::before{content:"";position:absolute;left:calc(-1*clamp(.9rem,1.9vw,1.9rem));top:1.2rem;bottom:1.4rem;width:3px;border-radius:2px;background:var(--emas);opacity:0;transition:opacity .25s}
+.kd.kini::before{opacity:1}
+article.kd:focus,.klp:focus{outline:none}
+#fatihah{margin-top:0;padding-top:.3rem;border-top:0}
+.kaidah-h .kd h3{display:flex;align-items:baseline;justify-content:flex-start;gap:.1rem .8rem;font-size:1.45rem;line-height:1.2}
+.kd h3 .no{flex:0 0 auto;min-width:1.35em;font-size:2.15rem;line-height:1;letter-spacing:-.02em;color:var(--emas);font-variant-numeric:lining-nums}
+.kd h3 .jd{flex:1 1 12rem;text-wrap:balance}
+.kaidah-h .kd h3 .jd [lang=ar]{font-size:1.2em;line-height:1;color:inherit}
+.kaidah-h .kd h3 .nmr{flex:0 0 auto;font-family:var(--isi);font-weight:400;font-size:1.05rem;color:var(--redup)}
+.kaidah-h .kd h3 .nmr[lang=ar]{font-family:var(--arab);font-size:1.25rem;line-height:1.3}
+.nash{margin-top:.55rem;font-size:1.72rem;line-height:1.95;text-align:right;text-wrap:pretty}
+.art-kd{margin-top:.5rem;max-width:37em;line-height:1.5;text-wrap:pretty}
+.contoh-kd{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+.rantai{position:relative;background:var(--panel);border:1px solid var(--garis);border-radius:.55rem;padding:.12rem 1rem .3rem;transition:border-color .15s}
+.rantai>[lang=ar]{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem;font-size:1.62rem;line-height:1.85}
+.rantai b{font-weight:400;white-space:nowrap}
+.rantai i{font-style:normal;font-size:.72em;color:var(--redup)}
+.rantai .pj{font-family:var(--isi);font-size:1.05rem}
+.rantai:hover{border-color:var(--emas)}
+.rantai[aria-pressed=true]{border-color:var(--emas);box-shadow:inset 0 0 0 1px var(--emas)}
+.fat .rantai{display:grid;justify-items:center;padding-bottom:.5rem;line-height:1.2}
+.fat .rantai>[lang=ar]{font-size:1.9rem;line-height:1.75}
+.fat small{font-size:1rem;color:var(--redup)}
+.pakai{margin-top:.95rem;color:var(--redup);line-height:1.7}
+.pakai b{color:var(--teks)}
+.pakai a{color:var(--teks)}
+.pakai a[lang=ar]{display:inline-block;margin-inline:.34rem;font-size:1.5rem;line-height:1.5;text-underline-offset:.3em;white-space:nowrap}
+
+/* ---------- pasangan ya' dan wawu ---------- */
+.psg{width:100%;margin-top:1.1rem;border-collapse:collapse;border-top:1px solid var(--teks)}
+.psg th,.psg td{padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--garis);text-align:left;vertical-align:middle;line-height:1.3}
+.psg thead th{padding:.4rem .9rem .4rem 0;font-weight:400;color:var(--redup)}
+.psg tbody th{font-weight:400;width:38%}
+.psg tbody th [lang=ar]{white-space:nowrap}
+.psg td a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem;text-decoration:none}
+.psg td a+a{margin-top:.2rem}
+.psg td b{min-width:1.6em;color:var(--emas)}
+.psg td [lang=ar]{font-size:1.4rem;line-height:1.6;white-space:nowrap}
+.psg td a:hover b{text-decoration:underline}
+.kaidah-h .aksi{margin-top:1.2rem}
+.cetak{background:none;border:1px solid var(--garis);border-radius:.5rem;padding:.62rem 1.2rem}
+.cetak:hover{border-color:var(--emas)}
+
+/* ---------- daftar lengkap di layar kecil ---------- */
+dialog.daftar-kd{border:1px solid rgba(244,234,214,.2);border-width:1px 0 0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:86%;overflow:auto;overscroll-behavior:contain;background:var(--malam-2);color:var(--kertas);border-radius:1.1rem 1.1rem 0 0}
+dialog.daftar-kd::backdrop{background:rgba(14,9,4,.62)}
+.daftar-kd .dalam{padding:0 var(--tepi) calc(1.6rem + env(safe-area-inset-bottom,0px))}
+.daftar-kd .atas{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0 .7rem;background:var(--malam-2);border-bottom:1px solid var(--garis)}
+.daftar-kd h2{font-family:var(--judul);font-weight:700;font-size:1.55rem;line-height:1.15}
+.daftar-kd .tutup{background:none;border:1px solid rgba(244,234,214,.35);border-radius:.45rem;padding:.28rem .8rem;font-size:1.02rem}
+.daftar-kd h3{margin-top:1.3rem;font-family:var(--isi);font-weight:400;font-size:1.05rem;color:var(--redup)}
+.daftar-kd li a{display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-items:baseline;gap:.5rem;min-height:2.75rem;padding:.5rem 0;border-bottom:1px solid var(--garis);text-decoration:none;line-height:1.3}
+.daftar-kd li b{color:var(--emas);font-variant-numeric:tabular-nums}
+.daftar-kd li b:empty{display:none}
+.daftar-kd li b:empty+span,.daftar-kd li a:not(:has(b)){grid-column:1/-1}
+.daftar-kd a[aria-current] span{color:var(--emas)}
+
+@media (max-width:62rem){
+  .kepala-t{padding-bottom:.7rem}
+  .nomor{padding:0 var(--tepi) 1rem}
+  .nomor ul{gap:.3rem}
+  .nomor a{min-height:2.75rem;font-size:1.08rem}
+  .kaidah-h .papan-t{grid-template-columns:minmax(0,1fr) auto;gap:0 .8rem;padding:.35rem var(--tepi) .55rem}
+  .kaidah-h .papan-t .gambar{min-height:0;height:clamp(6.6rem,17svh,10.5rem)}
+  .kaidah-h .urai{grid-column:1/-1;grid-row:2;margin-top:.2rem}
+  .jd-kd{align-items:center}
+  .kaidah-h .papan-t .nm-b{display:block;min-width:0;font-size:1.12rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .papan-kd .nm-b .no{margin-right:.55rem}
+  .ulangi{display:none}
+  .buka-n{display:block}
+  .tahap{display:flex;direction:rtl;justify-content:safe center;gap:0 .3rem;height:5.4rem;margin-top:.1rem;border:0;padding-bottom:2.7rem;position:relative}
+  .tahap li{display:block;position:static;border:0}
+  .tahap li+li::before{content:"←";color:var(--redup);margin-inline:.1rem .3rem;font-family:var(--arab)}
+  .tahap li{display:flex;align-items:center}
+  .panjang .tahap{gap:0}.panjang .tahap b{font-size:clamp(1.12rem,5.6vw,1.45rem)}.panjang .tahap li+li::before{margin-inline:0}
+  .tahap button{display:block;width:auto;min-height:2.6rem;padding:0 .2rem}
+  .tahap b{font-size:1.45rem;line-height:1.7}
+  .tahap button span,.tahap small{display:none}
+  .tahap button[aria-current] span{display:grid;align-items:center;position:absolute;left:0;right:0;bottom:0;height:2.6rem;direction:ltr;text-align:center;font-size:1.05rem;line-height:1.2;color:#dccdb0}
+  .kd{scroll-margin-top:calc(var(--papan,17rem) - 1rem)}
+  .klp{margin-top:2.6rem;scroll-margin-top:var(--papan,17rem)}
+  .kd::before{left:-.75rem}
+  .nash{font-size:1.6rem}
+}
+@media (max-width:40rem){.nomor ul{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:34rem){
+  .kaidah-h .kd h3{flex-wrap:wrap;font-size:1.32rem}
+  .kd h3 .no{font-size:1.9rem;min-width:1.2em}
+  .kd h3 .jd{flex-basis:70%}
+  .kaidah-h .kd h3 .nmr{flex-basis:100%;text-align:right;margin-top:.1rem}
+  .rantai{padding-inline:.8rem}.rantai>[lang=ar]{font-size:1.5rem;gap:0 .5rem}
+  .psg tbody th{width:auto}
+  .psg,.psg tbody,.psg tr,.psg th,.psg td{display:block}
+  .psg thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .psg tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--garis);padding:.6rem 0}
+  .psg tbody th{grid-column:1/-1;padding:0 0 .1rem;border:0}.psg td{padding:0;border:0}
+}
+
+/* ---------- dicetak: hanya kaidah dan contohnya ---------- */
+@media print{
+  @page{margin:14mm}
+  html,body,.kertas{background:#fff!important;color:#000}
+  .kertas{--teks:#000;--redup:#444;--emas:#6b4a08;--garis:#bbb;--panel:#fff}
+  .bar,.nomor,.papan-kd,dialog,.kaki,.catat,#fatihah,.pakai,.lompat{display:none!important}
+  .kaidah-h .sisi-t{position:static;display:block;height:auto;padding:0;background:#fff;color:#000}.kaidah-h .kepala-t{display:block;padding:0}.kaidah-h .kepala-t h1{color:#000;font-size:2rem}.kaidah-h .ket-t{display:block;color:#444;font-size:1rem;max-width:none;margin-top:.2rem}.kaidah-h .sisi-t .ket-t [lang=ar],.kaidah-h .sisi-t .ket-t *{color:#000}.kaidah-h .ket-t::after{content:" hizbullahafdhal.my.id/kaidah"}
+  .kaidah-h{display:block!important}.kaidah-h .tabel-t{margin:0;padding:0}
+  .kd{margin-top:.4rem;padding:.5rem 0 .3rem;break-inside:avoid}.kd::before{display:none}
+  .klp{margin-top:.9rem}.klp h2{font-size:1.5rem}.kpl-kd,.klp h2,.ket-g{break-after:avoid;break-inside:avoid}.kpl-kd,.klp>h2{padding-top:.6rem} /* ruang untuk harakat judul, supaya tidak tercetak di kaki halaman sebelumnya */
+  .psg,.psg+.art-kd{break-inside:avoid}
+  .kaidah-h .kd h3{font-size:1.12rem}.kd h3 .no{font-size:1.4rem}
+  .nash{font-size:1.3rem;line-height:1.7}.contoh-kd{margin-top:.15rem}.art-kd{max-width:none;font-size:1rem}
+  .rantai{border:0;padding:0 1.2rem 0 0;box-shadow:none!important}.rantai>[lang=ar]{font-size:1.3rem}
+  body{font-size:1rem}
+}

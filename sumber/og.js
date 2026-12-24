@@ -11,6 +11,7 @@ const hal=(o,t,j,k,q)=>`<!doctype html><meta charset=utf-8><style>${css}</style>
  const KODE=['h','r1','r2','r3','r4','a','ta','tr','n'], QK={G:B.KM.G,Bd:B.KM.B}, A=require(fs.existsSync(path.join(__dirname,'kamus.js'))?'./kamus.js':'../aset/kamus.js'), besar=s=>s[0].toUpperCase()+s.slice(1);
  const gambar=c=>{ const u=[]; for(let i=0;i<c[8].length;i+=4) u.push([c[8][i],c[8][i+1],c[8][i+2],KODE[c[8][i+3]%9],Math.floor(c[8][i+3]/9)]); return {t:c[2],w:c[7],u}; };
  const PK=B.kamus.P, qala=PK.find(d=>d.id==='qala'); fs.mkdirSync(OUT+'og/kamus',{recursive:true});
+ jobs.push(['kaidah',K.bab.kaidah,250,'Kaidah I’lal dan Idgham','41 kaidah Kitab at-Tashrif, dengan contoh yang hurufnya bergerak']);
  jobs.push(['latihan',K.bab.latihan,250,'Lembar latihan tashrif','Tabel kosong atau soal acak, siap cetak dengan kuncinya']);
  jobs.push(['kamus',gambar(qala.s.find(c=>c[0]===2&&c[1]===5)),268,'Kamus Tashrif','Ketik satu kata Arab, lihat akar dan asal-usulnya',QK]);
  PK.forEach(d=>jobs.push(['kamus/'+d.id,gambar(d.s[0]),250,d.bab?`Bab ${d.n} dari 22 wazan`:d.artiR,d.bab?`Seperti ${A.baca((d.contoh.find(x=>x[0]===A.N(d.contohUtama[0]))||d.contohUtama).slice(0,2).filter(x=>/[\u0621-\u064a]/.test(x)).join(' '))}, ${d.contohUtama[1].toLowerCase()}`:`Tashrif ${d.lat}`,QK]));

@@ -17,10 +17,11 @@ Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu klik **Commit changes**. 
 | Kata hari ini: arti, bentuk, dan urutannya | `sumber/harian.json`, lalu susun ulang (lihat **Folder sumber**) |
 | Peta Sirah: peristiwa, letak, dan ceritanya | `sumber/isi.js`, bagian `kisah` (halaman utama) dan `tambahan` (hanya di `/peta/`), lalu susun ulang |
 | Kamus Tashrif: kata, wazan, dan asal-usulnya | `sumber/kamus.json`, dibuat dari data aplikasi Kitab at-Tashrif. Lihat **Kamus Tashrif** |
+| Kaidah i'lal: bunyi, penjelasan, dan contohnya | `sumber/isi-kaidah.js`, lalu susun ulang |
 | Lembar latihan: isinya ikut kamus, tata letaknya sendiri | `aset/latihan.css` untuk ukuran dan garis, `aset/latihan.js` untuk susunan dan kalimat perintahnya, lalu susun ulang |
 | Tentang saya: pendidikan, mengajar, pelatihan | `sumber/isi.js`, bagian `tentang`, lalu susun ulang |
 
-Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/kamus.js`, `aset/latihan.js`, `aset/latihan.css`, `aset/data.js`, `aset/data-peta.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
+Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/kamus.js`, `aset/kaidah.js`, `aset/kaidah.css`, `aset/latihan.js`, `aset/latihan.css`, `aset/data.js`, `aset/data-peta.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
 
 Halaman **Tentang saya** (`/tentang/`) sengaja belum ditautkan selama isiannya masih kosong. Begitu semua isian di `sumber/isi.js` terisi dan situs disusun ulang, halaman itu masuk ke menu, peta situs, dan boleh ditampilkan Google.
 
@@ -31,6 +32,14 @@ Berkas `googled5a6dd5f7d7f635d.html` adalah bukti kepemilikan situs untuk Google
 `/kamus/` dan 93 halaman fi'il di bawahnya disusun dari `sumber/kamus.json`. Berkas itu tidak diketik dengan tangan: isinya dihitung dari tabel dan penjelasan i'lal di aplikasi Kitab at-Tashrif kelas 7, 8, dan 9. Kalau data di aplikasi berubah, kamusnya perlu dihitung ulang dengan alat di `sumber/alat-kamus.zip` (Python, HarfBuzz, dan huruf Amiri; urutannya ada di `BACA.txt`).
 
 Setiap kata bisa dibuka lewat alamat, misalnya `/kamus/?q=يقلن`, `/kamus/qala/`, atau `/kamus/bab-2/?f=نصر`.
+
+## Kaidah i'lal
+
+`/kaidah/` memuat 41 kaidah bernomor dari Kitab at-Tashrif 2 dan 14 ketentuan tanpa nomor dari jilid 1 sampai 3. Bunyi, penjelasan, dan contohnya ada di `sumber/isi-kaidah.js`; cara membaca kode hurufnya ditulis di baris pertama berkas itu.
+
+Baris "Dipakai pada ... bentuk" tidak diketik. Jumlah dan katanya dihitung dari langkah i'lal di `sumber/kamus.json` setiap kali situs disusun.
+
+Setiap kaidah punya alamat, misalnya `/kaidah/#k20`. Nomor kaidah di setiap langkah pada Kamus Tashrif menuju ke sana, jadi nomor yang sudah dipakai jangan diganti.
 
 ## Lembar latihan
 

@@ -68,6 +68,7 @@ const karya = [
   { slug: 'aqidah', nama: 'Kajian Kitab Aqidah', untuk: 'Siapa saja, tanpa mendaftar', buka: true },
   { slug: 'nafas', nama: 'NAFAS', untuk: 'Siswa IPA kelas VIII', buka: true },
   { u: '/kamus/', nama: 'Kamus Tashrif', untuk: 'Santri, guru, dan siapa pun yang belajar shorof', buka: true },
+  { u: '/kaidah/', nama: 'Kaidah I’lal dan Idgham', untuk: 'Santri dan guru shorof, juga untuk layar kelas', buka: true },
   { u: '/latihan/', nama: 'Lembar Latihan Tashrif', untuk: 'Guru shorof, untuk dicetak dan dibagikan', buka: true },
   { u: '/peta/', nama: 'Peta Sirah layar penuh', untuk: 'Guru Sirah, untuk proyektor kelas', buka: true },
   { slug: 'sistem', nama: 'SIAKAD Urwah Bin Zubair', untuk: 'Pimpinan, guru, wali kelas, dan musyrif', ke: '#siakad' },

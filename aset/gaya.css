@@ -232,7 +232,7 @@ dialog.besar button{position:fixed;right:1rem;top:1rem;background:var(--malam);b
 .kata-kini:hover{border-color:var(--emas)}
 .kata-kini .lb{color:var(--redup)}
 .kata-kini .isi-kk{display:flex;align-items:baseline;gap:.4rem 1.2rem;flex-wrap:wrap}
-.kata-kini [lang=ar]{font-size:2.35rem;line-height:1.5;color:var(--emas)}
+.kata-kini [lang=ar]{font-size:2.35rem;line-height:1.5;color:var(--emas);font-weight:400}
 .kata-kini .ark{font-family:var(--judul);font-weight:700;font-size:1.4rem;line-height:1.2}
 .kata-kini .ajk{font-weight:700;color:var(--emas);text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
 @media (max-width:52rem){.kata-kini{grid-template-columns:1fr auto;padding:.9rem 1.1rem}.kata-kini .isi-kk{grid-column:1/-1;order:3}}
@@ -315,9 +315,10 @@ dialog.besar button{position:fixed;right:1rem;top:1rem;background:var(--malam);b
 .proses li{display:grid;grid-template-columns:minmax(6.4rem,auto) minmax(0,1fr);align-items:baseline;gap:.1rem 1.1rem;padding:.1rem 0}
 .proses li+li{border-top:1px solid var(--garis)}
 .proses b{font-weight:400;font-size:1.75rem;line-height:1.75;text-align:left;white-space:nowrap}
-.proses li:last-child b{color:var(--emas)}
+.proses li.akhir b{color:var(--emas)}
 .proses li span{line-height:1.35;color:var(--redup)}
-.proses small{font-size:.92em;white-space:nowrap}
+.proses small{font-size:.92em}
+.proses a{color:var(--teks);padding:.2em 0;white-space:nowrap}
 
 /* ---------- halaman kamus ---------- */
 .kamus{padding:calc(var(--bar) + clamp(1.4rem,4vh,2.8rem)) 0 clamp(3rem,9vh,6rem)}

@@ -131,6 +131,15 @@
   /* pada turunan naqish, huruf illat aslinya bisa wawu atau ya'; untuk contoh, akarnya tidak ditulis bila belum pasti */
   function akarPasti(D, c) { return c < 0 || D.c[c][4].indexOf('-') < 0 || /^فَعَلَ يَفْع[ُِ]لُ/.test(N(D.z)); }
 
+  /* nomor kaidah di belakang setiap langkah, sekaligus tautan ke halaman /kaidah/. Kaidah yang di kitab tidak bernomor disebut dengan namanya. */
+  var NAMA_K = { amar: 'amar', afala: 'hamzah af’ala', munasabah: 'kasrah ya’', manqush: 'isim manqush', iwadh: 'ta’ pengganti', ittashala: 'wawu ifta’ala', ikhtara: 'ajwaf mazid' };
+  var AWAL = ['bentuk asalnya', 'dari mudhari’-nya', 'asal bentuk mufradnya', 'bentuk mufradnya'];
+  function tautKaidah(id) { var a = el('a', '', NAMA_K[id] || id); a.href = S.DASAR + 'kaidah/' + S.IDX + '#' + (NAMA_K[id] ? '' : 'k') + id; return a; }
+  function kaidah(daftar) {
+    var k = el('small', '', ' (kaidah '); daftar.split(',').forEach(function (id, i, a) { if (i) k.appendChild(doc.createTextNode(i === a.length - 1 ? ' dan ' : ', ')); k.appendChild(tautKaidah(id)); });
+    k.appendChild(doc.createTextNode(')')); return k;
+  }
+
   /* ---------- papan kata: gambar huruf dan penjelasannya ---------- */
   function Papan(e) {
     var svg = $('svg', e), aks = null, kunciKini = '', peta = {}, giliran = 0, jeda = 0, diri = this;
@@ -152,10 +161,11 @@
       $('.baca-l', e).textContent = baca(w);
       var pasti = akarPasti(D, c); $('.br-akar', e).hidden = !pasti; if (pasti) $('.br-akar dd', e).textContent = akarDari(D, c).join(' '); var wz = s[3] || (c < 0 ? '' : s[2]); $('.br-wazan', e).hidden = !wz; $('.br-wazan dd', e).textContent = wz;
       var pr = $('.proses', e), ol = $('ol', pr), L = s[8] || [], j = $('.jd-p', pr); ol.textContent = ''; pr.hidden = !L.length && !s[9];
-      j.textContent = ''; if (L.length) { if (c < 0) j.textContent = 'Asal-usulnya'; else { j.appendChild(doc.createTextNode('Prosesnya sama seperti ')); j.appendChild(arab('span', s[2])); } } else j.textContent = 'Tidak ada huruf yang berubah.';
+      j.textContent = ''; if (L.length) { if (c < 0) j.textContent = 'Asal-usulnya'; else { j.appendChild(doc.createTextNode('Prosesnya sama seperti ')); j.appendChild(arab('span', s[2])); } } else { j.textContent = s[9] === 14 ? 'Huruf kembarnya tetap terpisah, karena yang kedua sukun' : 'Tidak ada huruf yang berubah.'; if (s[9] === 14) { j.appendChild(kaidah('14')); j.appendChild(doc.createTextNode('.')); } }
+      var akhir = L.filter(function (q) { return q[3] !== 4; }).length - 1; /* 4 = bentuk lain yang juga boleh, ditulis sesudah hasilnya */
       L.forEach(function (q, n) {
-        var li = el('li'), ket = n ? (q[1] >= 0 ? D.al[q[1]] : '') : q[3] ? 'dari mudhari’-nya' : 'bentuk asalnya'; li.appendChild(arab('b', q[0]));
-        t = el('span', '', ket); if (q[2]) t.appendChild(el('small', '', ' (kaidah ' + q[2] + ')')); li.appendChild(t); ol.appendChild(li);
+        var li = el('li', q[3] === 4 ? 'juga' : n === akhir ? 'akhir' : ''); li.appendChild(arab('b', q[0]));
+        t = el('span', '', n ? D.al[q[1]] || '' : AWAL[q[3] || 0]); if (q[2]) t.appendChild(kaidah(q[2])); li.appendChild(t); ol.appendChild(li);
       });
       e.classList.toggle('ada-proses', L.length > 1);
     }
@@ -175,7 +185,7 @@
   /* =================================================================
      Halaman satu fi'il
      ================================================================= */
-  var hal = $('.tashrif-h');
+  var hal = $('.tashrif-h[data-id]');
   if (hal) (function () {
     var id = hal.dataset.id, papan = new Papan($('.papan-t', hal)), sel = $$('button[data-s]', hal), chip = $$('.pilih-f button', hal), contoh = -1, kini = 0, D = null;
     var lat = $('.ke-latihan', hal), jd = $('h1 [lang=ar]', hal), art = $('.arti-t', hal), jdAsli = jd.textContent, artAsli = art.textContent, msd = $('.msd-c', hal), tb = $('.buka-p', hal);
@@ -303,7 +313,7 @@
     }
     return h;
   }
-  G.KAMUS = { cari: cari, siapkan: siapkan, muat: muat };
+  G.KAMUS = { cari: cari, siapkan: siapkan, muat: muat, susun: susun, tautKaidah: tautKaidah, NAMA_K: NAMA_K };
 
   /* ---------- halaman /kamus/ ---------- */
   var hk = $('.kamus');
