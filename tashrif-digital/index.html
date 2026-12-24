@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#3A2812" />
+  <style>
+    :root { --coklat:#3A2812; --emas:#C9A05A; --emas-muda:#E8D3A6; --hijau:#1F5F3F; --kertas:#FBF6EA; --teks:#2B2116; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background: var(--kertas); color: var(--teks); font-family:'Noto Naskh Arabic','Amiri',serif;
+      background-image: radial-gradient(circle at 20% 10%, rgba(201,160,90,.12), transparent 40%), radial-gradient(circle at 85% 90%, rgba(31,95,63,.10), transparent 45%); }
+    header { background: linear-gradient(135deg, #3A2812, #5A3D1C); color:#fff; padding:18px 16px; display:flex; align-items:center; gap:14px; justify-content:center; border-bottom:4px solid var(--emas); }
+    header img { width:56px; height:auto; }
+    .judul { font-family:'Amiri',serif; font-size:1.5rem; font-weight:700; }
+    .sub { font-size:.85rem; color: var(--emas-muda); direction:ltr; text-align:right; }
+    main { max-width: 980px; margin: 0 auto; padding: 26px 16px 40px; }
+    h1 { font-family:'Amiri',serif; text-align:center; color: var(--hijau); font-size:2rem; margin:6px 0 4px; }
+    .ket { text-align:center; color:#6B5A44; margin:0 0 26px; font-size:.95rem; direction:ltr; }
+    .kartu-grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .kartu { position:relative; display:block; text-decoration:none; color:inherit; background:#fff; border:2px solid var(--emas-muda); border-radius:22px;
+      padding:24px 20px 20px; box-shadow: 0 8px 22px rgba(58,40,18,.10); transition: transform .15s, box-shadow .15s, border-color .15s; text-align:center; }
+    .kartu:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(58,40,18,.18); border-color: var(--emas); }
+    .kartu .no { width:76px; height:76px; margin:0 auto 12px; border-radius:50%; display:grid; place-items:center; font-family:'Amiri',serif; font-size:2.4rem; font-weight:700;
+      color:#fff; background: radial-gradient(circle at 30% 30%, #2E7D52, var(--hijau)); border:4px solid var(--emas); }
+    .kartu h2 { font-family:'Amiri',serif; margin:4px 0; font-size:1.55rem; color: var(--coklat); }
+    .kartu .jilid { font-size:1.1rem; color: var(--hijau); font-weight:700; }
+    .kartu p { margin:10px 0 0; font-size:.95rem; line-height:1.8; }
+    .kartu .id { display:block; direction:ltr; font-size:.85rem; color:#6B5A44; margin-top:8px; line-height:1.5; }
+    .kartu .masuk { display:inline-block; margin-top:14px; background: var(--coklat); color:#fff; padding:8px 22px; border-radius:99px; font-weight:700; }
+    .kartu.terakhir { border-color: var(--emas); }
+    .kartu.terakhir::after { content:'آخِرُ مَا فُتِحَ • terakhir dibuka'; position:absolute; top:10px; left:12px; font-size:.72rem; background: var(--emas); color: var(--coklat); padding:2px 10px; border-radius:99px; }
+    .kartu.segera { opacity:.6; pointer-events:none; }
+    .kartu.segera .masuk { background:#9A8B76; }
+    footer { text-align:center; font-size:.8rem; color:#7A6A55; padding:0 16px 24px; direction:ltr; }
+  </style>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="huruf/noto-naskh-arabic-arabic-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="huruf/amiri-arabic-700-normal.woff2">
+  <style>
+/* Amiri & Noto Naskh Arabic (SIL Open Font License 1.1), salinan Google Fonts lewat @fontsource 5.3.1 */
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/amiri-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/amiri-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/amiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/amiri-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/amiri-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:italic;font-weight:400;font-display:swap;src:url(huruf/amiri-arabic-400-italic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Amiri';font-style:italic;font-weight:400;font-display:swap;src:url(huruf/amiri-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Amiri';font-style:italic;font-weight:400;font-display:swap;src:url(huruf/amiri-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/noto-naskh-arabic-math-400-normal.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/noto-naskh-arabic-symbols-400-normal.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/noto-naskh-arabic-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(huruf/noto-naskh-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(huruf/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(huruf/noto-naskh-arabic-math-600-normal.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(huruf/noto-naskh-arabic-symbols-600-normal.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(huruf/noto-naskh-arabic-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(huruf/noto-naskh-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/noto-naskh-arabic-math-700-normal.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/noto-naskh-arabic-symbols-700-normal.woff2) format('woff2');unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/noto-naskh-arabic-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(huruf/noto-naskh-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كِتَابُ التَّصْرِيفِ - مَعْهَدُ عُرْوَةَ بْنِ الزُّبَيْرِ</title>
+  <meta name="description" content="Aplikasi belajar shorof Kitab at-Tashrif untuk kelas 7, 8, dan 9 Ma&#39;had Urwah Bin Zubair Maros. Bisa dipakai tanpa internet.">
+  <meta property="og:title" content="كِتَابُ التَّصْرِيفِ - مَعْهَدُ عُرْوَةَ بْنِ الزُّبَيْرِ">
+  <meta property="og:description" content="Aplikasi belajar shorof Kitab at-Tashrif untuk kelas 7, 8, dan 9 Ma&#39;had Urwah Bin Zubair Maros. Bisa dipakai tanpa internet.">
+  <meta property="og:image" content="https://hizbullahafdhal.my.id/tashrif-digital/ikon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikon-192.png">
+  <link rel="apple-touch-icon" href="ikon-192.png">
+  <script>window.API_URL = "https://script.google.com/macros/s/AKfycbzzG0dzgevLa301v6MV68gcABmLshY_z5omyCQC7gsuAELrKoUoSNqycYxN_DTz4t-0/exec";
+  /* Pekerja luring: halaman disimpan di HP. Bila versi baru sudah terpasang di belakang layar, tawarkan memuat ulang. */
+  if ('serviceWorker' in navigator) {
+    var adaVersiLama = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!adaVersiLama) { adaVersiLama = true; return; }
+      if (document.getElementById('versiBaru')) return;
+      var b = document.createElement('button');
+      b.id = 'versiBaru'; b.type = 'button'; b.dir = 'ltr';
+      b.textContent = '🔄 Versi baru sudah siap. Ketuk untuk memuat ulang';
+      b.style.cssText = 'position:fixed;z-index:99999;top:10px;left:50%;transform:translateX(-50%);max-width:92vw;background:#3A2812;color:#F4E3BC;border:2px solid #C9A05A;border-radius:99px;padding:9px 18px;font:600 .92rem system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+      b.onclick = function () { location.reload(); };
+      document.body.appendChild(b);
+    });
+    /* "siapluring" = semua halaman & huruf aplikasi INI sudah tersimpan (jangan memakai serviceWorker.ready: di domain
+       bersama ia bisa menunjuk ke pekerja milik portofolio) */
+    addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) {
+      var beri = function () { window.tashrifLuring = true; dispatchEvent(new Event('siapluring')); }, w = r.installing || r.waiting;
+      if (r.active) beri(); else if (w) w.addEventListener('statechange', function () { if (w.state === 'activated') beri(); });
+    }).catch(function () {}); });
+  }</script>
+
+  <script>/* tautan lama ?kelas=8&duel=1234 → k8/?duel=1234 */
+  (function () { var q = new URLSearchParams(location.search), k = q.get('kelas');
+    if (k && /^[789]$/.test(k)) location.replace('k' + k + '/' + (q.get('duel') ? '?duel=' + encodeURIComponent(q.get('duel')) : '')); })();</script>
+</head>
+<body>
+<header>
+  <img class="brand-logo" alt="شِعَارُ مَعْهَدِ عُرْوَةَ بْنِ الزُّبَيْرِ" src="data:image/png;base64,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" />
+  <div>
+    <div class="judul">مَعْهَدُ عُرْوَةَ بْنِ الزُّبَيْرِ - مَارُوس</div>
+    <div class="sub">Kitab at-Tashrif • Ustadz Hizbullah Afdhal, S.Pd</div>
+  </div>
+</header>
+<main>
+  <h1>كِتَابُ التَّصْرِيفِ</h1>
+  <p class="ket">Pilih kelas untuk membuka pelajaran sesuai jilid kitab • اِخْتَرْ صَفَّكَ</p>
+  <div class="kartu-grid">
+    <a class="kartu" data-kelas="7" href="k7/" target="_top">
+      <div class="no">٧</div>
+      <h2>الصَّفُّ السَّابِعُ</h2>
+      <div class="jilid">الْجُزْءُ الْأَوَّلُ</div>
+      <p>الضَّمَائِرُ • تَصْرِيفُ الْأُصُولِ • الْأَبْوَابُ الِاثْنَانِ وَالْعِشْرُونَ مِنَ السَّالِمِ</p>
+      <span class="id">Kelas 7 — Jilid 1: dhamir, tashrif ushul, dan 22 bab fi'il salim</span>
+      <span class="masuk">اُدْخُلْ ←</span>
+    </a>
+    <a class="kartu" data-kelas="8" href="k8/" target="_top">
+      <div class="no">٨</div>
+      <h2>الصَّفُّ الثَّامِنُ</h2>
+      <div class="jilid">الْجُزْءُ الثَّانِي</div>
+      <p>الْمُضَاعَفُ وَالْمُعْتَلُّ • الْإِدْغَامُ وَالْإِعْلَالُ</p>
+      <span class="id">Kelas 8 — Jilid 2: mudha'af &amp; mu'tal, idgham dan i'lal</span>
+      <span class="masuk">اُدْخُلْ ←</span>
+    </a>
+    <a class="kartu" data-kelas="9" href="k9/" target="_top">
+      <div class="no">٩</div>
+      <h2>الصَّفُّ التَّاسِعُ</h2>
+      <div class="jilid">الْجُزْءُ الثَّالِثُ</div>
+      <p>بَقِيَّةُ الْمَزِيدِ وَالرُّبَاعِيُّ وَالْمُلْحَقَاتُ • الْمَصَادِرُ وَالْمُشْتَقَّاتُ وَنُونُ التَّوْكِيدِ</p>
+      <span class="id">Kelas 9 — Jilid 3: lanjutan mazid, ruba'i, mulhaq, mashdar, isim tafdhil, nun taukid</span>
+      <span class="masuk">اُدْخُلْ ←</span>
+    </a>
+  </div>
+</main>
+<div style="max-width:980px;margin:-18px auto 22px;padding:0 16px"><a href="setoran/" id="menuSetoran" style="display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#3A2812,#5A3D1C);border:2px solid #C9A05A;border-radius:22px;padding:16px 22px;box-shadow:0 8px 22px rgba(58,40,18,.16)">
+  <span style="font-size:2.1rem;line-height:1">🎙️</span><span><b style="display:block;font-family:Amiri,serif;font-size:1.5rem;line-height:1.5">التَّسْمِيعُ بِالصَّوْتِ</b><span dir="ltr" style="display:block;font-size:.92rem;color:#E8D3A6">Setoran suara di depan laptop (dibuka ustadz)</span></span></a></div>
+<div id="pasang" dir="ltr" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:0 16px 18px;font-size:.92rem">
+  <button type="button" id="tombolPasang" hidden style="font:700 .95rem system-ui,sans-serif;background:#C9A05A;color:#3A2812;border:none;border-radius:99px;padding:10px 20px;cursor:pointer">📲 Pasang di layar HP • ثَبِّتِ التَّطْبِيقَ</button>
+  <span id="caraIphone" hidden style="color:#6B5A44">Di iPhone: ketuk Bagikan, lalu Tambah ke Layar Utama.</span>
+  <span id="siapLuring" hidden style="color:#1F5F3F;font-weight:700">✅ Siap dipakai tanpa internet • جَاهِزٌ بِدُونِ إِنْتَرْنِت</span>
+</div>
+<script>(function () {
+  var tawaran = null, el = function (i) { return document.getElementById(i); };
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); tawaran = e; el('tombolPasang').hidden = false; });
+  addEventListener('appinstalled', function () { el('tombolPasang').hidden = true; });
+  el('tombolPasang').onclick = function () { if (tawaran) { tawaran.prompt(); tawaran = null; el('tombolPasang').hidden = true; } };
+  var dipasang = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !dipasang) el('caraIphone').hidden = false;
+  var siap = function () { el('siapLuring').hidden = false; };
+  if (window.tashrifLuring) siap(); else addEventListener('siapluring', siap);
+})();</script>
+<footer>Pesantren Urwah Bin Zubair Maros</footer>
+<script>
+  (function () {
+    var ada = '7,8,9'.split(',');
+    var akhir = '';
+    try { akhir = localStorage.getItem('ubz_tashrif_kelas') || ''; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll('.kartu'), function (a) {
+      var k = a.getAttribute('data-kelas');
+      if (ada.indexOf(k) < 0) {
+        a.classList.add('segera');
+        a.querySelector('.masuk').textContent = 'قَرِيبًا • segera hadir';
+      }
+      if (k === akhir) a.classList.add('terakhir');
+      a.addEventListener('click', function () { try { localStorage.setItem('ubz_tashrif_kelas', k); } catch (e) {} });
+    });
+  })();
+</script>
+</body>
+</html>
