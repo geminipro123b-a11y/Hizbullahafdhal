@@ -10,7 +10,7 @@ const EMAIL = 'hizbullahafdhal@urwahbinzubair.sch.id';
 const EXEC = {
   tashrif: 'https://script.google.com/macros/s/AKfycbzzG0dzgevLa301v6MV68gcABmLshY_z5omyCQC7gsuAELrKoUoSNqycYxN_DTz4t-0/exec',
   sirah: 'https://hizbullahafdhal.my.id/sirah-digital/',
-  aqidah: 'https://script.google.com/macros/s/AKfycby86YO1lsGV_0Y6gcAXVWNA4L3pFOxEtItj_aqHpLuM81-CUJUGmJz19Vg71khj6rYv/exec'
+  aqidah: 'https://geminipro123b-a11y.github.io/kajian-kitab-aqidah/'
 };
 
 const angka = {
@@ -55,19 +55,20 @@ const tambahan = [
 const kisahPenuh = kisah.map(s => ({ ...s, id: s.k }));
 tambahan.forEach(t => { const { sesudah, ...isi } = t, i = kisahPenuh.findIndex(s => s.id === sesudah); if (i < 0) throw Error('perhentian ' + t.id + ' menunggu ' + sesudah); kisahPenuh.splice(i + 1, 0, isi); });
 
-/* ------------------------------------------------ dua belas kitab */
-const kulit = ['#5b2a1c', '#1f4a3a', '#5a3a14', '#23344f', '#4a1f2a', '#33401e', '#3a2a4a', '#6a3a1a', '#18413f', '#54261a', '#2b3a2a', '#463015'];
-const tinggi = [78, 84, 96, 88, 80, 76, 82, 86, 98, 79, 90, 83];
+/* ------------------------------------------------ tiga belas kitab */
+const kulit = ['#5b2a1c', '#1f4a3a', '#5a3a14', '#23344f', '#4a1f2a', '#33401e', '#3a2a4a', '#6a3a1a', '#18413f', '#54261a', '#2b3a2a', '#463015', '#243a5c'];
+const tinggi = [78, 84, 96, 88, 80, 76, 82, 86, 98, 79, 90, 83, 92];
 const rapi = t => t.replace(/ \(ta‘liq\);.*$/, '').replace(/ \(pensyarah\);.*$/, '').replace(/ \(disunting.*$/, '').replace(/ \(Jurusan.*$/, '');
-const kitab = F.aqidah.map((k, i) => ({ kode: k.kode, ar: k.judul, arPendek: k.pendek || k.judul, id: k.judulId, penulis: rapi(k.penulisId), jml: k.jml, soal: k.soal, label: k.kode === 'K3' ? 'bab' : 'bagian', k: kulit[i], h: tinggi[i], t: Math.round(30 + k.jml * 1.18) }));
+const kitab = F.aqidah.map((k, i) => ({ kode: k.kode, ar: k.judul, arPendek: k.pendek || k.judul, id: k.judulId, penulis: rapi(k.penulisId), jml: k.jml, soal: k.soal, label: k.labelBab.toLowerCase(), k: kulit[i], h: tinggi[i], t: Math.round(30 + k.jml * 1.18) }));
 
 /* ------------------------------------------------ semua karya */
 const karya = [
   { slug: 'tashrif', nama: 'Kitab at-Tashrif Digital', untuk: 'Santri kelas 7, 8, dan 9', buka: true },
   { slug: 'sirah', nama: 'Sirah Nabawiyah Digital', untuk: 'Santri kelas 7', buka: true },
-  { slug: 'aqidah', nama: 'Kajian Kitab Aqidah', untuk: 'Santri dan ustadz', buka: true },
+  { slug: 'aqidah', nama: 'Kajian Kitab Aqidah', untuk: 'Siapa saja, tanpa mendaftar', buka: true },
   { slug: 'nafas', nama: 'NAFAS', untuk: 'Siswa IPA kelas VIII', buka: true },
   { u: '/kamus/', nama: 'Kamus Tashrif', untuk: 'Santri, guru, dan siapa pun yang belajar shorof', buka: true },
+  { u: '/latihan/', nama: 'Lembar Latihan Tashrif', untuk: 'Guru shorof, untuk dicetak dan dibagikan', buka: true },
   { u: '/peta/', nama: 'Peta Sirah layar penuh', untuk: 'Guru Sirah, untuk proyektor kelas', buka: true },
   { slug: 'sistem', nama: 'SIAKAD Urwah Bin Zubair', untuk: 'Pimpinan, guru, wali kelas, dan musyrif', ke: '#siakad' },
   { slug: 'sistem', nama: 'Rapor Digital SMP dan SMA', untuk: 'Guru dan wali kelas', ke: '#rapor' },
@@ -108,19 +109,19 @@ const halaman = {
     hp: [['sirah-hp-peta', 'Peta yang sama di layar ponsel.', 'Peta Sirah di ponsel']]
   },
   aqidah: {
-    lafal: 'aqidah', judul: 'Kajian Kitab Aqidah', og: 'Dua belas kitab aqidah dalam satu rak digital',
-    uraian: 'Dua belas kitab aqidah dalam satu rak, dari I‘tiqad al-Imam asy-Syafi‘i sampai Qawa‘id Ahl as-Sunnah. Teks Arab, terjemah, dan tautan ke halaman aslinya.',
-    meta: 'Aplikasi kajian dua belas kitab aqidah: teks Arab, terjemah Indonesia, tautan halaman PDF asli, indeks tema, dan soal latihan.',
-    app: '/aqidah/', alamat: 'hizbullahafdhal.my.id/aqidah', sampul: ['aqidah-pelajaran', 'Setiap potongan teks mencantumkan sumbernya dan tombol menuju halaman PDF aslinya.', 'Pelajaran Kitab at-Tauhid bab 1 dengan ayat, hadits, dan terjemah'],
-    angka: [[angka.kitab, 'kitab'], [angka.pelajaranAqidah, 'pelajaran'], [angka.soalAqidah, 'soal latihan']],
+    lafal: 'aqidah', judul: 'Kajian Kitab Aqidah', og: 'Tiga belas kitab aqidah, terbuka untuk semua',
+    uraian: 'Tiga belas kitab aqidah dalam satu situs, dari I‘tiqad al-Imam asy-Syafi‘i sampai ta‘liqah atas Syarh as-Sunnah al-Muzani. Teks Arabnya lengkap, disertai terjemah dan tautan ke halaman aslinya.',
+    meta: 'Tiga belas kitab aqidah: teks Arab lengkap, terjemah Indonesia, makna kata, indeks tema, soal latihan, dan tautan ke halaman PDF aslinya. Terbuka untuk semua, tanpa mendaftar.',
+    app: '/aqidah/', alamat: 'hizbullahafdhal.my.id/aqidah', sampul: ['aqidah-pelajaran', 'Setiap potongan teks mencantumkan nomor halamannya. Ketuk nomor itu untuk membuka PDF kitab aslinya.', 'Bab pertama Kitab at-Tauhid dengan teks Arab dan terjemahnya'],
+    angka: [[angka.kitab, 'kitab'], [angka.pelajaranAqidah, 'bagian'], [angka.soalAqidah, 'soal latihan']],
     bagian: [
-      ['Mengapa dibuat', `<p>Kitab-kitab aqidah tersebar di banyak buku dan berkas PDF. Aplikasi ini mengumpulkannya dalam satu rak, sehingga santri dan ustadz bisa membukanya di kelas maupun lewat ponsel.</p><p>Karena menyangkut akidah, setiap potongan teks disertai nomor halaman dan bisa dicocokkan langsung dengan kitab aslinya.</p>`],
-      ['Yang ada di dalamnya', `<ul class="poin"><li>Teks Arab berharakat dengan terjemah Indonesia.</li><li>Ketuk kata bertanda untuk melihat maknanya.</li><li>Tombol “Halaman asli” yang membuka PDF kitab.</li><li>Indeks tema lintas kitab.</li><li>Soal latihan, kartu hafalan, dan permainan di setiap pelajaran.</li><li>Mode presentasi untuk dibaca bersama di kelas.</li></ul>`],
+      ['Mengapa dibuat', `<p>Kitab-kitab aqidah tersebar di banyak buku dan berkas PDF. Situs ini mengumpulkannya di satu tempat, sehingga siapa saja bisa membacanya di kelas maupun lewat ponsel, tanpa mendaftar.</p><p>Karena menyangkut akidah, setiap potongan teks disertai nomor halaman kitab cetaknya. Terjemahnya belum ditashih ulama, jadi untuk rujukan cocokkan dengan kitab aslinya.</p>`],
+      ['Yang ada di dalamnya', `<ul class="poin"><li>Teks Arab lengkap dengan terjemah Indonesia.</li><li>Ketuk kata Arab mana pun untuk melihat maknanya.</li><li>Tombol halaman yang membuka PDF kitab aslinya.</li><li>Pencarian kata Arab dan Indonesia di semua kitab.</li><li>${F.aqidahTema} tema yang menghubungkan satu kitab dengan kitab lain.</li><li>Ringkasan, kosakata, dan soal latihan di setiap bagian.</li></ul>`],
       ['Isi rak', 'KITAB'],
-      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/aqidah/">hizbullahafdhal.my.id/aqidah</a>.</li><li>Tulis nama dan kelas, lalu pilih kitab di rak.</li><li>Baca pelajarannya, ketuk kata yang belum dipahami, dan buka halaman aslinya bila perlu.</li><li>Selesaikan soal di akhir pelajaran.</li></ol>`]
+      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/aqidah/">hizbullahafdhal.my.id/aqidah</a>.</li><li>Pilih kitab, lalu pilih babnya.</li><li>Ketuk kata yang belum dipahami, dan ketuk nomor halaman bila ingin melihat kitab aslinya.</li><li>Kerjakan soal di bagian Latihan.</li></ol>`]
     ],
-    gambar: [['aqidah-rak', 'Rak kitab: pengantar, edisi, dan daftar isi setiap kitab.', 'Rak dua belas kitab aqidah'], ['aqidah-beranda', 'Beranda setelah santri masuk.', 'Beranda aplikasi Kajian Kitab Aqidah']],
-    hp: [['aqidah-hp', 'Teks kitab tetap nyaman dibaca di ponsel.', 'Pelajaran Kitab at-Tauhid di ponsel']]
+    gambar: [['aqidah-rak', 'Daftar isi Kitab at-Tauhid, lengkap dengan nomor halamannya.', 'Daftar isi Kitab at-Tauhid'], ['aqidah-beranda', 'Beranda dengan pencarian kata Arab dan Indonesia.', 'Beranda situs Kajian Kitab Aqidah']],
+    hp: [['aqidah-hp', 'Teks kitab tetap nyaman dibaca di ponsel.', 'Bab pertama Kitab at-Tauhid di ponsel']]
   },
   nafas: {
     lafal: 'nafas', judul: 'NAFAS', og: 'Media interaktif sistem pernapasan untuk IPA kelas VIII',

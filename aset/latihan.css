@@ -1,0 +1,165 @@
+/* Lembar latihan: /latihan/
+   Ukuran di dalam .lembar ditulis dalam mm dan pt, persis seperti hasil cetaknya. Di layar, lembar itu hanya diperkecil. */
+.latihan{padding-top:calc(var(--bar) + clamp(1.3rem,3.6vh,2.4rem));padding-bottom:clamp(3rem,9vh,6rem);display:grid;grid-template-columns:minmax(0,25.5rem) minmax(0,1fr);gap:0 clamp(1.6rem,3.6vw,3.6rem);align-items:start}
+.kiri-l{position:sticky;top:calc(var(--bar) + 1rem + var(--lengket,0px))}
+.latihan h1{font-family:var(--judul);font-weight:700;font-size:clamp(2.45rem,3.8vw,3.15rem);line-height:1;letter-spacing:-.018em}
+.latihan .uraian{margin-top:.6rem;font-size:1.2rem;line-height:1.45;color:#dccdb0}
+
+/* ---------- pilihan ---------- */
+.atur{display:grid;gap:1.35rem;margin-top:1.3rem}
+.atur fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.6rem}
+.atur legend{font-family:var(--judul);font-weight:700;font-size:1.3rem;line-height:1.2;padding:0;margin-bottom:.55rem}
+.atur label{position:relative;display:block}
+.atur input[type=radio],.atur input[type=checkbox]{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.atur input:focus-visible+span{outline:2px solid var(--emas);outline-offset:2px}
+.atur .jenis{grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(244,234,214,.28);border-radius:.6rem;overflow:hidden}
+.jenis span{display:block;height:100%;text-align:center;padding:.62rem .3rem;font-weight:700;font-size:1.1rem;line-height:1.25}
+.jenis label+label span{border-left:1px solid rgba(244,234,214,.28)}
+.jenis input:hover+span{color:var(--emas)}
+.jenis input:checked+span{background:var(--emas);color:#1b1209}
+.jenis input:focus-visible+span{outline-offset:-4px;outline-color:var(--kertas)}
+.jenis input:checked:focus-visible+span{outline-color:#1b1209}
+.ket-j{color:#dccdb0;font-size:1.08rem;line-height:1.4;margin-top:-.75rem}
+.cip{display:flex;flex-wrap:wrap;gap:.45rem}
+.cip span{display:block;border:1px solid rgba(244,234,214,.24);border-radius:.5rem;padding:.36rem .82rem;font-size:1.06rem;line-height:1.35;color:#dccdb0}
+.cip input:hover+span{border-color:var(--emas)}
+.cip input:checked+span{border-color:var(--emas);background:rgba(220,170,69,.15);color:var(--kertas)}
+.cip input[type=checkbox]+span{display:flex;align-items:center;gap:.5rem;padding-left:.66rem}
+.cip input[type=checkbox]+span::before{content:"";flex:none;width:.95rem;height:.95rem;border:1.5px solid #a8977a;border-radius:.22rem}
+.cip input[type=checkbox]:checked+span::before{border-color:var(--emas);background:var(--emas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231b1209' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 6.4 5 8.7l4.4-5.2'/%3E%3C/svg%3E") center/88% no-repeat}
+.fl span{display:flex;align-items:center;gap:.5rem;padding-block:.12rem}
+.fl [lang=ar]{font-weight:400;font-size:1.42rem;line-height:1.55;color:var(--kertas)}
+.fl small{font-size:1rem;line-height:1.2}
+.atur select,.tls input{width:100%;height:2.85rem;padding:0 .9rem;border:1px solid rgba(244,234,214,.24);border-radius:.5rem;background:var(--malam-2);color:var(--kertas);font-family:"Alegreya Sans","Amiri",system-ui,sans-serif;font-size:1.12rem;-webkit-appearance:none;appearance:none}
+.atur select{padding-right:2.4rem;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23dcaa45' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.6 3.5-3.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:.85rem}
+.atur select:hover,.tls input:hover{border-color:var(--emas)}
+.atur select:focus-visible,.tls input:focus{outline:none;border-color:var(--emas);box-shadow:0 0 0 1px var(--emas)}
+.tls input::placeholder{color:#a8977a;opacity:1}
+.rentang{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.rentang span,.tls span,.lbl{display:block;color:#dccdb0;font-size:1.04rem;line-height:1.35;margin-bottom:.25rem}
+.lbl{margin:.25rem 0 -.3rem}
+.taut{justify-self:start;background:none;border:0;padding:.2rem 0;color:#dccdb0;text-decoration:underline;text-decoration-color:var(--emas);text-underline-offset:.22em;font-size:1.06rem}
+.taut:hover{color:var(--emas)}
+.cat-b{color:#dccdb0;font-size:1.04rem;line-height:1.4}
+
+/* ---------- alat cetak dan meja ---------- */
+.alat-l{position:sticky;top:var(--bar);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;padding:.55rem 0 .8rem;background:var(--malam)}
+.alat-l>div{display:flex;align-items:center;gap:.7rem 1.1rem}
+.jmh{color:#dccdb0;font-size:1.1rem;line-height:1.3}
+.meja{scroll-margin-top:calc(var(--bar) + 5.4rem)}
+.alat-l .salin{padding:.5rem 1rem;white-space:nowrap}
+.alat-l .tombol{padding:.66rem 1.6rem}
+.alat-l .tombol:disabled{opacity:.45;cursor:not-allowed}
+.meja{display:grid;gap:2.2rem;min-width:0}
+.tumpuk{display:grid;gap:1.3rem;min-width:0}
+.tumpuk h2{font-family:var(--judul);font-weight:700;font-size:1.3rem;line-height:1.2;margin-bottom:-.45rem}
+.hal-l{position:relative;aspect-ratio:var(--lb)/var(--tg);background:#fff;overflow:hidden;box-shadow:0 .7rem 2.6rem rgba(0,0,0,.5)}
+.kosong-l{border:1px dashed rgba(244,234,214,.3);border-radius:.6rem;padding:2.4rem 1.6rem;color:#dccdb0;text-align:center}
+
+/* ---------- lembar: hitam putih, supaya tetap jelas setelah difotokopi ---------- */
+.lembar{--tinta:#17130e;--kelabu:#edebe6;--samar:#544c41;position:absolute;left:0;top:0;width:calc(var(--lb)*1mm);height:calc(var(--tg)*1mm);padding:11mm 15mm 0;background:#fff;color:var(--tinta);font:400 10.5pt/1.3 var(--isi);transform:scale(var(--s,.5));transform-origin:0 0;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lembar [lang=ar]{font-family:var(--arab);font-weight:400;line-height:1;white-space:nowrap}
+.lembar h3,.lembar h4{margin:0;font-family:var(--judul);font-weight:700}
+/* tinta huruf Amiri berharakat tingginya sekitar 1,6 kali ukuran hurufnya, jadi ukuran kata mengikuti tinggi barisnya (--r) */
+.kepala-l{height:var(--kep)}
+.isi-l{display:grid;align-content:start;gap:var(--jr)}
+.kl{height:20.5mm;border-top:.7mm solid var(--tinta);padding-top:1.8mm;display:flex;justify-content:space-between;gap:6mm}
+.kl h3{font-size:19pt;line-height:8.4mm;letter-spacing:-.012em;white-space:nowrap}
+.kl .skl{font-weight:700;font-size:10.5pt;line-height:4.8mm}
+.kl-a p{font-size:9.5pt;line-height:4.8mm;color:var(--samar)}
+.kl .skl{color:var(--tinta)}
+.kl-b{display:grid;align-content:start;justify-items:end;flex:none}
+.kl-b .kt{font-size:25pt;line-height:13.8mm}
+.kl-b .kt-j{font-size:19pt;line-height:10.6mm}
+.kl-b .at{margin-top:-1mm;font-size:10.5pt;line-height:4.8mm;color:var(--samar)}
+.pkt{font-size:11pt;line-height:1;display:flex;align-items:baseline;gap:2mm}
+.pkt b{font:700 34pt/12mm var(--judul)}
+.idt{display:grid;grid-template-columns:5fr 2.1fr 3fr 1.9fr;gap:4mm;height:8.4mm;margin-top:1.2mm;align-items:end}
+.idt div{display:flex;align-items:baseline;gap:1.6mm}
+.idt dt{font-size:10.5pt;line-height:4.6mm}
+.idt dd{flex:1;border-bottom:.3mm dotted var(--tinta);height:3.4mm}
+.tk{display:flex;align-items:center;justify-content:space-between;gap:4mm;height:8.4mm;margin-top:1.4mm;border:.4mm solid var(--tinta);padding:0 3mm}
+.tk b{font:700 12.5pt/1 var(--judul)}
+.tk span{font-size:9pt}
+.prt{margin-top:3mm;line-height:5mm}
+.kl-2{display:flex;align-items:center;justify-content:space-between;gap:6mm;height:8.5mm;border-top:.7mm solid var(--tinta);border-bottom:.2mm solid var(--tinta)}
+.kl-2 p{font:700 11pt/1 var(--judul)}
+.kl-2 [lang=ar]{font-size:13pt;margin-inline:1mm}
+.kl-2 .idt{display:block;width:72mm;height:auto;margin:0}
+.lembar footer{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8pt;line-height:1;color:var(--samar)}
+
+.lembar table{width:100%;border-collapse:collapse;table-layout:fixed}
+.lembar td,.lembar tbody th,.lembar thead th{border:.25mm solid var(--tinta);padding:0}
+.lembar thead th,.lembar tbody th{background:var(--kelabu);font-weight:400}
+.tl h4{height:6.4mm;display:flex;align-items:center;justify-content:space-between;font-size:12.5pt;line-height:1}
+.tl h4 [lang=ar]{font-size:14pt}
+.tl thead td{width:26mm;border:0}
+.tl thead th{height:6.8mm;font-size:10.5pt}
+.tl tbody th{font-size:12.5pt;text-align:center;vertical-align:middle}
+.tl tbody td{position:relative;height:var(--r);text-align:center;vertical-align:middle}
+.tl td small{position:absolute;top:2mm;right:1.8mm;font-size:11pt;color:var(--samar)}
+.tl td b{display:block;font-size:min(calc(var(--r)*.53),19pt)}
+.tl tbody .tdk{position:static;background:#dedbd4;color:#8b8274}
+.lembar i{font-style:normal}
+
+.pk h4{height:7.2mm;display:flex;align-items:center;font-size:11.5pt;line-height:1}
+.pk h4 [lang=ar]{font-size:17pt;margin-inline:.8mm 1.4mm}
+.pk ol{display:grid;grid-template-columns:repeat(6,1fr);padding:0 .25mm .25mm 0}
+.pk li{height:calc(6.4mm + var(--r));display:flex;flex-direction:column;border:.25mm solid var(--tinta);margin:0 -.25mm -.25mm 0}
+.pk li small{display:grid;place-items:center;flex:none;height:6.4mm;background:var(--kelabu);border-bottom:.2mm solid var(--tinta);font-size:10pt}
+.pk li div{flex:1;min-height:0;display:grid;place-items:center}
+.pk li b{display:block;font-size:min(calc(var(--r)*.56),15.5pt)}
+.pk li b.dua{font-size:11.5pt;white-space:normal;text-align:center;line-height:1.25}
+
+.sl h4{height:6.6mm;font-size:13pt;line-height:6mm}
+.sl>p{height:5.4mm;line-height:4.6mm}
+.sl thead th,.ks thead th{height:6mm;font-family:var(--isi);font-weight:700;font-size:9.5pt;line-height:1;text-align:left;padding:0 2mm}
+.sl td,.ks td{height:var(--r);padding:0 2mm;font-size:10.5pt;line-height:1.1;vertical-align:middle}
+.sl td:first-child,.sl th:first-child,.ks td:first-child,.ks th:first-child{width:9mm;padding:0;text-align:center}
+.sl-a th:nth-child(2){width:58mm}.sl-a th:nth-child(3){width:30mm}.sl-a th:nth-child(4){width:37mm}
+.sl-b th:nth-child(2){width:41mm}.sl-b th:nth-child(4){width:46mm}.sl-b th:nth-child(5){width:32mm}
+.fi [lang=ar]{font-size:min(calc(var(--r)*.54),15pt)}
+.fi div{display:flex;align-items:center;gap:2mm}
+.fi small{flex:1;min-width:0;font-size:8.8pt;line-height:1.1;color:var(--samar);text-wrap:balance}
+.kd [lang=ar]{display:block;width:max-content;font-size:min(calc(var(--r)*.56),16pt)}
+.dh [lang=ar],.ak [lang=ar]{font-size:min(calc(var(--r)*.5),14pt)}
+.fi [lang=ar],.dh [lang=ar],.ak [lang=ar]{display:inline-block;vertical-align:middle}
+
+.ks h4{height:7mm;font-size:13pt;line-height:6.4mm}
+.ks>div{display:grid;grid-template-columns:5fr 12.4fr;gap:5mm;align-items:start}
+.ks>div>:only-child{grid-column:1/-1}
+.ks caption{height:5.4mm;text-align:left;font-weight:700;font-size:10pt;line-height:4.8mm}
+.ks td{font-size:9.5pt}
+.kb th:nth-child(2){width:27mm}.kb th:nth-child(4){width:35mm}.kb th:nth-child(5){width:22mm}
+
+/* ---------- penjelasan di bawahnya ---------- */
+.guna-l{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,3rem);margin-top:clamp(2.4rem,7vh,4rem)}
+.guna-l li{border-top:1px solid var(--teks);padding-top:1rem}
+.guna-l h3{font-family:var(--judul);font-weight:700;font-size:1.6rem;line-height:1.15}
+.guna-l p{margin:.5rem 0 .8rem;max-width:32em}
+.info-l .catatan{margin-top:2.4rem;max-width:62em}
+
+@media (max-width:64rem){
+  .latihan{display:block}
+  .kiri-l,.kanan-l{display:contents}
+  .latihan .uraian{max-width:34em}
+  .atur{max-width:40rem}
+  /* saat memilih, tombol cetak menempel di bawah layar; setelah digulir ke lembarnya, ia menempel di atas */
+  .alat-l{top:var(--bar);bottom:0;margin:1.6rem calc(-1*var(--tepi)) 1rem;padding:.7rem var(--tepi) calc(.7rem + env(safe-area-inset-bottom,0px));border-block:1px solid var(--garis)}
+  .meja{max-width:46rem;margin-inline:auto}
+}
+@media (max-width:52rem){.guna-l{grid-template-columns:1fr;gap:1.6rem}}
+@media (max-width:34rem){
+  .jmh{font-size:1rem}.alat-l{gap:.6rem}.alat-l>div{gap:.6rem}.wa-l{display:none}.alat-l .salin{padding:.5rem .8rem}.alat-l .tombol{padding:.62rem 1.25rem}
+  .rentang{gap:.5rem}
+}
+
+/* ---------- cetak ---------- */
+@media print{
+  html,body{background:#fff!important;overflow:visible!important}
+  .lompat,.bar,dialog,.kiri-l,.alat-l,.tumpuk>h2,.info-l,.kaki,.kosong-l{display:none!important}
+  main,.latihan,.kanan-l,.meja,.tumpuk{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+  .hal-l{width:calc(var(--lb)*1mm);height:calc(var(--tg)*1mm - .3mm);aspect-ratio:auto;box-shadow:none;break-inside:avoid;break-after:page}
+  .tumpuk:last-child .hal-l:last-child{break-after:auto}
+  .lembar{transform:none!important}
+}

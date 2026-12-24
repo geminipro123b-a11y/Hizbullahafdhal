@@ -62,6 +62,11 @@
   /* bilangan setiap kata di bagian mashdar: 0 mufrad, 1 mutsanna, 2 jamak, 3 jamak taksir. Sebagian fi'il punya beberapa mashdar. */
   var TAKSIR = ['رُدُودًا', 'أَقْوَالًا', 'أَدْعِيَةً', 'أَوْضَاعًا'].map(N);
   function bilMashdar(k) { return k.map(function (w) { w = N(w); return TAKSIR.indexOf(w) >= 0 ? 3 : /[\u064e\u0651]\u064a\u0652\u0646\u0650$/.test(w) ? 1 : /\u0627\u062a\u064d$/.test(w) ? 2 : 0; }).join(''); }
+  /* nama pendek setiap contoh fi'il untuk alamat: nashara, zaara. Yang ejaannya kebetulan sama diberi nomor. */
+  function sandi(c) { var n = {}; return c.map(function (x) { var k = baca(x[0]).replace(/[^a-z]/g, ''); n[k] = (n[k] || 0) + 1; return n[k] > 1 ? k + n[k] : k; }); }
+  function mujarrad(z) { return /^فَع[َُِ]لَ /.test(N(z)); }
+  /* bentuk contoh fi'il yang bisa dipastikan dari polanya: mashdar dan isim pada tsulatsi mujarrad bersifat sama'i, jadi tidak ditebak */
+  function bolehContoh(z, p, i, n) { if (!mujarrad(z)) return true; if (p === 6) return false; if (p === 3) return n - i <= 12 && /^فَعَلَ /.test(N(z)); return true; }
   /* nama satu sel: p = bagian, i = urutan di bagian itu, n = banyak kata di bagian itu, mb = bilangan mashdarnya */
   function nama(p, i, n, mb) {
     if (BAGIAN[p]) { var d = DH14[p === 4 || p === 5 ? i + 6 : i]; return { jenis: BAGIAN[p], ar: d[0], ket: d[1] }; }
@@ -71,7 +76,7 @@
     if (p === 6) return { jenis: i < 3 ? 'Isim zaman dan makan' : 'Isim alat', ar: b[0], ket: b[1] };
     return { jenis: '', ar: '', ket: '' };
   }
-  var alat = { N: N, kerangka: kerangka, isi: isi, pecah: pecah, baca: baca, kunci: kunci, kelas: kelas, nama: nama, bilMashdar: bilMashdar, DH14: DH14, BAGIAN: BAGIAN, BIL: BIL };
+  var alat = { N: N, kerangka: kerangka, isi: isi, pecah: pecah, baca: baca, kunci: kunci, kelas: kelas, nama: nama, bilMashdar: bilMashdar, sandi: sandi, mujarrad: mujarrad, bolehContoh: bolehContoh, DH14: DH14, BAGIAN: BAGIAN, BIL: BIL };
   if (typeof module !== 'undefined' && module.exports) { module.exports = alat; return; }
   G.KAMUS_ALAT = alat;
 
@@ -124,7 +129,7 @@
     return D.c[c][4].split('').map(function (h, i) { return h === '-' ? D.r[i] : h; });
   }
   /* pada turunan naqish, huruf illat aslinya bisa wawu atau ya'; untuk contoh, akarnya tidak ditulis bila belum pasti */
-  function akarPasti(D, c) { return c < 0 || D.c[c][4].indexOf('-') < 0 || /^فَع[َُِ]لَ$/.test(N(D.z)); }
+  function akarPasti(D, c) { return c < 0 || D.c[c][4].indexOf('-') < 0 || /^فَعَلَ يَفْع[ُِ]لُ/.test(N(D.z)); }
 
   /* ---------- papan kata: gambar huruf dan penjelasannya ---------- */
   function Papan(e) {
@@ -173,7 +178,7 @@
   var hal = $('.tashrif-h');
   if (hal) (function () {
     var id = hal.dataset.id, papan = new Papan($('.papan-t', hal)), sel = $$('button[data-s]', hal), chip = $$('.pilih-f button', hal), contoh = -1, kini = 0, D = null;
-    var jd = $('h1 [lang=ar]', hal), art = $('.arti-t', hal), jdAsli = jd.textContent, artAsli = art.textContent, msd = $('.msd-c', hal), tb = $('.buka-p', hal);
+    var lat = $('.ke-latihan', hal), jd = $('h1 [lang=ar]', hal), art = $('.arti-t', hal), jdAsli = jd.textContent, artAsli = art.textContent, msd = $('.msd-c', hal), tb = $('.buka-p', hal);
     function alamat() { try { var f = contoh >= 0 ? '?f=' + encodeURIComponent(kerangka(D.c[contoh][0])) : ''; history.replaceState(null, '', location.pathname + f + (kini ? '#s' + kini : '')); } catch (e) {} }
     function pilih(m, opsi) {
       opsi = opsi || {}; kini = m; sel.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.s === m); });
@@ -185,6 +190,7 @@
       sel.forEach(function (b) { $('[lang=ar]', b).textContent = kataSel(D, +b.dataset.s, c); });
       hal.classList.toggle('pakai-contoh', c >= 0); var q = c < 0 ? null : D.c[c];
       jd.textContent = q ? q[0] + ' ' + kataSel(D, D.s.findIndex(function (s) { return s[0] === 2; }), c) : jdAsli; art.textContent = q ? q[3] : artAsli;
+      if (lat) lat.href = lat.href.split('?')[0] + '?f=' + id + (q ? '.' + sandi(D.c)[c] : '');
       if (msd) { msd.hidden = !q || !q[2]; $('[lang=ar]', msd).textContent = q ? q[2] : ''; }
     }
     sel.forEach(function (b) { b.addEventListener('click', function () { pilih(+b.dataset.s); }); });
@@ -202,9 +208,6 @@
      Pencarian
      ================================================================= */
   var SEL = null, KI = null, URUT = { 1: 0, 2: 1, 4: 2, 5: 3, 3: 4, 6: 5, 7: 6, 8: 7 };
-  function mujarrad(z) { return /^فَع[َُِ]لَ /.test(N(z)); }
-  /* bentuk contoh fi'il yang bisa dipastikan dari polanya: mashdar dan isim pada tsulatsi mujarrad bersifat sama'i, jadi tidak ditebak */
-  function bolehContoh(z, p, i, n) { if (!mujarrad(z)) return true; if (p === 6) return false; if (p === 3) return n - i <= 12 && /^فَعَلَ /.test(N(z)); return true; }
   function siapkan() {
     if (SEL) return; KI = G.KI; SEL = [];
     KI.d.forEach(function (d, di) {

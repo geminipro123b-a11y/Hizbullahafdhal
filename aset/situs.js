@@ -431,6 +431,7 @@
     var b = $$('.deret button', rak), k = $('.ket', rak), pilih = function (i, gulirkan) {
       b.forEach(function (x, q) { x.setAttribute('aria-pressed', q === i); }); var d = b[i].dataset;
       $('[lang=ar]', k).textContent = d.ar; $('h3', k).textContent = d.id; $('.penulis', k).textContent = d.penulis; $('.jp', k).textContent = d.jml; $('.js', k).textContent = d.soal; $('.jl', k).textContent = d.label;
+      var a = $('.baca-k a', k); if (a) a.href = a.dataset.dasar + '#/k/' + d.k;
       if (gulirkan) { var w = b[i].parentElement; if (w.scrollWidth > w.clientWidth) w.scrollTo({ left: b[i].offsetLeft - w.clientWidth / 2 + b[i].offsetWidth / 2, behavior: tenang ? 'auto' : 'smooth' }); }
     };
     b.forEach(function (x, i) { x.addEventListener('click', function () { pilih(i, true); }); x.addEventListener('keydown', function (e) { var q = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (q >= 0 && q < b.length) { b[q].focus(); pilih(q, true); } }); });

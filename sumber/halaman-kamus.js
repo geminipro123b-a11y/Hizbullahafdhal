@@ -22,7 +22,8 @@ module.exports = function ({ KM, H, tulis, kepala, bilah, kaki, esc, lafal, VER,
   /* ---------- berkas data untuk peramban ---------- */
   tulis('aset/kamus/huruf.js', 'window.KH=' + JSON.stringify({ G: KM.G, B: KM.B }) + ';\n');
   tulis('aset/kamus/suku.js', 'window.KS=' + JSON.stringify(KM.suku) + ';\n');
-  tulis('aset/kamus/indeks.js', 'window.KI=' + JSON.stringify({ d: P.map(d => ({ i: d.id, k: d.k, n: d.n, r: d.akar, z: d.wz.join(' '), a: d.bab ? 'pola ' + d.contohUtama.join(' ') : d.artiR, m: d.m, b: d.mb, t: [1, 2, 3, 4, 5, 6, 7, 8].map(p => [p, d.s.filter(c => c[0] === p).map(c => c[5]).join(',')]), c: d.contoh.map(x => [x[0], x[1], x[2], rapiArti(x[3]), x[4]]) })) }) + ';\n');
+  const KI = { d: P.map(d => ({ i: d.id, k: d.k, n: d.n, r: d.akar, z: d.wz.join(' '), a: d.bab ? 'pola ' + d.contohUtama.join(' ') : d.artiR, m: d.m, b: d.mb, h: d.hlm || '', t: [1, 2, 3, 4, 5, 6, 7, 8].map(p => [p, d.s.filter(c => c[0] === p).map(c => c[5]).join(',')]), c: d.contoh.map(x => [x[0], x[1], x[2], rapiArti(x[3]), x[4]]) })) };
+  tulis('aset/kamus/indeks.js', 'window.KI=' + JSON.stringify(KI) + ';\n');
   P.forEach(d => {
     const al = [], cari = t => { if (!t) return -1; let i = al.indexOf(t); if (i < 0) i = al.push(t) - 1; return i; };
     const s = d.s.map(c => [c[0], c[1], c[2], c[3] === c[2] ? '' : c[3], c[4], c[5], c[8], Object.fromEntries(Object.entries(c[9]).map(([r, h]) => ['r' + r, h])), c[10].length > 1 ? c[10].map(q => [q[0], cari(q[1]), q[2], q[3]]) : [], c[11]]);
@@ -132,7 +133,7 @@ ${bilah(false, '/kamus/')}
     ${d.ilal.length ? `<section class="catat"><h2>Yang berubah pada fi’il ini</h2><ul>${d.ilal.map(x => `<li><p class="wa"><span lang="ar">${x.w}</span><span class="dr">asalnya <span lang="ar">${x.a}</span></span></p><p>${campur(x.id)}</p></li>`).join('')}</ul></section>` : ''}
     ${d.catatan.length ? `<section class="catat"><h2>Tentang bab ini</h2><ul>${d.catatan.map(x => `<li><p>${campur(x.id)}</p></li>`).join('')}</ul></section>` : ''}
     <section class="catat"><h2>Contoh fi’il yang berpola sama</h2><ul class="contoh-f">${d.contoh.map(x => `<li><span lang="ar">${[x[0], x[1], x[2]].filter(Boolean).join(' ')}</span><span>${rapiArti(x[3])}</span></li>`).join('')}</ul></section>
-    <div class="aksi"><a class="tombol" href="/tashrif/?kelas=${kelas}">Buka di aplikasi, kelas ${kelas}</a>${harian.has(d.id) ? `<a href="/kata/?k=${d.id}">Latihan dengan fi’il ini</a>` : ''}<a href="https://wa.me/?text=${encodeURIComponent(`Tashrif ${d.m} ${d.m2}${d.bab ? '' : ' (' + kecil(d.artiR) + ')'}:\n${SITUS}${url}`)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a></div>
+    <div class="aksi"><a class="tombol" href="/tashrif/?kelas=${kelas}">Buka di aplikasi, kelas ${kelas}</a><a class="ke-latihan" href="/latihan/?f=${d.id}" data-dasar="/latihan/">Cetak lembar latihan</a>${harian.has(d.id) ? `<a href="/kata/?k=${d.id}">Latihan dengan fi’il ini</a>` : ''}<a href="https://wa.me/?text=${encodeURIComponent(`Tashrif ${d.m} ${d.m2}${d.bab ? '' : ' (' + kecil(d.artiR) + ')'}:\n${SITUS}${url}`)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a></div>
     <p class="keliru">Menemukan harakat atau penjelasan yang keliru? <a href="mailto:hizbullahafdhal@urwahbinzubair.sch.id?subject=${encodeURIComponent(`Koreksi Kamus Tashrif: ${d.m} ${d.m2}`)}&amp;body=${encodeURIComponent(`Halaman: ${SITUS}${url}\nBentuk yang keliru: \nSeharusnya: `)}">Kirim koreksinya</a>, supaya kamus ini makin baik.</p>
   </div>
 </main>
@@ -143,5 +144,5 @@ ${skrip}
 </html>
 `);
   });
-  return { alamat: ['/kamus/', ...P.map(d => `/kamus/${d.id}/`)], P, jml, jmlContoh };
+  return { KI, alamat: ['/kamus/', ...P.map(d => `/kamus/${d.id}/`)], P, jml, jmlContoh };
 };

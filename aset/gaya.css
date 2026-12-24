@@ -94,13 +94,13 @@ dialog.pintu .atas{display:flex;justify-content:space-between;align-items:center
 dialog.pintu h2{font-family:var(--judul);font-weight:700;font-size:1.55rem;line-height:1.15}
 dialog.pintu .tutup{background:none;border:1px solid rgba(244,234,214,.35);border-radius:.45rem;padding:.28rem .8rem;font-size:1.02rem}
 dialog.pintu li{border-top:1px solid var(--garis)}
-dialog.pintu li>a,dialog.pintu .berkelas{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem 1rem;padding:.72rem 0}
+dialog.pintu li>a,dialog.pintu .berkelas{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem 1rem;padding:.54rem 0}
 dialog.pintu li>a{text-decoration:none}
 dialog.pintu .nmk{display:grid;line-height:1.3}
-dialog.pintu .nmk b{font-family:var(--judul);font-weight:700;font-size:1.3rem;line-height:1.2}
-dialog.pintu .nmk span{color:var(--redup);font-size:1.04rem}
+dialog.pintu .nmk b{font-family:var(--judul);font-weight:700;font-size:1.27rem;line-height:1.16}
+dialog.pintu .nmk span{color:var(--redup);font-size:1.02rem}
 dialog.pintu li>a:hover b{color:var(--emas)}
-dialog.pintu .seni{height:2.5rem;width:auto;max-width:6.4rem;object-fit:contain}
+dialog.pintu .seni{height:2.35rem;width:auto;max-width:6.4rem;object-fit:contain}
 dialog.pintu .kls{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.45rem 0 .25rem}
 dialog.pintu .kls a{border:1px solid var(--emas);color:var(--emas);border-radius:.5rem;text-align:center;text-decoration:none;font-weight:700;font-size:1.12rem;padding:.5rem .3rem}
 dialog.pintu .kls a:hover{background:var(--emas);color:#1b1209}
@@ -238,6 +238,7 @@ dialog.besar button{position:fixed;right:1rem;top:1rem;background:var(--malam);b
 @media (max-width:52rem){.kata-kini{grid-template-columns:1fr auto;padding:.9rem 1.1rem}.kata-kini .isi-kk{grid-column:1/-1;order:3}}
 
 .cari-kini{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:.9rem}
+.latih-kini{margin-top:.9rem}
 .cari-kini label{display:grid;gap:.1rem;line-height:1.35}
 .cari-kini .isian{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
 .cari-kini input{width:100%;min-width:0;height:3.2rem;padding:0 1rem;border:1px solid var(--garis);border-radius:.5rem;background:#fffaf0;color:#2a1b0d;font-family:var(--arab),var(--isi);font-size:1.7rem;line-height:1.3;-webkit-appearance:none;appearance:none}
@@ -587,6 +588,9 @@ kbd{display:inline-block;min-width:2rem;padding:.12rem .5rem;border:1px solid va
 .rak .ket h3{font-family:var(--judul);font-weight:700;font-size:1.62rem;line-height:1.18;margin-top:.45rem}
 .rak .ket .penulis{color:var(--redup);margin-top:.45rem;line-height:1.42}
 .rak .ket .isi-kitab{margin-top:.8rem;display:flex;gap:1.4rem}
+.rak .ket .baca-k{margin-top:1rem}
+.kitab-list a{text-decoration-color:var(--garis)}
+.kitab-list a:hover{color:var(--emas)}
 .rak .ket .isi-kitab b{font-family:var(--judul);font-weight:500;font-size:2.1rem;line-height:1;color:var(--emas);display:block;font-variant-numeric:lining-nums}
 @media (max-width:60rem){
   .rak{grid-template-columns:1fr}
@@ -625,11 +629,11 @@ kbd{display:inline-block;min-width:2rem;padding:.12rem .5rem;border:1px solid va
 .alur{margin-top:clamp(3rem,9vh,5.5rem);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem);position:relative;--maju:0}
 .alur::before,.alur::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--garis)}
 .alur::after{background:var(--emas);transform:scaleX(var(--maju));transform-origin:0 50%}
-.alur li{padding-top:1.5rem;position:relative;opacity:.62;transition:opacity .4s}
-.alur li.on{opacity:1}
+.alur li{padding-top:1.5rem;position:relative}
 .alur li::before{content:"";position:absolute;top:-.42rem;left:0;width:.86rem;height:.86rem;border-radius:50%;background:var(--bidang);box-shadow:0 0 0 2px var(--garis);z-index:1;transition:.3s}
 .alur li.on::before{background:var(--emas);box-shadow:0 0 0 2px var(--emas)}
-.alur h3{font-family:var(--judul);font-weight:700;font-size:1.5rem;line-height:1.15}
+.alur h3{font-family:var(--judul);font-weight:700;font-size:1.5rem;line-height:1.15;color:var(--redup);transition:color .4s}
+.alur li.on h3{color:var(--teks)}
 .alur p{margin-top:.45rem;color:var(--redup);line-height:1.48}
 @media (max-width:52rem){
   .alur{grid-template-columns:1fr;gap:1.7rem;padding-left:1.8rem}
