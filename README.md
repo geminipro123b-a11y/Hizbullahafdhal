@@ -8,23 +8,40 @@ Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu klik **Commit changes**. 
 
 | Yang ingin diubah | Berkasnya |
 |---|---|
-| Alamat `/exec` aplikasi Tashrif, Sirah, atau Aqidah | `tashrif/index.html`, `sirah/index.html`, `aqidah/index.html`: ganti alamat pada baris `TUJUAN` |
+| Alamat aplikasi Tashrif, Sirah, atau Aqidah | `tashrif/index.html`, `sirah/index.html`, `aqidah/index.html`: ganti alamat pada baris `TUJUAN` |
+| Tujuan kode QR di poster | `qr/index.html`: ganti alamat pada baris `TUJUAN`. Poster yang sudah dicetak tidak perlu diganti |
 | Kalimat di halaman utama | `index.html` |
 | Halaman setiap karya | `karya/tashrif/index.html`, `karya/sirah/index.html`, dan seterusnya |
 | Statistik pengunjung | lihat di https://hizbullahafdhal.goatcounter.com, pengaturannya di `aset/pengaturan.js` |
 | Aplikasi NAFAS | `nafas/index.html` |
 | Kata hari ini: arti, bentuk, dan urutannya | `sumber/harian.json`, lalu susun ulang (lihat **Folder sumber**) |
+| Peta Sirah: peristiwa, letak, dan ceritanya | `sumber/isi.js`, bagian `kisah` (halaman utama) dan `tambahan` (hanya di `/peta/`), lalu susun ulang |
+| Kamus Tashrif: kata, wazan, dan asal-usulnya | `sumber/kamus.json`, dibuat dari data aplikasi Kitab at-Tashrif. Lihat **Kamus Tashrif** |
 | Tentang saya: pendidikan, mengajar, pelatihan | `sumber/isi.js`, bagian `tentang`, lalu susun ulang |
 
-Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/data.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
+Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/kamus.js`, `aset/data.js`, `aset/data-peta.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
 
 Halaman **Tentang saya** (`/tentang/`) sengaja belum ditautkan selama isiannya masih kosong. Begitu semua isian di `sumber/isi.js` terisi dan situs disusun ulang, halaman itu masuk ke menu, peta situs, dan boleh ditampilkan Google.
 
 Berkas `googled5a6dd5f7d7f635d.html` adalah bukti kepemilikan situs untuk Google Search Console. Jangan dihapus.
 
+## Kamus Tashrif
+
+`/kamus/` dan 93 halaman fi'il di bawahnya disusun dari `sumber/kamus.json`. Berkas itu tidak diketik dengan tangan: isinya dihitung dari tabel dan penjelasan i'lal di aplikasi Kitab at-Tashrif kelas 7, 8, dan 9. Kalau data di aplikasi berubah, kamusnya perlu dihitung ulang dengan alat di `sumber/alat-kamus.zip` (Python, HarfBuzz, dan huruf Amiri; urutannya ada di `BACA.txt`).
+
+Setiap kata bisa dibuka lewat alamat, misalnya `/kamus/?q=يقلن`, `/kamus/qala/`, atau `/kamus/bab-2/?f=نصر`.
+
+## Peta Sirah layar penuh
+
+`/peta/` punya alamat untuk setiap peristiwa, misalnya `/peta/#thaif`. Di papan ketik: panah atau penunjuk presentasi untuk pindah, F layar penuh, D daftar, T mode tanya, + dan - untuk memperbesar, 0 untuk kembali.
+
+## Folder `sirah-digital`
+
+Aplikasi Sirah versi web, terpisah dari situs ini. `sumber/bangun.js` dan `sw.js` di folder utama tidak menyentuhnya.
+
 ## Tanpa internet
 
-`sw.js` menyimpan halaman utama, Kata hari ini, dan NAFAS di perangkat pengunjung, supaya tetap terbuka saat internet putus. Selama ada internet, halaman terbaru selalu diambil dari GitHub.
+`sw.js` menyimpan halaman utama, Kata hari ini, Peta Sirah, dan NAFAS di perangkat pengunjung, supaya tetap terbuka saat internet putus. Kamus dan halaman lain ikut tersimpan setelah pernah dibuka. Selama ada internet, halaman terbaru selalu diambil dari GitHub.
 
 ## Kalau NAFAS diganti dengan versi baru
 
@@ -44,4 +61,4 @@ Perintah itu menimpa halaman yang ada. Kalau ada kalimat yang pernah diubah lang
 
 Amiri, Alegreya, dan Alegreya Sans memakai SIL Open Font License (`aset/font/LISENSI.txt`). Peta dasar dari Natural Earth, domain publik. Relief gunung dibuat dari Terrain Tiles di AWS Open Data: SRTM dan GMTED2010, milik U.S. Geological Survey.
 
-Bahan Kata hari ini berasal dari Kitab at-Tashrif Jilid 2 dan 3 di aplikasi Kitab at-Tashrif Digital.
+Bahan Kata hari ini dan Kamus Tashrif berasal dari Kitab at-Tashrif jilid 1 sampai 3 di aplikasi Kitab at-Tashrif Digital. Cerita di Peta Sirah diringkas dari aplikasi Sirah Nabawiyah Digital.

@@ -1,4 +1,4 @@
-/* Membuat situs tetap terbuka saat internet putus.
+/* Membuat situs tetap terbuka saat internet putus. Simpanan milik aplikasi lain di domain ini (misalnya sirah-...) tidak disentuh.
    Halaman selalu diambil dari internet lebih dulu, jadi pembaruan langsung terlihat.
    Simpanan di perangkat hanya dipakai bila sambungan putus atau sangat lambat.
    Berkas ini disusun oleh sumber/bangun.js. */
@@ -11,7 +11,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (n) {
-    return Promise.all(n.filter(function (x) { return x !== INTI && x !== BUKA; }).map(function (x) { return caches.delete(x); }));
+    return Promise.all(n.filter(function (x) { return x.indexOf('situs-') === 0 && x !== INTI; }).map(function (x) { return caches.delete(x); }));
   }).then(function () { return caches.open(BUKA); }).then(function (c) {
     return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { var v = new URL(r.url).searchParams.get('v'); return v && v !== VERSI; }).map(function (r) { return c.delete(r); })); });
   }).then(function () { return self.clients.claim(); }));
@@ -24,6 +24,8 @@ function simpan(kunci, jawab) { return caches.open(BUKA).then(function (c) { ret
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== self.location.origin || r.headers.has('range')) return;
+  /* aplikasi yang punya pekerja sendiri di foldernya */
+  if (/^\/sirah-digital\//.test(u.pathname)) return;
 
   if (r.mode === 'navigate') {
     /* alamat pendek menuju aplikasi di Google: tidak ada gunanya disimpan */

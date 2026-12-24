@@ -27,7 +27,7 @@ const kisah = [
   { k: 'abwa', pendek: 'Abwa’', tempat: 'Al-Abwa’', nama: 'Abwa’', ar: 'الْأَبْوَاءُ', waktu: 'Usia 6 tahun', isi: 'Ibunda beliau wafat dalam perjalanan pulang dari Madinah dan dimakamkan di Abwa’.', bab: 'Bab 4 di aplikasi', c: [-28, -100], v: 330 },
   { k: 'bushra', pendek: 'Bushra', tempat: 'Bushra, Syam', nama: 'Bushra', ar: 'بُصْرَى', waktu: 'Usia 9 tahun', isi: 'Beliau ke Syam bersama pamannya, Abu Thalib. Di dekat Bushra, seorang rahib bernama Bahira mengenali tanda kenabian beliau.', bab: 'Bab 6 di aplikasi', jalur: 'syam', c: [-110, -385], v: 1010 },
   { k: 'hira', dalam: true, pendek: 'Hira’', tempat: 'Gua Hira’', ar: 'غَارُ حِرَاءٍ', waktu: 'Usia 40 tahun', isi: 'Jibril turun kepada beliau ketika sedang beribadah di Gua Hira’.', bab: 'Bab 12 di aplikasi', c: [1, -1.1], v: 7.5, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Masjidil Haram' }] },
-  { k: 'shafa', dalam: true, pendek: 'Shafa', tempat: 'Bukit Shafa', ar: 'الصَّفَا', waktu: 'Setelah tiga tahun berdakwah diam-diam', isi: 'Beliau naik ke bukit Shafa, memanggil kaumnya, dan mulai berdakwah terang-terangan.', bab: 'Bab 16 di aplikasi', c: [0.045, 0.02], v: 0.62, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Ka’bah', kiri: true }] },
+  { k: 'shafa', dalam: true, rinci: true, pendek: 'Shafa', tempat: 'Bukit Shafa', ar: 'الصَّفَا', waktu: 'Setelah tiga tahun berdakwah diam-diam', isi: 'Beliau naik ke bukit Shafa, memanggil kaumnya, dan mulai berdakwah terang-terangan.', bab: 'Bab 16 di aplikasi', c: [0.045, 0.02], v: 0.62, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Ka’bah', kiri: true }] },
   { k: 'habasyah', pendek: 'Habasyah', tempat: 'Habasyah', ar: 'الْحَبَشَةُ', waktu: 'Tahun ke-5 kenabian', isi: 'Sepuluh sahabat dan lima perempuan berhijrah ke Habasyah. Itulah hijrah pertama dalam Islam.', bab: 'Bab 24 di aplikasi', jalur: 'habasyah', kira: true, c: [-32, 232], v: 640 },
   { k: 'thaif', pendek: 'Thaif', tempat: 'Thaif', ar: 'الطَّائِفُ', waktu: 'Tahun ke-10 kenabian', isi: 'Beliau pergi ke Thaif bersama Zaid bin Haritsah, tinggal sebulan, lalu kembali ke Makkah.', bab: 'Bab 34 di aplikasi', jalur: 'thaif', c: [18, 4], v: 62 },
   { k: 'maqdis', pendek: 'Baitul Maqdis', tempat: 'Baitul Maqdis', ar: 'بَيْتُ الْمَقْدِسِ', waktu: 'Tahun ke-11 kenabian', isi: 'Isra’ dari Masjidil Haram ke Masjidil Aqsha, lalu Mi’raj. Shalat lima waktu diwajibkan.', bab: 'Bab 35 di aplikasi', jalur: 'isra', c: [-140, -350], v: 950 },
@@ -36,6 +36,24 @@ const kisah = [
   { k: 'quba', dalam: true, pendek: 'Quba’', tempat: 'Quba’', ar: 'قُبَاءُ', waktu: '2 Rabi’ul Awwal', isi: 'Beliau tiba di Quba’ dan membangun masjid pertama dalam Islam.', bab: 'Bab 45 di aplikasi', jalur: 'hijrah', c: [-20, -98], v: 285 },
   { k: 'madinah', pendek: 'Madinah', tempat: 'Madinah', ar: 'الْمَدِينَةُ', waktu: 'Akhir perjalanan hijrah', isi: 'Beliau singgah di rumah Abu Ayyub al-Anshari, lalu mempersaudarakan Muhajirin dan Anshar.', bab: 'Bab 47 di aplikasi', c: [-12.7, -199.55], v: 7.9, pusat: 'madinah', serta: [{ k: 'quba', nama: 'Quba’' }] }
 ];
+
+/* ------------------------------------------------ perhentian tambahan untuk Peta Sirah layar penuh (/peta/)
+   Isinya diringkas dari bab yang sama di aplikasi Sirah. lokasi = [bujur, lintang].
+   kira = letaknya perkiraan, digambar dengan lingkaran putus-putus. sesudah = nama perhentian sebelumnya. */
+const tambahan = [
+  { id: 'dagang', sesudah: 'bushra', k: 'bushra', pendek: 'Syam lagi', tempat: 'Kembali ke Syam', nama: 'Bushra', ar: 'الشَّامُ', waktu: 'Usia 25 tahun', isi: 'Beliau membawa barang dagangan Khadijah, ditemani Maisarah. Keduanya pulang dengan keuntungan yang besar.', bab: 'Bab 7 di aplikasi', jalur: 'syam', c: [-110, -385], v: 1010 },
+  { id: 'kabah', sesudah: 'dagang', k: 'makkah', dalam: true, rinci: true, pendek: 'Ka’bah', tempat: 'Ka’bah', ar: 'الْكَعْبَةُ', waktu: 'Usia 35 tahun', isi: 'Quraisy berselisih tentang siapa yang meletakkan Hajar Aswad. Beliau menaruhnya di atas kain, lalu setiap kepala kabilah mengangkatnya bersama.', bab: 'Bab 9 di aplikasi', c: [0.03, 0.005], v: 0.56, pusat: 'makkah' },
+  { id: 'syib', sesudah: 'habasyah', k: 'syib', lokasi: [39.8300, 21.4250], kira: true, dalam: true, rinci: true, pendek: 'Syi’b', tempat: 'Syi’b Bani Hasyim', ar: 'الشِّعْبُ', waktu: 'Tahun ke-7 sampai ke-10 kenabian', isi: 'Quraisy mengepung beliau dan keluarganya hampir tiga tahun. Makanan hanya sampai sembunyi-sembunyi, hingga mereka memakan daun-daun pohon.', bab: 'Bab 26 dan 29 di aplikasi', c: [0.12, -0.075], v: 0.72, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Ka’bah', kiri: true }] },
+  { id: 'najasyi', sesudah: 'syib', k: 'habasyah', pendek: 'Najasyi', tempat: 'Habasyah, hijrah kedua', nama: 'Habasyah', ar: 'الْحَبَشَةُ', waktu: 'Tahun ke-7 kenabian', isi: 'Berhijrah 73 laki-laki dan 11 perempuan. Ja’far membacakan awal Surah Maryam, dan an-Najasyi menolak menyerahkan mereka kepada Quraisy.', bab: 'Bab 27 dan 28 di aplikasi', jalur: 'habasyah', kira: true, c: [-32, 232], v: 640 },
+  { id: 'najran', sesudah: 'najasyi', k: 'najran', lokasi: [44.1793, 17.4773], pendek: 'Najran', tempat: 'Najran', ar: 'نَجْرَانُ', waktu: 'Tahun ke-10 kenabian', isi: 'Dua puluh orang Nasrani Najran datang menemui beliau. Setelah beliau membacakan Al-Qur’an, mereka semua beriman.', bab: 'Bab 30 di aplikasi', jalur: 'najran', c: [128, 118], v: 430 },
+  { id: 'huzn', sesudah: 'najran', k: 'makkah', pendek: '‘Amul Huzn', tempat: '‘Amul Huzn', nama: 'Makkah', ar: 'عَامُ الْحُزْنِ', waktu: 'Tahun ke-10 kenabian', isi: 'Khadijah wafat. Sekitar sebulan kemudian Abu Thalib, paman beliau, juga wafat. Tahun itu dinamakan Tahun Kesedihan.', bab: 'Bab 31 dan 32 di aplikasi', c: [0.6, 0], v: 11, pusat: 'makkah' },
+  { id: 'rumah', sesudah: 'aqabah', k: 'rumah', lokasi: [39.8283, 21.4243], kira: true, dalam: true, rinci: true, pendek: 'Rumah', tempat: 'Rumah beliau di Makkah', nama: 'Rumah beliau', ar: 'بَيْتُهُ ﷺ', waktu: 'Malam hijrah', isi: 'Para pemuda Quraisy mengepung rumah beliau. ‘Ali tidur di tempat tidur beliau, dan beliau keluar tanpa terlihat seorang pun.', bab: 'Bab 41 dan 42 di aplikasi', c: [0.07, -0.05], v: 0.62, pusat: 'makkah', serta: [{ k: 'makkah', nama: 'Ka’bah', kiri: true }] },
+  { id: 'suraqah', sesudah: 'tsur', k: 'suraqah', titik: [-39.4, -75], kira: true, pendek: 'Suraqah', tempat: 'Di jalan hijrah', nama: 'Jalan hijrah', ar: 'طَرِيقُ الْهِجْرَةِ', waktu: 'Setelah tiga malam di gua', isi: 'Beliau dan Abu Bakr berangkat menuju Madinah. Suraqah menyusul dan ingin membunuh beliau, tetapi ia gagal.', bab: 'Bab 44 di aplikasi', jalur: 'hijrah', c: [-20, -88], v: 265 },
+  { id: 'jumat', sesudah: 'quba', k: 'jumat', lokasi: [39.6153, 24.4455], dalam: true, pendek: 'Jumat', tempat: 'Jumat pertama', ar: 'أَوَّلُ جُمُعَةٍ', waktu: 'Dari Quba’ menuju Madinah', isi: 'Waktu Jumat tiba ketika beliau di perjalanan. Beliau shalat bersama kaum muslimin: Jumat pertama dan khutbah pertama dalam Islam.', bab: 'Bab 46 di aplikasi', jalur: 'masuk', c: [-12.65, -197.45], v: 4.4, pusat: 'jumat', serta: [{ k: 'quba', nama: 'Quba’' }, { k: 'madinah', nama: 'Madinah' }] },
+  { id: 'menetap', sesudah: 'madinah', k: 'madinah', pendek: 'Menetap', tempat: 'Menetap di Madinah', nama: 'Madinah', ar: 'الْمَدِينَةُ', waktu: 'Setelah beliau menetap', isi: 'Beliau mengutus orang untuk menjemput keluarganya. Beliau juga berqunut, mendoakan kaum lemah yang disiksa dan tertahan di Makkah.', bab: 'Bab 48 di aplikasi', c: [-12.7, -199.55], v: 13, pusat: 'madinah', serta: [{ k: 'quba', nama: 'Quba’' }] }
+];
+const kisahPenuh = kisah.map(s => ({ ...s, id: s.k }));
+tambahan.forEach(t => { const { sesudah, ...isi } = t, i = kisahPenuh.findIndex(s => s.id === sesudah); if (i < 0) throw Error('perhentian ' + t.id + ' menunggu ' + sesudah); kisahPenuh.splice(i + 1, 0, isi); });
 
 /* ------------------------------------------------ dua belas kitab */
 const kulit = ['#5b2a1c', '#1f4a3a', '#5a3a14', '#23344f', '#4a1f2a', '#33401e', '#3a2a4a', '#6a3a1a', '#18413f', '#54261a', '#2b3a2a', '#463015'];
@@ -49,6 +67,8 @@ const karya = [
   { slug: 'sirah', nama: 'Sirah Nabawiyah Digital', untuk: 'Santri kelas 7', buka: true },
   { slug: 'aqidah', nama: 'Kajian Kitab Aqidah', untuk: 'Santri dan ustadz', buka: true },
   { slug: 'nafas', nama: 'NAFAS', untuk: 'Siswa IPA kelas VIII', buka: true },
+  { u: '/kamus/', nama: 'Kamus Tashrif', untuk: 'Santri, guru, dan siapa pun yang belajar shorof', buka: true },
+  { u: '/peta/', nama: 'Peta Sirah layar penuh', untuk: 'Guru Sirah, untuk proyektor kelas', buka: true },
   { slug: 'sistem', nama: 'SIAKAD Urwah Bin Zubair', untuk: 'Pimpinan, guru, wali kelas, dan musyrif', ke: '#siakad' },
   { slug: 'sistem', nama: 'Rapor Digital SMP dan SMA', untuk: 'Guru dan wali kelas', ke: '#rapor' },
   { slug: 'sistem', nama: 'Dasbor Tugas Guru–Musyrif', untuk: 'Guru dan musyrif asrama', ke: '#dasbor' },
@@ -167,4 +187,4 @@ const tentang = {
 };
 const tentangSiap = [...tentang.pendidikan, tentang.mengajar, ...tentang.pelatihan].every(b => Object.values(b).every(v => v.trim()));
 
-module.exports = { SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar, tentang, tentangSiap };
+module.exports = { kisahPenuh, SITUS, EMAIL, EXEC, angka, kisah, kitab, karya, halaman, id, ar, tentang, tentangSiap };
