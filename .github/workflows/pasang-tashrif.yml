@@ -1,0 +1,26 @@
+name: Pasang Kitab at-Tashrif
+on:
+  push:
+    paths: ['.github/workflows/pasang-tashrif.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil paket dan pasang di folder tashrif-digital
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" situs && cd situs
+          curl -fsSL --retry 3 "https://drive.google.com/uc?export=download&id=16ghvzEguJ9XaiSIr4-xruSwpJLE9oFsl" -o ../t.zip
+          echo "c8119bd4d33aa313cadc3fe21a2ad8177086a532b6dc162ef7f0e698082710ca  ../t.zip" | sha256sum -c
+          rm -rf tashrif-digital
+          unzip -q ../t.zip
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+          git add -A tashrif-digital
+          git commit -q -m "Kitab at-Tashrif: aplikasi versi web, bisa dibuka tanpa internet, dan setoran suara" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01GTC5HzDmCQaGKy9YhpyMji"
+          git push -q origin HEAD:main
+          git log --oneline -3
