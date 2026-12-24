@@ -22,7 +22,9 @@ module.exports = function ({ KM, H, tulis, kepala, bilah, kaki, esc, lafal, VER,
   /* ---------- berkas data untuk peramban ---------- */
   tulis('aset/kamus/huruf.js', 'window.KH=' + JSON.stringify({ G: KM.G, B: KM.B }) + ';\n');
   tulis('aset/kamus/suku.js', 'window.KS=' + JSON.stringify(KM.suku) + ';\n');
-  const KI = { d: P.map(d => ({ i: d.id, k: d.k, n: d.n, r: d.akar, z: d.wz.join(' '), a: d.bab ? 'pola ' + d.contohUtama.join(' ') : d.artiR, m: d.m, b: d.mb, h: d.hlm || '', t: [1, 2, 3, 4, 5, 6, 7, 8].map(p => [p, d.s.filter(c => c[0] === p).map(c => c[5]).join(',')]), c: d.contoh.map(x => [x[0], x[1], x[2], rapiArti(x[3]), x[4]]) })) };
+  /* bentuk yang tulisannya sama dengan bentuk sebelumnya di tabel yang sama tetapi wazannya lain, misalnya يَدْعُونَ untuk هُمْ dan untuk هُنَّ */
+  const kembar = d => { const ada = {}, o = []; d.s.forEach((c, m) => { const k = c[0] + A.N(c[2]), w = c[3] + c[4]; if (ada[k] == null) ada[k] = w; else if (ada[k] !== w) o.push(m); }); return o.length ? { v: o } : {}; };
+  const KI = { d: P.map(d => ({ ...kembar(d), i: d.id, k: d.k, n: d.n, r: d.akar, z: d.wz.join(' '), a: d.bab ? 'pola ' + d.contohUtama.join(' ') : d.artiR, m: d.m, b: d.mb, h: d.hlm || '', t: [1, 2, 3, 4, 5, 6, 7, 8].map(p => [p, d.s.filter(c => c[0] === p).map(c => c[5]).join(',')]), c: d.contoh.map(x => [x[0], x[1], x[2], rapiArti(x[3]), x[4]]) })) };
   tulis('aset/kamus/indeks.js', 'window.KI=' + JSON.stringify(KI) + ';\n');
   P.forEach(d => {
     const al = [], cari = t => { if (!t) return -1; let i = al.indexOf(t); if (i < 0) i = al.push(t) - 1; return i; };

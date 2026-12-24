@@ -223,11 +223,11 @@
     KI.d.forEach(function (d, di) {
       var m = 0; d.t.forEach(function (b) {
         var p = b[0], a = b[1].split(','), n = a.length; a.forEach(function (t, i) {
-          var w = isi(t, d.r), k = kerangka(w), kt = kerangka(t), o = { d: di, m: m++, p: p, i: i, n: n, w: p === 5 ? LA + w : w, k: k, t: t, kt: kt, bc: bolehContoh(d.z, p, i, n) };
+          var w = isi(t, d.r), k = kerangka(w), kt = kerangka(t), o = { d: di, m: m, v: d.v && d.v.indexOf(m) >= 0 ? 1 : 0, p: p, i: i, n: n, w: p === 5 ? LA + w : w, k: k, t: t, kt: kt, bc: bolehContoh(d.z, p, i, n) };
           if (/ًا$/.test(N(w))) o.k2 = k.slice(0, -1); /* alif tanwin boleh tidak diketik */
           if (/ًا$/.test(N(t))) o.kt2 = kt.slice(0, -1);
           var g = /([34])([نت])/.exec(kt); if (g) o.kt3 = [kt.replace(g[0], g[1]), +g[1], g[2]]; /* huruf akhir nun atau ta' yang diidghamkan: sakanna, tsabattu */
-          SEL.push(o);
+          SEL.push(o); m++;
         });
       });
     });
@@ -258,9 +258,9 @@
   }
   /* kalau hamzahnya ditulis, dahulukan kata yang hamzahnya sama: sa-ala bukan saala */
   function hurufSama(q, w) { var a = N(q).replace(/[^\u0621-\u064a]/g, ''), b = N(lepaskan(w)).replace(/[^\u0621-\u064a]/g, ''); return !/[أإؤئء]/.test(a) || a === b || a === b.replace(/ا$/, ''); }
-  /* bentuk yang tulisannya persis sama pada fi'il yang sama dijadikan satu, dengan beberapa dhamir */
+  /* bentuk yang tulisannya persis sama pada fi'il yang sama dijadikan satu, dengan beberapa dhamir, selama wazannya juga sama */
   function kelompokkan(o, q) {
-    var g = [], pt = {}; o.forEach(function (x) { var k = [x.d, x.c, x.lihat, x.s.p, N(x.w)].join(); if (pt[k] != null) { g[pt[k]].dh.push(x.m); return; } pt[k] = g.length; x.dh = [x.m]; g.push(x); });
+    var g = [], pt = {}; o.forEach(function (x) { var k = [x.d, x.c, x.lihat, x.s.p, x.s.v || 0, N(x.w)].join(); if (pt[k] != null) { g[pt[k]].dh.push(x.m); return; } pt[k] = g.length; x.dh = [x.m]; g.push(x); });
     g.forEach(function (x) { x.hr = harakatCocok(q, x.w); x.nilai = (x.hr ? 0 : 100) + (hurufSama(q, x.w) ? 0 : 40) + (x.c === -1 ? 0 : 20) + (KI.d[x.d].k === 7 && x.c === -1 ? 30 : 0) + URUT[x.s.p]; });
     return g.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return a[0].nilai - b[0].nilai || a[1] - b[1]; }).map(function (x) { return x[0]; });
   }

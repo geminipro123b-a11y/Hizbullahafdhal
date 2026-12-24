@@ -2,8 +2,8 @@
    Halaman selalu diambil dari internet lebih dulu, jadi pembaruan langsung terlihat.
    Simpanan di perangkat hanya dipakai bila sambungan putus atau sangat lambat.
    Berkas ini disusun oleh sumber/bangun.js. */
-var VERSI = "67af7217", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
-var DAFTAR = ["/","/kata/","/peta/","/nafas/","/luring/","/aset/gaya.css?v=67af7217","/aset/situs.js?v=67af7217","/aset/data.js?v=67af7217","/aset/data-peta.js?v=67af7217","/aset/harian.js?v=67af7217","/aset/pengaturan.js","/aset/ikon.svg","/aset/font/alegreya-latin-500-normal.woff2","/aset/font/alegreya-latin-700-normal.woff2","/aset/font/alegreya-sans-latin-400-normal.woff2","/aset/font/alegreya-sans-latin-500-normal.woff2","/aset/font/alegreya-sans-latin-700-normal.woff2","/aset/font/amiri-arabic-400-normal.woff2"];
+var VERSI = "0d4809bc", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
+var DAFTAR = ["/","/kata/","/peta/","/nafas/","/luring/","/aset/gaya.css?v=0d4809bc","/aset/situs.js?v=0d4809bc","/aset/data.js?v=0d4809bc","/aset/data-peta.js?v=0d4809bc","/aset/harian.js?v=0d4809bc","/aset/pengaturan.js","/aset/ikon.svg","/aset/font/alegreya-latin-500-normal.woff2","/aset/font/alegreya-latin-700-normal.woff2","/aset/font/alegreya-sans-latin-400-normal.woff2","/aset/font/alegreya-sans-latin-500-normal.woff2","/aset/font/alegreya-sans-latin-700-normal.woff2","/aset/font/amiri-arabic-400-normal.woff2"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(INTI).then(function (c) { return c.addAll(DAFTAR); }).then(function () { return self.skipWaiting(); }));
