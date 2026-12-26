@@ -1342,7 +1342,7 @@ const SUFIKS_KELAS = KELAS_APP === 8 ? '' : '_k' + KELAS_APP;
 const API_PER_KELAS = ['ambilData', 'ambilDataAman', 'ubahBagian', 'simpanBaris', 'simpanCatatan', 'tambahSantri', 'hapusSantri', 'imporData'];
 
 /* Batas menunggu jawaban server (detik). Tanpa batas, satu sambungan yang macet menahan semua kiriman berikutnya. */
-const BATAS_TUNGGU = { biasa: 60, tutupSemester: 300, imporData: 180, buatBackup: 180 };
+const BATAS_TUNGGU = { biasa: 60, tutupSemester: 300, imporData: 180, buatBackup: 180, dengarSuara: 150, hapusRekaman: 150 };
 
 /** Panggil fungsi server Apps Script sebagai Promise. */
 function api(fn, ...args) {
@@ -1380,6 +1380,7 @@ function pesanError(err) {
   const s = teksError(err);
   const i = s.indexOf(' | ');
   if (i >= 0) return T(esc(s.slice(0, i)), esc(s.slice(i + 3)));
+  if (/Fungsi tidak dikenal/.test(s)) return T('الْخَادِمُ قَدِيمٌ', 'Server belum memakai versi terbaru. Buka Apps Script, lalu Terapkan, Kelola deployment, Versi baru.');
   return T('حَدَثَ خَطَأٌ', esc(s || 'Terjadi kesalahan'));
 }
 
@@ -6097,6 +6098,25 @@ function terapkanJilid() {
 .kk-btn.merah{background:var(--danger)}
 .kk-btn.hijau{background:var(--success)}
 .kk-btn:disabled{opacity:.5;cursor:default}
+.kk-rek{display:grid;grid-template-columns:auto auto minmax(190px,1fr) auto auto;gap:6px 12px;align-items:center;direction:ltr;text-align:left;background:var(--card-bg);border:1px solid rgba(201,160,90,.45);border-radius:14px;padding:9px 14px;margin:8px 0}
+.kk-rek.on{border-color:var(--emerald);box-shadow:0 0 0 2px rgba(31,107,69,.15)}
+.kk-rek input[type=checkbox]{width:20px;height:20px;accent-color:var(--emerald)}
+.kk-rek .kk-putar{width:46px;height:46px;border-radius:50%;padding:0;font-size:1.05rem}
+.kk-rek .kk-oleh{min-width:0;line-height:1.5}
+.kk-rek .kk-oleh small{opacity:.8}
+.kk-rek .kk-angka{text-align:center;min-width:84px;line-height:1.3}
+.kk-rek .kk-angka b{font-size:1.25rem}
+.kk-rek .kk-aksi{display:flex;gap:6px}
+.kk-rek .kk-geser{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.kk-rek .kk-geser input{flex:1;accent-color:var(--emerald)}
+.kk-keliru{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:.92rem;line-height:1.5}
+.kk-keliru .kk-btn{min-height:32px;padding:0 10px;flex:none}
+.kk-keliru bdi{font-family:'Amiri',serif;font-size:1.2rem}
+.kk-salah{background:#FBD9D1;border-radius:5px;color:inherit}
+.kk-kurang{background:#FBE3B0;border-radius:5px;color:inherit}
+body.dark-mode .kk-salah{background:#7A2E22;color:#fff}
+body.dark-mode .kk-kurang{background:#6B5118;color:#fff}
+@media (max-width:700px){.kk-rek{grid-template-columns:22px 46px 1fr}.kk-rek .kk-oleh{grid-column:3}.kk-rek .kk-angka{grid-column:1/3;text-align:left}.kk-rek .kk-aksi{justify-content:flex-end}}
 .kk-layar{position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:14px;overflow:auto;direction:rtl}
 .kk-layar.show{display:flex}
 .kk-panel{background:var(--card-bg);color:var(--text-main);border-radius:20px;border:2px solid var(--gold);padding:18px;width:min(760px,100%);box-shadow:var(--shadow);margin:auto 0}
@@ -6665,7 +6685,7 @@ window.fiturModeUstadz = function (aktif) {
   if (b) b.style.display = aktif ? '' : 'none';
   if (aktif) muatXLSX(); /* disiapkan lebih dulu supaya tombol Excel langsung jalan */
   if (!aktif) {
-    kkDasbor = null; kkHentikanSuara(); kkSuara.daftar = null; kkSuara.audio = {}; kkSuara.putus = {}; kkSuara.buka = '';
+    kkDasbor = null; kkHentikanSuara(); kkSuara.daftar = null; kkSuara.audio = {}; kkSuara.putus = {}; kkSuara.buka = ''; kkSuara.pilih.clear();
     const pg = document.getElementById('page-dasbor');
     if (pg && pg.classList.contains('active')) showPage('page-home', document.querySelector('.bottom-nav .nav-item'));
   }
@@ -6749,7 +6769,7 @@ function kkRenderDasbor() {
         <button class="kk-btn putih" onclick="kkMuatDasbor()">🔄 ${TL('تَحْدِيثٌ', 'Muat ulang')}</button>
         <button class="kk-btn hijau" onclick="kkUnduhExcel()">⬇️ ${TL('إِكْسِل', 'Unduh Excel')}</button>
       </div></div>
-    <div class="sub-tabs">${tab('rekap', '📊 الْخُلَاصَةُ', 'Rekap santri')}${tab('ujian', '📝 الِاخْتِبَارَاتُ', 'Ujian')}${tab('suara', '🎙️ التَّسْمِيعُ بِالصَّوْتِ', 'Setoran suara')}${tab('tugas', '🔓 الْوَاجِبَاتُ', 'Tugas & buka dars')}${tab('rapor', '🏅 النَّتَائِجُ', 'Rapor & pengaturan')}${tab('kode', '🔑 الرُّمُوزُ', 'Kartu kode santri')}${tab('cetak', '🖨️ أَوْرَاقُ الْعَمَلِ', 'Lembar kerja')}</div>`;
+    <div class="sub-tabs">${tab('rekap', '📊 الْخُلَاصَةُ', 'Rekap santri')}${tab('ujian', '📝 الِاخْتِبَارَاتُ', 'Ujian')}${tab('suara', '🎙️ التَّسْمِيعُ بِالصَّوْتِ', 'Setoran suara')}${tab('rekaman', '🎧 التَّسْجِيلَاتُ', 'Rekaman')}${tab('tugas', '🔓 الْوَاجِبَاتُ', 'Tugas & buka dars')}${tab('rapor', '🏅 النَّتَائِجُ', 'Rapor & pengaturan')}${tab('kode', '🔑 الرُّمُوزُ', 'Kartu kode santri')}${tab('cetak', '🖨️ أَوْرَاقُ الْعَمَلِ', 'Lembar kerja')}</div>`;
   if (!D.santri.length) {
     html += `<div class="kk-info">${kkId('Belum ada santri. Tambahkan nama & kelompok (rombel) di menu ✅ Setoran, atau impor dari Excel.')}</div>`;
   }
@@ -6759,6 +6779,7 @@ function kkRenderDasbor() {
   else if (kkTabDasbor === 'rapor') html += kkHtmlRapor();
   else if (kkTabDasbor === 'kode') html += kkHtmlKode();
   else if (kkTabDasbor === 'suara') html += kkHtmlSuara();
+  else if (kkTabDasbor === 'rekaman') html += kkHtmlRekaman();
   else html += kkHtmlCetak();
   B.innerHTML = html;
 }
@@ -6936,7 +6957,7 @@ async function kkUnduhExcel() {
 /* ---------- 6b. RAPOR SHOROF, PENGATURAN & KARTU KODE ---------- */
 function kkPengaturan() {
   return (kkDasbor && kkDasbor.pengaturan) || (setoran && setoran.pengaturan) || (kkProg && kkProg.pengaturan) ||
-    { bobotSetoran: 40, bobotLatihan: 20, bobotUjian: 40, semester: 0, nilaiDari: 1, nilaiSampai: Math.min(10, lessonsData.length), ambangLulus: 70, ambangSuara: 70 };
+    { bobotSetoran: 40, bobotLatihan: 20, bobotUjian: 40, semester: 0, nilaiDari: 1, nilaiSampai: Math.min(10, lessonsData.length), ambangLulus: 70, ambangSuara: 70, harakatSuara: 1 };
 }
 /** "semester 2, dars 22–39" */
 function kkKetDars(P) { return (P.semester ? 'semester ' + P.semester + ', ' : '') + 'dars ' + (Array.isArray(P.dars) && P.dars.length ? ringkasNomor(P.dars) : P.nilaiDari + '–' + P.nilaiSampai); }
@@ -6978,6 +6999,7 @@ function kkHtmlRapor() {
         <label>${kkId('sampai dars')} ${inp('kkNilaiSampai', P.nilaiSampai, 1, n)}</label></span>
         <label>${kkId('Syarat lulus latihan %')} ${inp('kkAmbang', P.ambangLulus, 0, 100)}</label>
         <label title="Bagian yang nilainya di bawah angka ini tidak dicentang dan masuk daftar Perlu didengar">${kkId('Setoran suara lulus sendiri mulai nilai')} ${inp('kkAmbangSuara', P.ambangSuara || 70, 40, 100)}</label>
+        <label title="Ya: nilai = huruf × harakat. Tidak: harakat yang keliru tetap dicatat dan diperingatkan, tetapi tidak mengurangi nilai.">${kkId('Harakat ikut menentukan nilai')} <select id="kkHarakatSuara" class="input-text"><option value="1" ${P.harakatSuara === 0 ? '' : 'selected'}>Ya</option><option value="0" ${P.harakatSuara === 0 ? 'selected' : ''}>Tidak</option></select></label>
         <button class="kk-btn hijau" onclick="kkSimpanPengaturan()">💾 ${TL('حِفْظٌ', 'Simpan')}</button>
       </div>
       <p style="font-size:.85rem">${kkId(`Rapor = (setoran × ${P.bobotSetoran} + latihan × ${P.bobotLatihan} + ujian × ${P.bobotUjian}) ÷ jumlah bobot. Setoran dihitung dari ${kkKetDars(P)}. Bila rombel belum punya ujian, bobot ujian tidak dihitung. Santri yang tidak ikut ujian mendapat 0 untuk ujian itu.`)}</p>
@@ -7049,7 +7071,7 @@ async function kkTutupSemester() {
 async function kkSimpanPengaturan() {
   const v = id => Number(document.getElementById(id).value);
   const nilai = { bobotSetoran: v('kkBobotS'), bobotLatihan: v('kkBobotL'), bobotUjian: v('kkBobotU'),
-    semester: v('kkSemester'), nilaiDari: v('kkNilaiDari'), nilaiSampai: v('kkNilaiSampai'), ambangLulus: v('kkAmbang'), ambangSuara: v('kkAmbangSuara') };
+    semester: v('kkSemester'), nilaiDari: v('kkNilaiDari'), nilaiSampai: v('kkNilaiSampai'), ambangLulus: v('kkAmbang'), ambangSuara: v('kkAmbangSuara'), harakatSuara: v('kkHarakatSuara') };
   try {
     const p = await api('simpanPengaturan', ustadzPin, KELAS_APP, nilai);
     kkDasbor.pengaturan = p; setoran.pengaturan = p; initSetoranSelect(); renderSetoranTable();
@@ -7072,19 +7094,25 @@ async function kkGantiPin() {
 }
 
 /* ---------- 6c. SETORAN SUARA: DENGARKAN & PUTUSKAN ----------
-   Santri menyetor di halaman setoran/ (laptop). Di sini ustadz mendengar rekamannya, melihat kata yang kurang jelas,
-   lalu meluluskan atau membatalkan tiap bagian. Rekaman diambil dari Google Drive hanya saat diputar. */
-const kkSuara = { daftar: null, memuat: false, saring: 'dengar', buka: '', audio: {}, main: null, putus: {} };
+   Santri menyetor di halaman setoran/ (laptop), yang memeriksa huruf dan harakatnya. Di sini ustadz melihat kesalahannya, mendengar rekamannya,
+   lalu meluluskan atau membatalkan tiap bagian. Rekaman diambil dari Google Drive hanya saat diputar, dan bisa dihapus dari menu Rekaman. */
+const kkSuara = { daftar: null, jumlah: 0, sampai: 0, memuat: false, saring: 'dengar', buka: '', audio: {}, main: null, putus: {}, cari: '', dars: '', waktu: '', isi: '', pilih: new Set(), batas: 60, hapus: '' };
 const KK_BAGIAN = ['Ushul', "Madhi ma'ruf", "Mudhari' ma'ruf", "Mashdar, fa'il, maf'ul", 'Amar', 'Nahi', 'Zaman, makan, alat', 'Madhi majhul', "Mudhari' majhul"];
 const KK_STATUS_SUARA = { dengar: ['Perlu didengar', '#FBEFD2', '#8A5A00'], otomatis: ['Lulus otomatis', '#E3F1E8', '#1F6B45'], diperiksa: ['Sudah didengar', '#E3F1E8', '#1F6B45'], batal: ['Dibatalkan', '#EEE8DC', '#6B5A44'] };
+const kkTabSuara = () => kkTabDasbor === 'suara' || kkTabDasbor === 'rekaman';
 
-async function kkMuatSuara(paksa) {
-  if (kkSuara.memuat || (kkSuara.daftar && !paksa)) return;
+/** Muat daftar terbaru; lanjut = true: tambahkan setoran yang lebih lama. */
+async function kkMuatSuara(paksa, lanjut) {
+  if (kkSuara.memuat || (kkSuara.daftar && !paksa && !lanjut)) return;
   kkSuara.memuat = true;
-  try { kkSuara.daftar = await api('daftarSuara', ustadzPin, KELAS_APP); }
-  catch (err) { toast('⚠️ ' + pesanError(err), true, 6000); kkSuara.daftar = kkSuara.daftar || []; }
+  try {
+    const h = await api('daftarSuara', ustadzPin, KELAS_APP, lanjut ? kkSuara.sampai : 0), d = Array.isArray(h) ? { daftar: h, jumlah: h.length, sampai: h.length } : h;
+    const ada = new Set(lanjut ? kkSuara.daftar.map(x => x.id) : []);
+    kkSuara.daftar = lanjut ? kkSuara.daftar.concat(d.daftar.filter(x => !ada.has(x.id))) : d.daftar;
+    kkSuara.jumlah = d.jumlah; kkSuara.sampai = d.sampai; if (!lanjut) kkSuara.pilih.clear();
+  } catch (err) { toast('⚠️ ' + pesanError(err), true, 6000); kkSuara.daftar = kkSuara.daftar || []; }
   kkSuara.memuat = false;
-  if (kkTabDasbor === 'suara') kkRenderDasbor();
+  if (kkTabSuara()) kkRenderDasbor();
 }
 
 /** Dari papan setoran: buka rekaman terbaru santri ini pada dars ini. */
@@ -7094,45 +7122,66 @@ async function kkBukaSuara(sid, did) {
   await kkMuatSuara(true);
   const x = (kkSuara.daftar || []).find(y => y.santriId === sid && y.dars === did);
   if (!x) { toast(T('⚠️', 'Rekaman untuk dars ini tidak ditemukan.'), true); return; }
-  kkSuara.buka = x.id; kkRombelDasbor = x.rombel; if (kkDasbor) kkRenderDasbor();
-  const el = document.getElementById('kkSr_' + x.id); if (el) el.scrollIntoView({ block: 'center' });
+  kkRincianSuara(x.id);
+}
+function kkRincianSuara(id) {
+  const x = kkSuara.daftar.find(y => y.id === id); if (!x) return;
+  kkHentikanSuara(); kkTabDasbor = 'suara'; kkSuara.saring = 'semua'; kkSuara.buka = id; kkRombelDasbor = x.rombel; if (kkDasbor) kkRenderDasbor();
+  const el = document.getElementById('kkSr_' + id); if (el) el.scrollIntoView({ block: 'center' });
+}
+
+const kkTerbaru = (a, b) => a.waktu < b.waktu ? 1 : a.waktu > b.waktu ? -1 : 0; /* setoran yang sempat tertahan tanpa internet tetap di urutan waktunya */
+const kkMenit = d => Math.floor(d / 60) + ':' + String(Math.floor(d % 60)).padStart(2, '0');
+const kkNoDars = x => lessonsData.findIndex(L => L.id === x.dars);
+const kkWazan = x => esc(((lessonsData[kkNoDars(x)] || {}).title || '').replace(/^.*\(|\).*$/g, ''));
+/* kesalahan dari laptop: [kata, terbaca, jenis, seharusnya, terdengar, letak huruf, detik mulai, detik selesai, nomor kata]. Panjang-pendek hanya diperingatkan. */
+const kkRingan = e => e[2] === 'panjang' || e[2] === 'pendek';
+const kkJumlahKeliru = x => x.rinci.reduce((s, r) => s + new Set((r.e || []).filter(e => !kkRingan(e)).map(e => e[8] + e[0])).size, 0);
+const kkNilaiSuara = x => { const a = x.rinci.filter(r => r.m !== 0).map(r => r.s); return a.length ? Math.round(a.reduce((p, q) => p + q, 0) / a.length) : null; };
+function kkJelasSalah(e) {
+  const V = { a: 'fathah', i: 'kasrah', u: 'dhammah', 'ā': 'fathah panjang', 'ī': 'kasrah panjang', 'ū': 'dhammah panjang' }, N = { a: 'fathatain', i: 'kasratain', u: 'dhammatain' };
+  const kata = e[0], tanda = (kata.slice(e[5] + 1).match(/^[\u064B-\u0652\u0670]*/) || [''])[0], tanwin = /[\u064B-\u064D]/.test(tanda), nama = v => tanwin && N[v] || V[v] || v, ar = t => `<bdi lang="ar">${esc(t)}</bdi>`, H = 'huruf ' + ar(kata[e[5]] || '');
+  return e[2] === 'huruf' ? `${H} terdengar seperti ${ar(e[4])}` : e[2] === 'vokal' ? `${H} seharusnya ${nama(e[3])}, terdengar ${nama(e[4])}` : e[2] === 'sukun' ? `${H} seharusnya sukun, terdengar ${nama(e[4])}`
+    : e[2] === 'hilang' ? `${H} seharusnya ${nama(e[3])}, terdengar sukun` : e[2] === 'panjang' ? `${H} terdengar panjang, seharusnya pendek` : `${H} kurang panjang`;
 }
 
 function kkHtmlSuara() {
   if (!kkSuara.daftar) { kkMuatSuara(); return `<p class="loading">${T('جَارٍ التَّحْمِيلُ...', 'Memuat setoran suara...')}</p>`; }
-  const semua = kkSuara.daftar.filter(x => !kkRombelDasbor || x.rombel === kkRombelDasbor), perlu = semua.filter(x => x.status === 'dengar');
+  const semua = kkSuara.daftar.filter(x => !kkRombelDasbor || x.rombel === kkRombelDasbor).sort(kkTerbaru), perlu = semua.filter(x => x.status === 'dengar');
   const daftar = kkSuara.saring === 'dengar' ? perlu : semua;
   const pil = (k, t) => `<button class="kelas-chip ${kkSuara.saring === k ? 'on' : ''}" onclick="kkSuara.saring='${k}';kkRenderDasbor()">${t}</button>`;
   const tautan = window.API_URL ? `<a class="kk-btn hijau" style="text-decoration:none" href="../setoran/">🎙️ Buka halaman setoran suara</a>` : '';
   return `<div class="kk-baris" style="justify-content:space-between"><div class="kk-baris" style="margin:0">${pil('dengar', 'Perlu didengar <small>' + perlu.length + '</small>')}${pil('semua', 'Semua <small>' + semua.length + '</small>')}</div>
       <div class="kk-baris" style="margin:0"><button class="kk-btn putih" onclick="kkMuatSuara(true)">🔄 ${TL('تَحْدِيثٌ', 'Muat ulang')}</button>${tautan}</div></div>
-    <div class="kk-info">${kkId('Laptop mencocokkan huruf dan urutan kata, tetapi tidak bisa menilai harakat. Dengarkan rekaman yang perlu, lalu tekan nama bagian untuk mengubah lulus atau ulang.')}</div>
+    <div class="kk-info">${kkId('Laptop memeriksa huruf dan harakat, tetapi kadang keliru. <mark class="kk-salah">Merah</mark> = menurut laptop salah baca, <mark class="kk-kurang">kuning</mark> = kurang jelas. Dengarkan bila perlu, lalu tekan Lulus atau Ulangi. Keputusan ustadz yang dipakai.')}</div>
     ${daftar.length ? daftar.slice(0, 80).map(kkHtmlSatuSuara).join('') : `<p>${kkSuara.saring === 'dengar' ? kkId('Tidak ada rekaman yang menunggu didengar.') : kkId('Belum ada setoran suara.')}</p>`}
-    ${daftar.length > 80 ? `<p>${kkId('Menampilkan 80 terbaru dari ' + daftar.length + '. Pilih rombel untuk mempersempit.')}</p>` : ''}`;
+    ${daftar.length > 80 ? `<p>${kkId('Menampilkan 80 terbaru dari ' + daftar.length + '. Pilih rombel untuk mempersempit.')}</p>` : ''}${kkTombolLama()}`;
 }
+const kkTombolLama = () => kkSuara.sampai < kkSuara.jumlah ? `<div class="kk-baris"><button class="kk-btn putih" onclick="kkMuatSuara(false,true)">⬇️ ${kkId('Muat setoran yang lebih lama (' + (kkSuara.jumlah - kkSuara.sampai) + ')')}</button></div>` : '';
 
 function kkHtmlSatuSuara(x) {
-  const st = KK_STATUS_SUARA[x.status] || KK_STATUS_SUARA.dengar, i = lessonsData.findIndex(L => L.id === x.dars), buka = kkSuara.buka === x.id;
+  const st = KK_STATUS_SUARA[x.status] || KK_STATUS_SUARA.dengar, i = kkNoDars(x), buka = kkSuara.buka === x.id, id = esc(x.id), nK = kkJumlahKeliru(x);
   const p = kkSuara.putus[x.id] || {}, lulus = r => r.p in p ? p[r.p] : !!r.l, n = x.rinci.filter(lulus).length, ubah = Object.keys(p).length;
-  const menit = Math.floor(x.detik / 60) + ':' + String(x.detik % 60).padStart(2, '0');
-  let h = `<div class="kk-ujian" id="kkSr_${esc(x.id)}" dir="ltr" style="display:block;text-align:left"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-      <div><b><bdi>${esc(x.nama)}</bdi></b> <small>${esc(x.rombel)}</small> <span class="kk-chip" style="background:${st[1]};color:${st[2]}">${st[0]}</span><br>
-        <small>${esc(x.waktu)} • dars ${i + 1} <bdi style="font-family:'Amiri',serif;font-size:1.15rem">${esc(((lessonsData[i] || {}).title || '').replace(/^.*\(|\).*$/g, ''))}</bdi> • ${n} dari ${x.rinci.length} bagian lulus • ${menit}</small></div>
-      <button class="kk-btn ${buka ? 'putih' : 'hijau'}" onclick="kkBukaSatuSuara('${esc(x.id)}')">${buka ? 'Tutup' : '🎧 Dengarkan'}</button></div>`;
+  let h = `<div class="kk-ujian" id="kkSr_${id}" dir="ltr" style="display:block;text-align:left"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+      <div><b><bdi>${esc(x.nama)}</bdi></b> <small>${esc(x.rombel)}</small> <span class="kk-chip" style="background:${st[1]};color:${st[2]}">${st[0]}</span>${nK ? ` <span class="kk-chip" style="background:#FBD9D1;color:#8E2A17">${nK} keliru</span>` : ''}<br>
+        <small>${esc(x.waktu)} • dars ${i + 1} <bdi style="font-family:'Amiri',serif;font-size:1.15rem">${kkWazan(x)}</bdi> • ${n} dari ${x.rinci.length} bagian lulus • ${kkMenit(x.detik)}</small></div>
+      <button class="kk-btn ${buka ? 'putih' : 'hijau'}" onclick="kkBukaSatuSuara('${id}')">${buka ? 'Tutup' : '🎧 Dengarkan'}</button></div>`;
   if (buka) {
-    const main = kkSuara.main && kkSuara.main.id === x.id ? kkSuara.main.p : null;
-    h += `<div class="kk-baris" style="margin-top:10px"><button class="kk-btn" onclick="kkPutar('${esc(x.id)}',0)" ${x.rekaman ? '' : 'disabled'}>${main === 0 ? '⏹ Berhenti' : '▶ Putar semua'}</button>
-        ${x.rekaman ? '' : `<span>${kkId('Rekaman belum terkirim dari laptop setoran.')}</span>`}</div>
+    const main = kkSuara.main && kkSuara.main.id === x.id ? kkSuara.main.k : null, mati = x.rekaman ? '' : 'disabled';
+    h += `<div class="kk-baris" style="margin-top:10px"><button class="kk-btn" onclick="kkPutar('${id}','0')" ${mati}>${main === '0' ? '⏹ Berhenti' : '▶ Putar semua'}</button>
+        ${x.rekaman ? `<button class="kk-btn putih" onclick="kkHapusRekaman(['${id}'])">🗑️ Hapus rekaman</button>` : `<span>${kkId(x.dihapus ? 'Rekaman sudah dihapus ' + esc(x.dihapus) + '. Nilai dan catatannya tetap ada.' : 'Rekaman belum terkirim dari laptop setoran.')}</span>`}</div>
       <div class="kk-scroll"><table class="kk-tbl" style="margin-top:8px"><tbody>${x.rinci.map(r => {
-        const L = lessonsData[i], kata = L ? L.parts9[r.p - 1].words : [], ya = lulus(r);
-        return `<tr><td style="white-space:nowrap"><button class="kk-btn putih" onclick="kkPutar('${esc(x.id)}',${r.p})" ${x.rekaman ? '' : 'disabled'} title="Putar bagian ini">${main === r.p ? '⏹' : '▶'}</button></td>
-          <td class="kk-n" style="text-align:left"><b>${r.p}. ${esc(KK_BAGIAN[r.p - 1])}</b> <small>${r.m === 0 ? 'hanya rekaman' : 'nilai ' + r.s}</small>
-            <div dir="rtl" style="font-family:'Amiri',serif;font-size:1.15rem;line-height:1.9">${kata.map(w => (r.k || []).includes(w) ? `<mark style="background:#FBE3B0;border-radius:5px">${esc(w)}</mark>` : esc(w)).join(' ')}</div>
+        const L = lessonsData[i], kata = L ? L.parts9[r.p - 1].words : [], ya = lulus(r), E = r.e || [], merah = new Set(E.filter(e => !kkRingan(e)).map(e => e[8])), grup = new Map();
+        E.forEach((e, q) => { const k = e[8] + '|' + e[0]; if (!grup.has(k)) grup.set(k, { e, q, isi: [] }); grup.get(k).isi.push(e); });
+        return `<tr><td style="white-space:nowrap;vertical-align:top"><button class="kk-btn putih" onclick="kkPutar('${id}','${r.p}')" ${mati} title="Putar bagian ini">${main === String(r.p) ? '⏹' : '▶'}</button></td>
+          <td class="kk-n" style="text-align:left"><b>${r.p}. ${esc(KK_BAGIAN[r.p - 1])}</b> <small>${r.m === 0 ? 'hanya rekaman' : 'nilai ' + r.s + (r.hr === undefined ? '' : ` (huruf ${r.hf}, harakat ${r.hr})`)}</small>
+            <div dir="rtl" style="font-family:'Amiri',serif;font-size:1.15rem;line-height:1.9">${kata.map((w, q) => merah.has(q) ? `<mark class="kk-salah">${esc(w)}</mark>` : (r.k || []).includes(w) ? `<mark class="kk-kurang">${esc(w)}</mark>` : esc(w)).join(' ')}</div>
+            ${[...grup.values()].map(o => `<div class="kk-keliru"><button class="kk-btn putih" onclick="kkPutar('${id}','${r.p}e${o.q}')" ${mati} title="Dengarkan kata ini saja">${main === r.p + 'e' + o.q ? '⏹' : '▶'}</button><span><bdi lang="ar">${esc(o.e[0])}</bdi>${o.e[1] && o.e[1] !== o.e[0] ? ` terbaca <bdi lang="ar">${esc(o.e[1])}</bdi>` : ''} <small>– ${o.isi.map(kkJelasSalah).join('; ')}</small></span></div>`).join('')}
             ${!ya && r.t ? `<small dir="rtl">terdengar mesin: ${esc(r.t)}</small>` : ''}</td>
-          <td><button class="kk-btn ${ya ? 'hijau' : 'putih'}" style="min-width:104px" onclick="kkUbahSuara('${esc(x.id)}',${r.p},${ya ? 'false' : 'true'})">${ya ? '✅ Lulus' : '🔁 Ulangi'}</button></td></tr>`; }).join('')}</tbody></table></div>
-      <div class="kk-baris" style="margin-top:10px"><input class="input-text" id="kkSc_${esc(x.id)}" dir="auto" placeholder="Catatan untuk santri (boleh kosong)" value="${esc(x.catatan)}" maxlength="300" style="flex:1;min-width:220px">
-        <button class="kk-btn hijau" onclick="kkSimpanSuara('${esc(x.id)}')">💾 ${ubah ? 'Simpan perubahan' : 'Tandai sudah didengar'}</button>
-        ${x.status === 'batal' ? '' : `<button class="kk-btn putih" onclick="kkBatalSuara('${esc(x.id)}')">Batalkan setoran ini</button>`}</div>`;
+          <td style="vertical-align:top"><button class="kk-btn ${ya ? 'hijau' : 'putih'}" style="min-width:104px" onclick="kkUbahSuara('${id}',${r.p},${ya ? 'false' : 'true'})">${ya ? '✅ Lulus' : '🔁 Ulangi'}</button></td></tr>`; }).join('')}</tbody></table></div>
+      <div class="kk-baris" style="margin-top:10px"><input class="input-text" id="kkSc_${id}" dir="auto" placeholder="Catatan untuk santri (boleh kosong)" value="${esc(x.catatan)}" maxlength="300" style="flex:1;min-width:220px">
+        <button class="kk-btn hijau" onclick="kkSimpanSuara('${id}')">💾 ${ubah ? 'Simpan perubahan' : 'Tandai sudah didengar'}</button>
+        ${x.status === 'batal' ? '' : `<button class="kk-btn putih" onclick="kkBatalSuara('${id}')">Batalkan setoran ini</button>`}</div>`;
   }
   return h + '</div>';
 }
@@ -7142,31 +7191,54 @@ function kkUbahSuara(id, p, ya) { const x = kkSuara.daftar.find(y => y.id === id
 /** Catatan yang sedang diketik tidak hilang saat layar digambar ulang. */
 function kkSuaraCatat(id) { const e = document.getElementById('kkSc_' + id), x = (kkSuara.daftar || []).find(y => y.id === id); if (e && x) x.catatan = e.value; }
 
-function kkHentikanSuara() { const m = kkSuara.main; kkSuara.main = null; if (m && m.src) { m.src.onended = null; try { m.src.stop(); } catch (e) {} } }
+/* ---- pemutar ---- */
+function kkHentikanSuara() { const m = kkSuara.main; kkSuara.main = null; if (m) { clearInterval(m.jam); if (m.src) { m.src.onended = null; try { m.src.stop(); } catch (e) {} } } }
 
-/** Putar rekaman: p = 0 semua, 1–9 hanya bagian itu. */
-async function kkPutar(id, p) {
-  const sama = kkSuara.main && kkSuara.main.id === id && kkSuara.main.p === p;
+/** Bagian rekaman yang diputar. k: '0' semua, '1'–'9' bagian itu, '2e0' satu kata yang keliru pada bagian 2. Hasil [detik mulai, detik selesai]. */
+function kkRuasPutar(x, k, lama) {
+  const m = /^(\d)(?:e(\d+))?$/.exec(k), r = m && x.rinci.find(y => y.p === Number(m[1]));
+  if (!r) return [0, lama];
+  const e = m[2] !== undefined && (r.e || [])[Number(m[2])], a = e && e[7] > e[6] ? [e[6] - 0.25, e[7] + 0.3] : r.a && r.a[1] > r.a[0] ? [r.a[0] - 0.15, r.a[1] + 0.05] : [0, lama];
+  return [Math.max(0, Math.min(a[0], lama)), Math.min(lama, a[1])];
+}
+/** Rekaman laptop sering pelan: hitung penguat supaya bagian yang bersuara terdengar wajar. */
+function kkPenguat(buf) {
+  const x = buf.getChannelData(0), n = Math.max(1, Math.round(buf.sampleRate * 0.05)), a = [];
+  for (let i = 0; i + n <= x.length; i += n) { let s = 0; for (let j = i; j < i + n; j += 4) s += x[j] * x[j]; a.push(Math.sqrt(s / (n / 4))); }
+  a.sort((p, q) => p - q); const keras = a[Math.floor(a.length * 0.9)] || 0; return keras > 1e-5 ? Math.max(1, Math.min(30, 0.11 / keras)) : 1;
+}
+async function kkAmbilAudio(id) {
+  const C = kkSuara.ctx = kkSuara.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (C.state !== 'running') C.resume();
+  if (!kkSuara.audio[id]) {
+    toast(T('⏳', 'Mengambil rekaman...'), false, 20000);
+    const h = await api('dengarSuara', ustadzPin, KELAS_APP, id), b = Uint8Array.from(atob(h.data), c => c.charCodeAt(0));
+    const buf = await C.decodeAudioData(b.buffer), kunci = Object.keys(kkSuara.audio);
+    if (kunci.length >= 6) delete kkSuara.audio[kunci[0]];
+    kkSuara.audio[id] = { buf, kuat: kkPenguat(buf) }; toast('🎧', false, 600);
+  }
+  return kkSuara.audio[id];
+}
+/** Putar rekaman. mulai: detik awal (saat digeser). Menekan tombol yang sama sekali lagi = berhenti. */
+async function kkPutar(id, k, mulai) {
+  const sama = mulai === undefined && kkSuara.main && kkSuara.main.id === id && kkSuara.main.k === k;
   kkHentikanSuara(); kkSuaraCatat(id);
   if (sama) { kkRenderDasbor(); return; }
-  const x = kkSuara.daftar.find(y => y.id === id), r = p ? x.rinci.find(y => y.p === p) : null;
-  const m = kkSuara.main = { id, p };
-  kkRenderDasbor();
+  const x = kkSuara.daftar.find(y => y.id === id), m = kkSuara.main = { id, k, awal: mulai || 0, lama: 0 };
+  if (mulai === undefined) kkRenderDasbor();
   try {
-    const C = kkSuara.ctx = kkSuara.ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (C.state !== 'running') C.resume();
-    if (!kkSuara.audio[id]) {
-      toast(T('⏳', 'Mengambil rekaman...'), false, 20000);
-      const h = await api('dengarSuara', ustadzPin, KELAS_APP, id), b = Uint8Array.from(atob(h.data), c => c.charCodeAt(0));
-      const buf = await C.decodeAudioData(b.buffer), kunci = Object.keys(kkSuara.audio);
-      if (kunci.length >= 6) delete kkSuara.audio[kunci[0]];
-      kkSuara.audio[id] = buf; toast('🎧', false, 600);
-    }
-    if (kkSuara.main !== m) return;
-    const buf = kkSuara.audio[id], s = C.createBufferSource(); s.buffer = buf; s.connect(C.destination); m.src = s;
-    s.onended = () => { if (kkSuara.main === m) { kkSuara.main = null; kkSuaraCatat(id); if (kkTabDasbor === 'suara') kkRenderDasbor(); } };
-    if (r && r.a && r.a[1] > r.a[0]) { const a = Math.max(0, r.a[0] - 0.15); s.start(0, Math.min(a, buf.duration), r.a[1] - a + 0.2); } else s.start(0);
-  } catch (err) { if (kkSuara.main === m) kkSuara.main = null; toast('⚠️ ' + (err && err.name === 'EncodingError' ? kkId('Rekaman tidak bisa diputar di peramban ini.') : pesanError(err)), true, 6000); kkRenderDasbor(); }
+    const A = await kkAmbilAudio(id); if (kkSuara.main !== m) return;
+    const C = kkSuara.ctx, s = C.createBufferSource(), g = C.createGain(), d = C.createDynamicsCompressor(), [a, b] = kkRuasPutar(x, k, A.buf.duration);
+    s.buffer = A.buf; g.gain.value = A.kuat; s.connect(g); g.connect(d); d.connect(C.destination);
+    m.src = s; m.awal = mulai === undefined ? a : Math.min(Math.max(a, mulai), Math.max(a, b - 0.05)); m.lama = A.buf.duration; m.t0 = C.currentTime;
+    s.onended = () => { if (kkSuara.main === m) { kkHentikanSuara(); kkSuaraCatat(id); if (kkTabSuara()) kkRenderDasbor(); } };
+    s.start(0, m.awal, Math.max(0.05, b - m.awal));
+    m.jam = setInterval(kkTampilPosisi, 200); if (mulai === undefined && kkTabDasbor === 'rekaman') kkRenderDasbor(); else kkTampilPosisi();
+  } catch (err) { if (kkSuara.main === m) kkHentikanSuara(); toast('⚠️ ' + (err && err.name === 'EncodingError' ? kkId('Rekaman tidak bisa diputar di peramban ini.') : pesanError(err)), true, 6000); kkRenderDasbor(); }
+}
+const kkPosisi = m => m && m.t0 !== undefined ? Math.min(m.lama, m.awal + kkSuara.ctx.currentTime - m.t0) : 0;
+function kkTampilPosisi() {
+  const m = kkSuara.main, g = document.getElementById('kkGeser'), j = document.getElementById('kkJam'); if (!m || !g || !j) return;
+  const p = kkPosisi(m); if (!g.dataset.tahan) g.value = p; j.textContent = kkMenit(p) + ' / ' + kkMenit(m.lama);
 }
 
 function kkTerapkanSuara(h) {
@@ -7183,11 +7255,69 @@ async function kkSimpanSuara(id) {
 }
 async function kkBatalSuara(id) {
   const x = kkSuara.daftar.find(y => y.id === id);
-  const r = await bukaModal({ title: T('إِلْغَاءُ هَذَا التَّسْمِيعِ؟', 'Batalkan setoran suara ini?'), text: T(`<b>${esc(x.nama)}</b>`, 'Centang yang berasal dari setoran suara ini dihapus, misalnya karena salah memilih nama. Rekamannya tetap ada di Google Drive.'), okText: T('إِلْغَاءٌ', 'Batalkan setoran') });
+  const r = await bukaModal({ title: T('إِلْغَاءُ هَذَا التَّسْمِيعِ؟', 'Batalkan setoran suara ini?'), text: T(`<b>${esc(x.nama)}</b>`, 'Centang yang berasal dari setoran suara ini dihapus, misalnya karena salah memilih nama. Rekamannya tetap ada di menu Rekaman.'), okText: T('إِلْغَاءٌ', 'Batalkan setoran') });
   if (!r) return;
   kkHentikanSuara();
   try { kkTerapkanSuara(await api('batalSuara', ustadzPin, KELAS_APP, id)); toast(T('✅', 'Setoran suara dibatalkan.')); }
   catch (err) { tanganiErrorTulis(err); }
+}
+
+/* ---------- 6d. MENU REKAMAN: DENGAR & HAPUS TANPA MEMBUKA GOOGLE DRIVE ---------- */
+function kkRekamanTersaring() {
+  const S = kkSuara, q = S.cari.trim().toLowerCase(), kini = Date.now(), hari = x => (kini - new Date(x.waktu.replace(' ', 'T')).getTime()) / 86400000;
+  return (S.daftar || []).filter(x => x.rekaman && (!kkRombelDasbor || x.rombel === kkRombelDasbor) && (!q || x.nama.toLowerCase().includes(q)) && (!S.dars || x.dars === S.dars)
+    && (!S.waktu || (S.waktu[0] === '<' ? hari(x) > Number(S.waktu.slice(1)) : hari(x) <= Number(S.waktu)))
+    && (!S.isi || (S.isi === 'keliru' ? kkJumlahKeliru(x) > 0 : S.isi === x.status))).sort(kkTerbaru);
+}
+function kkHtmlRekaman() {
+  if (!kkSuara.daftar) { kkMuatSuara(); return `<p class="loading">${T('جَارٍ التَّحْمِيلُ...', 'Memuat rekaman...')}</p>`; }
+  const S = kkSuara, L = kkRekamanTersaring(), ada = new Set(L.map(x => x.id)); [...S.pilih].forEach(id => { if (!ada.has(id)) S.pilih.delete(id); });
+  const detik = L.reduce((s, x) => s + x.detik, 0), pilihan = (nama, isi) => `<select class="input-text" onchange="kkSaringRekaman('${nama}',this.value)" aria-label="${nama}">${isi.map(([v, t]) => `<option value="${v}" ${S[nama] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+  const dars = [...new Set(S.daftar.filter(x => x.rekaman).map(x => x.dars))].map(d => [d, kkNoDars({ dars: d })]).sort((a, b) => a[1] - b[1]);
+  return `<div class="kk-baris" dir="ltr"><input class="input-text" id="kkCariRekaman" placeholder="Cari nama santri" value="${esc(S.cari)}" oninput="kkSaringRekaman('cari',this.value)" style="min-width:190px;flex:1">
+      ${pilihan('dars', [['', 'Semua dars']].concat(dars.map(([d, n]) => [d, 'Dars ' + (n + 1) + ' ' + kkWazan({ dars: d })])))}
+      ${pilihan('waktu', [['', 'Semua waktu'], ['7', '7 hari terakhir'], ['30', '30 hari terakhir'], ['<14', 'Lebih lama dari 14 hari'], ['<30', 'Lebih lama dari 30 hari'], ['<90', 'Lebih lama dari 90 hari']])}
+      ${pilihan('isi', [['', 'Semua isi'], ['keliru', 'Ada yang keliru'], ['dengar', 'Perlu didengar'], ['otomatis', 'Lulus otomatis'], ['diperiksa', 'Sudah didengar']])}
+      <button class="kk-btn putih" onclick="kkMuatSuara(true)">🔄 ${TL('تَحْدِيثٌ', 'Muat ulang')}</button></div>
+    <div class="kk-baris" dir="ltr" style="justify-content:space-between;align-items:center"><span id="kkRingkasRekaman">${kkId(L.length + ' rekaman • ' + Math.round(detik / 60) + ' menit • sekitar ' + (detik * 3.2 / 1024 < 0.95 ? Math.max(0.1, detik * 3.2 / 1024).toFixed(1) : Math.round(detik * 3.2 / 1024)) + ' MB')}</span>
+      <span class="kk-baris" style="margin:0;align-items:center">${L.length ? `<label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="kkPilihSemua" ${S.pilih.size && S.pilih.size === L.length ? 'checked' : ''} onchange="kkPilihSemuaRekaman(this.checked)" style="width:20px;height:20px"> ${kkId('Pilih semua')}</label>` : ''}
+      <button class="kk-btn merah" id="kkHapusPilihan" ${S.pilih.size && !S.hapus ? '' : 'disabled'} onclick="kkHapusRekaman([...kkSuara.pilih])">🗑️ ${S.hapus || kkId(S.pilih.size ? 'Hapus ' + S.pilih.size + ' rekaman' : 'Hapus yang dipilih')}</button></span></div>
+    ${L.length ? L.slice(0, S.batas).map(kkHtmlSatuRekaman).join('') : `<p>${kkId(S.daftar.some(x => x.rekaman) ? 'Tidak ada rekaman yang cocok dengan pilihan ini.' : 'Belum ada rekaman.')}</p>`}
+    ${L.length > S.batas ? `<div class="kk-baris"><button class="kk-btn putih" onclick="kkSuara.batas+=60;kkRenderDasbor()">${kkId('Tampilkan ' + Math.min(60, L.length - S.batas) + ' rekaman lagi')}</button></div>` : ''}${kkTombolLama()}
+    <p style="font-size:.85rem">${kkId('Menghapus rekaman tidak mengubah nilai, centang, dan catatannya. Berkasnya masuk Sampah Google Drive dan hilang permanen setelah 30 hari.')}</p>`;
+}
+function kkHtmlSatuRekaman(x) {
+  const id = esc(x.id), m = kkSuara.main && kkSuara.main.id === x.id ? kkSuara.main : null, n = kkNilaiSuara(x), nK = kkJumlahKeliru(x);
+  return `<div class="kk-rek ${m ? 'on' : ''}" id="kkRk_${id}"><input type="checkbox" aria-label="Pilih rekaman ${esc(x.nama)}" ${kkSuara.pilih.has(x.id) ? 'checked' : ''} onchange="kkPilihRekaman('${id}',this.checked)">
+    <button class="kk-btn ${m ? 'merah' : 'hijau'} kk-putar" onclick="kkPutar('${id}','0')" title="${m ? 'Berhenti' : 'Putar rekaman'}" aria-label="${m ? 'Berhenti' : 'Putar rekaman ' + esc(x.nama)}">${m ? '⏹' : '▶'}</button>
+    <div class="kk-oleh"><b><bdi>${esc(x.nama)}</bdi></b> <small>${esc(x.rombel)}</small><br><small>${esc(x.waktu)} • dars ${kkNoDars(x) + 1} <bdi style="font-family:'Amiri',serif;font-size:1.1rem">${kkWazan(x)}</bdi> • ${kkMenit(x.detik)}</small></div>
+    <div class="kk-angka">${n === null ? '<small>belum dinilai</small>' : `<b>${n}</b>`}<br><small>${nK ? nK + ' keliru' : x.rinci.some(r => r.hr !== undefined) ? 'tidak ada keliru' : ''}</small></div>
+    <div class="kk-aksi"><button class="kk-btn putih" onclick="kkRincianSuara('${id}')">Rincian</button><button class="kk-btn putih" onclick="kkHapusRekaman(['${id}'])" title="Hapus rekaman ini" aria-label="Hapus rekaman ${esc(x.nama)}">🗑️</button></div>
+    ${m ? `<div class="kk-geser"><input type="range" id="kkGeser" min="0" max="${m.lama || x.detik || 1}" step="0.1" value="${kkPosisi(m)}" aria-label="Geser rekaman" oninput="this.dataset.tahan=1;document.getElementById('kkJam').textContent=kkMenit(this.value)+' / '+kkMenit(this.max)" onchange="delete this.dataset.tahan;kkPutar('${id}','0',Number(this.value))"><span id="kkJam">${kkMenit(kkPosisi(m))} / ${kkMenit(m.lama || x.detik)}</span></div>` : ''}</div>`;
+}
+function kkSaringRekaman(nama, v) {
+  kkSuara[nama] = v; kkSuara.batas = 60; kkRenderDasbor();
+  if (nama === 'cari') { const e = document.getElementById('kkCariRekaman'); if (e) { e.focus(); e.setSelectionRange(v.length, v.length); } }
+}
+function kkPilihRekaman(id, ya) { if (ya) kkSuara.pilih.add(id); else kkSuara.pilih.delete(id); kkRenderDasbor(); }
+function kkPilihSemuaRekaman(ya) { kkSuara.pilih = new Set(ya ? kkRekamanTersaring().map(x => x.id) : []); kkRenderDasbor(); }
+/** Hapus rekaman, setelah ditanya dulu. Dikirim per 10 supaya tidak melewati batas waktu server. */
+async function kkHapusRekaman(ids) {
+  const L = ids.map(id => kkSuara.daftar.find(y => y.id === id)).filter(x => x && x.rekaman); if (!L.length || kkSuara.hapus) return;
+  const satu = L[0], r = await bukaModal({ title: T('حَذْفُ التَّسْجِيلِ؟', L.length === 1 ? 'Hapus rekaman ini?' : 'Hapus ' + L.length + ' rekaman?'),
+    text: T(L.length === 1 ? `<b>${esc(satu.nama)}</b>` : `<b>${angkaArab(L.length)}</b>`, (L.length === 1 ? 'Dars ' + (kkNoDars(satu) + 1) + ', ' + esc(satu.waktu) + '. ' : '') + 'Nilai, centang, dan catatannya tetap ada. Berkasnya masuk Sampah Google Drive dan hilang permanen setelah 30 hari.'), okText: T('حَذْفٌ', 'Hapus') });
+  if (!r) return;
+  if (kkSuara.main && ids.includes(kkSuara.main.id)) kkHentikanSuara();
+  let beres = 0, gagal = 0, galat = '';
+  for (let i = 0; i < L.length; i += 10) {
+    kkSuara.hapus = 'Menghapus ' + i + '/' + L.length + '…'; if (kkTabSuara()) kkRenderDasbor();
+    try {
+      const h = await api('hapusRekaman', ustadzPin, KELAS_APP, L.slice(i, i + 10).map(x => x.id)), baru = new Map(h.suara.map(x => [x.id, x]));
+      kkSuara.daftar = kkSuara.daftar.map(x => baru.get(x.id) || x); baru.forEach((x, id) => { kkSuara.pilih.delete(id); delete kkSuara.audio[id]; }); beres += baru.size; gagal += h.gagal.length;
+    } catch (err) { galat = pesanError(err); break; }
+  }
+  kkSuara.hapus = ''; if (kkTabSuara()) kkRenderDasbor();
+  if (galat || gagal) toast('⚠️ ' + (galat || kkId(gagal + ' rekaman belum bisa dihapus karena Google Drive sedang terganggu. Coba lagi sebentar.')), true, 7000); else toast(T('🗑️ تَمَّ الْحَذْفُ', beres === 1 ? 'Rekaman dihapus.' : beres + ' rekaman dihapus.'));
 }
 
 /* Kartu kode santri: dicetak per rombel lalu digunting dan dibagikan */

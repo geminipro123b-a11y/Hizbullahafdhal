@@ -1,8 +1,9 @@
-/* Kitab at-Tashrif — pekerja luring, versi 532cf8e750 (disusun oleh tools/bangun.js)
+/* Kitab at-Tashrif — pekerja luring, versi 25f73ca907 (disusun oleh tools/bangun.js)
    Halaman dan huruf dibuka dari simpanan di HP: cepat, dan tetap jalan tanpa internet.
-   Setiap versi baru diunduh utuh dulu, baru menggantikan yang lama. Panggilan ke Google Sheet tidak pernah disimpan. */
-const ISI = 'tashrif-isi-532cf8e750', HURUF = 'tashrif-huruf-33dd2929', PUSTAKA = 'tashrif-pustaka';
-const DAFTAR = ["./","k7/","k8/","k9/","setoran/","manifest.webmanifest","ikon-192.png","ikon-512.png"];
+   Setiap versi baru diunduh utuh dulu, baru menggantikan yang lama. Panggilan ke Google Sheet tidak pernah disimpan.
+   Berkas besar pemeriksa harakat (bunyi/) diurus sendiri oleh setoran/pekerja.js di simpanan "tashrif-bunyi-…". */
+const ISI = 'tashrif-isi-25f73ca907', HURUF = 'tashrif-huruf-33dd2929', PUSTAKA = 'tashrif-pustaka';
+const DAFTAR = ["./","k7/","k8/","k9/","setoran/","setoran/pekerja.js","manifest.webmanifest","ikon-192.png","ikon-512.png"];
 const DAFTAR_HURUF = ["huruf/amiri-arabic-400-normal.woff2","huruf/amiri-arabic-700-normal.woff2","huruf/amiri-latin-400-normal.woff2","huruf/amiri-latin-700-normal.woff2","huruf/noto-naskh-arabic-arabic-400-normal.woff2","huruf/noto-naskh-arabic-arabic-600-normal.woff2","huruf/noto-naskh-arabic-arabic-700-normal.woff2","huruf/noto-naskh-arabic-latin-400-normal.woff2","huruf/noto-naskh-arabic-latin-600-normal.woff2","huruf/noto-naskh-arabic-latin-700-normal.woff2"];
 const AKAR = new URL('./', self.location).pathname;
 
@@ -20,7 +21,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const pakai = [ISI, HURUF, PUSTAKA];
-  await Promise.all((await caches.keys()).filter(k => k.startsWith('tashrif-') && !pakai.includes(k)).map(k => caches.delete(k)));
+  await Promise.all((await caches.keys()).filter(k => k.startsWith('tashrif-') && !k.startsWith('tashrif-bunyi-') && !pakai.includes(k)).map(k => caches.delete(k)));
   await self.clients.claim();
 })()));
 
@@ -44,7 +45,7 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
   if (u.hostname === 'cdnjs.cloudflare.com') { e.respondWith(simpananDulu(PUSTAKA, r)); return; }
-  if (u.origin !== self.location.origin || !u.pathname.startsWith(AKAR)) return;
+  if (u.origin !== self.location.origin || !u.pathname.startsWith(AKAR) || u.pathname.startsWith(AKAR + 'bunyi/')) return;
   if (r.mode === 'navigate') e.respondWith(halaman(r, u));
   else e.respondWith(simpananDulu(u.pathname.startsWith(AKAR + 'huruf/') ? HURUF : ISI, r));
 });
