@@ -8,7 +8,8 @@ const ar = t => `<span lang="ar">${t}</span>`;
 const SITUS = 'https://hizbullahafdhal.my.id';
 const EMAIL = 'hizbullahafdhal@urwahbinzubair.sch.id';
 const EXEC = {
-  tashrif: 'https://script.google.com/macros/s/AKfycbzzG0dzgevLa301v6MV68gcABmLshY_z5omyCQC7gsuAELrKoUoSNqycYxN_DTz4t-0/exec',
+  /* versi GitHub: lebih cepat dan bisa dibuka tanpa internet; datanya tetap di Google Sheet yang sama */
+  tashrif: '/tashrif-digital/',
   sirah: 'https://hizbullahafdhal.my.id/sirah-digital/',
   aqidah: 'https://geminipro123b-a11y.github.io/kajian-kitab-aqidah/'
 };
@@ -90,7 +91,7 @@ const halaman = {
     bagian: [
       ['Mengapa dibuat', `<p>Kelas 7, 8, dan 9 di tempat saya mengajar memakai tiga jilid Kitab at-Tashrif susunan Syaikh Hasan bin Ahmad. Di kitab itu, satu kata kerja ditashrif menjadi sekitar seratus bentuk.</p><p>Menghafal tabelnya satu hal. Memahami mengapa ${ar('قَوَلَ')} berubah menjadi ${ar('قَالَ')} adalah hal lain. Aplikasi ini membantu yang kedua: alasannya bisa dilihat saat itu juga, tepat di kata yang membingungkan.</p>`],
       ['Yang ada di dalamnya', `<ul class="poin"><li>Tabel sembilan bagian tashrif untuk setiap pelajaran, lengkap dengan suara.</li><li>Langkah i’lal dan idgham kata demi kata, dengan ${angka.kaidah} kaidah beserta nazham Alfiyah Ibnu Malik.</li><li>Latihan soal yang dibuat otomatis dari tabel, jadi soalnya tidak pernah habis.</li><li>Mode hafalan yang menyembunyikan kata, dan mode presentasi untuk proyektor.</li><li>Permainan kelas, sebagian bisa dimainkan antarperangkat oleh 2 sampai 16 pemain.</li><li>Ujian daring dengan soal acak, batas waktu, dan KKM.</li><li>Dasbor ustadz: rekap nilai per rombel, unduh Excel, dan catatan setoran hafalan.</li><li>Lembar kerja siap cetak dalam PDF.</li></ul>`],
-      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/tashrif/">hizbullahafdhal.my.id/tashrif</a> dan pilih kelas 7, 8, atau 9.</li><li>Pilih pelajaran, lalu ketuk kata mana saja di tabel.</li><li>Buka menu Latihan atau Permainan untuk menguji hafalan.</li><li>Masuk dengan nama bila ingin nilainya tercatat. Tidak perlu membuat akun.</li></ol>`]
+      ['Cara memakai', `<ol class="cara"><li>Buka <a href="/tashrif/">hizbullahafdhal.my.id/tashrif</a> dan pilih kelas 7, 8, atau 9.</li><li>Pilih pelajaran, lalu ketuk kata mana saja di tabel.</li><li>Buka menu Latihan atau Permainan untuk menguji hafalan.</li><li>Masuk dengan kode santri dari ustadz bila ingin nilainya tercatat. Tidak perlu membuat akun.</li></ol>`]
     ],
     gambar: [['tashrif-tabel', `Tabel tashrif ${ar('قَالَ يَقُولُ')}. Kata berlatar merah mengalami perubahan khusus.`, 'Tabel tashrif kata qaala yaquulu di aplikasi'], ['tashrif-permainan', 'Permainan kelas, dari kuis kilat sampai tangga i’lal.', 'Daftar permainan di aplikasi Tashrif'], ['tashrif-latihan', 'Latihan “lanjutkan wazan” dibuat otomatis dari tabel.', 'Soal latihan melanjutkan tashrif'], ['tashrif-kaidah', 'Kaidah disertai penjelasan mudah dan nazham Alfiyah Ibnu Malik.', 'Halaman kaidah i’lal dan idgham']],
     hp: [['tashrif-hp-kata', 'Di ponsel, penjelasan kata terbuka di tempat yang sama.', 'Penjelasan kata yaquulu di layar ponsel']]

@@ -26,10 +26,14 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET' || u.origin !== self.location.origin || r.headers.has('range')) return;
   /* aplikasi yang punya pekerja sendiri di foldernya */
   if (/^\/sirah-digital\//.test(u.pathname)) return;
+  if (/^\/tashrif-digital\//.test(u.pathname)) { if (r.mode === 'navigate') e.respondWith(fetch(r).catch(function () { return caches.match('/luring/'); })); return; }
 
   if (r.mode === 'navigate') {
     /* alamat pendek menuju aplikasi di Google: tidak ada gunanya disimpan */
-    if (/^\/(tashrif|sirah|aqidah)(\/|$)/.test(u.pathname)) { e.respondWith(fetch(r).catch(function () { return caches.match('/luring/'); })); return; }
+    if (/^\/(tashrif|sirah|aqidah)(\/|$)/.test(u.pathname)) { e.respondWith(fetch(r).catch(function () {
+      /* Kitab at-Tashrif bisa dibuka tanpa internet: langsung ke aplikasinya */
+      return /^\/tashrif(\/|$)/.test(u.pathname) ? Response.redirect('/tashrif-digital/' + u.search, 302) : caches.match('/luring/');
+    })); return; }
     var kunci = u.origin + u.pathname, ada = function () { return caches.open(BUKA).then(function (c) { return c.match(kunci); }).then(function (j) { return j || caches.match(kunci); }); };
     var jaringan = fetch(r).then(function (j) { if (j.ok && !j.redirected) tunggu(e, simpan(kunci, j.clone())); return j; });
     var lambat = new Promise(function (ok) { setTimeout(function () { ada().then(function (j) { if (j) ok(j); }); }, 5000); });
