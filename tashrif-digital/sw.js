@@ -1,8 +1,8 @@
-/* Kitab at-Tashrif — pekerja luring, versi 25f73ca907 (disusun oleh tools/bangun.js)
+/* Kitab at-Tashrif — pekerja luring, versi dbc03b1b10 (disusun oleh tools/bangun.js)
    Halaman dan huruf dibuka dari simpanan di HP: cepat, dan tetap jalan tanpa internet.
    Setiap versi baru diunduh utuh dulu, baru menggantikan yang lama. Panggilan ke Google Sheet tidak pernah disimpan.
    Berkas besar pemeriksa harakat (bunyi/) diurus sendiri oleh setoran/pekerja.js di simpanan "tashrif-bunyi-…". */
-const ISI = 'tashrif-isi-25f73ca907', HURUF = 'tashrif-huruf-33dd2929', PUSTAKA = 'tashrif-pustaka';
+const ISI = 'tashrif-isi-dbc03b1b10', HURUF = 'tashrif-huruf-33dd2929', PUSTAKA = 'tashrif-pustaka';
 const DAFTAR = ["./","k7/","k8/","k9/","setoran/","setoran/pekerja.js","manifest.webmanifest","ikon-192.png","ikon-512.png"];
 const DAFTAR_HURUF = ["huruf/amiri-arabic-400-normal.woff2","huruf/amiri-arabic-700-normal.woff2","huruf/amiri-latin-400-normal.woff2","huruf/amiri-latin-700-normal.woff2","huruf/noto-naskh-arabic-arabic-400-normal.woff2","huruf/noto-naskh-arabic-arabic-600-normal.woff2","huruf/noto-naskh-arabic-arabic-700-normal.woff2","huruf/noto-naskh-arabic-latin-400-normal.woff2","huruf/noto-naskh-arabic-latin-600-normal.woff2","huruf/noto-naskh-arabic-latin-700-normal.woff2"];
 const AKAR = new URL('./', self.location).pathname;

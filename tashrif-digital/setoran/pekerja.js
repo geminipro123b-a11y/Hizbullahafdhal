@@ -542,22 +542,42 @@ self.PENIMBANG = {"lapis": [{"m": 350, "n": 192, "s": 0.00658475, "d": "BQIOCAn9
   const buka = async b => b[0] === 0x1f && b[1] === 0x8b ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : b;
   async function muat(dasar, B) {
     const total = B.berkas.reduce((s, b) => s + b.kirim, 0); let sudah = 0, tampil = -1;
-    const maju = n => { sudah += n; const p = Math.min(99, Math.floor(sudah / total * 100)); if (p !== tampil) { tampil = p; kabar({ a: 'kemajuan', persen: p }); } };
+    const maju = n => { sudah += n; const p = Math.max(0, Math.min(99, Math.floor(sudah / total * 100))); if (p !== tampil) { tampil = p; kabar({ a: 'kemajuan', persen: p }); } };
     const simpanan = G.caches ? await caches.open('tashrif-bunyi-' + B.versi).catch(() => null) : null;
+    const putus = () => { const g = new Error('Internet terputus saat mengunduh.'); g.putus = true; return g; }, tunda = ms => new Promise(ok => setTimeout(ok, ms));
+    /* Berkas besar diambil per 2 MB dan tiap potongnya langsung disimpan: bila internet putus, dilanjutkan dari potong terakhir, bukan dari awal. */
+    const POTONG = 2 << 20;
+    async function sekali(b, alamat, a, z) {
+      let r; try { r = await fetch(alamat, { cache: 'no-store', headers: z ? { Range: 'bytes=' + a + '-' + (z - 1) } : {} }); } catch (e) { throw putus(); }
+      if (!r.ok) throw new Error(b.f + ' tidak bisa diunduh (' + r.status + ')');
+      const potong = [], baca = r.body.getReader(); let n = 0;
+      try { for (;;) { const q = await baca.read(); if (q.done) break; potong.push(q.value); n += q.value.length; maju(q.value.length); } } catch (e) { maju(-n); throw putus(); }
+      const isi = new Uint8Array(n); let p = 0; potong.forEach(q => { isi.set(q, p); p += q.length; });
+      if (z && r.status === 206 && n !== z - a) { maju(-n); throw putus(); }
+      return { isi, utuh: !z || r.status !== 206 }; /* peladen yang tidak mengenal potongan mengirim seluruh berkas */
+    }
+    async function unduh(b, alamat) {
+      if (b.kirim < POTONG * 1.5) return (await sekali(b, alamat)).isi;
+      const isi = new Uint8Array(b.kirim), kunci = a => alamat + '?mulai=' + a;
+      for (let a = 0; a < b.kirim; a += POTONG) {
+        const z = Math.min(b.kirim, a + POTONG), ada = simpanan ? await simpanan.match(kunci(a)).catch(() => null) : null; let x = ada ? new Uint8Array(await ada.arrayBuffer()) : null;
+        if (x && x.length === z - a) maju(x.length); else {
+          for (let kali = 0; ; kali++) { try { const h = await sekali(b, alamat, a, z); if (h.utuh) return h.isi; x = h.isi; break; } catch (e) { if (!e.putus || kali >= 4) throw e; await tunda(1500 * (kali + 1)); } }
+          if (simpanan) await simpanan.put(kunci(a), new Response(x)).catch(() => {});
+        }
+        isi.set(x, a);
+      }
+      return isi;
+    }
+    const buangPotong = async (b, alamat) => { if (simpanan && b.kirim >= POTONG * 1.5) for (let a = 0; a < b.kirim; a += POTONG) await simpanan.delete(alamat + '?mulai=' + a).catch(() => {}); };
     const ambil = async b => {
       const alamat = new URL(dasar + b.f, G.location.href).href;
       for (let kali = 0; kali < 3; kali++) {
-        let isi = null, lama = simpanan && kali === 0 ? await simpanan.match(alamat).catch(() => null) : null;
-        if (lama) { isi = new Uint8Array(await lama.arrayBuffer()); maju(b.kirim); } else {
-          let r; try { r = await fetch(alamat, { cache: kali > 1 ? 'reload' : 'no-cache' }); } catch (e) { const g = new Error('Internet terputus saat mengunduh.'); g.putus = true; throw g; }
-          if (!r.ok) throw new Error(b.f + ' tidak bisa diunduh (' + r.status + ')');
-          const potong = [], baca = r.body.getReader(); let n = 0;
-          try { for (;;) { const q = await baca.read(); if (q.done) break; potong.push(q.value); n += q.value.length; maju(q.value.length); } } catch (e) { const g = new Error('Internet terputus saat mengunduh.'); g.putus = true; throw g; }
-          isi = new Uint8Array(n); let p = 0; potong.forEach(q => { isi.set(q, p); p += q.length; });
-        }
+        const lama = simpanan && kali === 0 ? await simpanan.match(alamat).catch(() => null) : null; let isi;
+        if (lama) { isi = new Uint8Array(await lama.arrayBuffer()); maju(b.kirim); } else isi = await unduh(b, alamat);
         let utuh = null; try { utuh = await buka(isi); } catch (e) {}
-        if (utuh && heks(await crypto.subtle.digest('SHA-256', utuh)) === b.sha) { if (!lama && simpanan) await simpanan.put(alamat, new Response(isi)).catch(() => {}); return utuh; }
-        if (simpanan) await simpanan.delete(alamat).catch(() => {}); sudah = Math.max(0, sudah - b.kirim); /* simpanan rusak atau berkasnya tidak utuh: unduh ulang */
+        if (utuh && heks(await crypto.subtle.digest('SHA-256', utuh)) === b.sha) { if (!lama && simpanan) { await simpanan.put(alamat, new Response(isi)).catch(() => {}); await buangPotong(b, alamat); } return utuh; }
+        if (simpanan) { await simpanan.delete(alamat).catch(() => {}); await buangPotong(b, alamat); } sudah = Math.max(0, sudah - isi.length); /* simpanan rusak atau berkasnya tidak utuh: unduh ulang */
       }
       throw new Error(b.f + ' tidak utuh');
     };

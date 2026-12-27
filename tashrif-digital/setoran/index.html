@@ -430,7 +430,7 @@ const jeda = ms => new Promise(r => setTimeout(r, ms));
 const waktuKini = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); };
 /* angka yang boleh diubah saat uji otomatis */
 const ATUR = Object.assign({ batasApi: 60, batasRekaman: 180, bahasa: 'ar-SA', kembali: 20, tenang: [1300, 2800, 5500], tungguHasil: 2600,
-  /* pemeriksa harakat */ pekerja: 'pekerja.js', batasMuat: 90, ulangMuat: 8, batasLaju: 0.75, ukurLagi: 20, batasHasil: 25, tenangH: [1000, 4500, 6000], jedaKeliru: [3000, 1200, 9000] }, window.ATUR_KIOS || {});
+  /* pemeriksa harakat */ pekerja: 'pekerja.js', batasMuat: 180, ulangMuat: 8, batasLaju: 0.75, ukurLagi: 20, batasHasil: 25, tenangH: [1000, 4500, 6000], jedaKeliru: [3000, 1200, 9000] }, window.ATUR_KIOS || {});
 
 /* =================== SERVER =================== */
 async function api(fn, ...args) {
