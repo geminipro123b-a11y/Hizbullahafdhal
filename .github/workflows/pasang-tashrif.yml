@@ -1,0 +1,38 @@
+name: Pasang Tashrif v20
+on:
+  push:
+    paths: ['.github/workflows/pasang-tashrif.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r
+          curl -fsSL -o t.zip "https://drive.usercontent.google.com/download?id=1OvI7xqC16mY5y33M-lZSyAw6FwIQ7zbQ&export=download&confirm=t"
+          echo "8d4d039b1d9544f1bdec140ae2d8090a91e7d1d0236216b1e7f23afdf2adc355  t.zip" | sha256sum -c
+          mkdir baru lama; cp -a r/tashrif-digital/bunyi/. lama/ 2>/dev/null || true
+          unzip -q t.zip -d baru
+          ambil() {
+            local b="baru/bunyi/$1"
+            if [ -f "lama/$1" ]; then cp "lama/$1" "$b"; else
+              curl -fsSL -o u "$3"
+              if [ -n "${4:-}" ]; then tar xzOf u "$4" > v; else mv u v; fi
+              case "$1" in *.gz) gzip -9nc v > "$b";; *) cp v "$b";; esac
+            fi
+            local s; case "$1" in *.gz) s=$(gunzip -c "$b" | sha256sum);; *) s=$(sha256sum < "$b");; esac
+            [ "${s%% *}" = "$2" ] || { echo "$1 tidak cocok"; exit 1; }
+            ls -l "$b"
+          }
+          O=https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz
+          D=package/dist
+          ambil ort.wasm.min.js b8a78c408c40da65fdc8ba0846f7b2948e92a4c6d6b23cc8e4165e428ad95443 $O $D/ort.wasm.min.js
+          ambil ort-wasm-simd-threaded.mjs 30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3 $O $D/ort-wasm-simd-threaded.mjs
+          ambil ort-wasm-simd-threaded.wasm.gz 4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d $O $D/ort-wasm-simd-threaded.wasm
+          ambil tilawa-v6-lite-int8.onnx.gz fa3afec750979740f4477cee9837f9fbe07290eea239e11743baddb06f19d8a0 https://github.com/yazinsai/tilawa/releases/download/models-v6/tilawa-v6-lite-int8-2.onnx
+          rm -rf r/tashrif-digital; mv baru r/tashrif-digital; cd r
+          git config user.name "Kitab at-Tashrif"; git config user.email "tashrif@users.noreply.github.com"
+          git add -A; git commit -q -m "Kitab at-Tashrif v20: unduhan pemeriksa harakat dilanjutkan bila internet putus"; git push -q
