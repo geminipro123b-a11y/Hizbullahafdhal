@@ -26,9 +26,25 @@ header{position: sticky;top: 0;z-index: 100;background: rgba(58,40,18,0.94);back
 .id-trans{display: block;font-size: 0.92rem;color: var(--emerald);background: rgba(138,90,34,0.08);border-right: 4px solid var(--gold);padding: 6px 12px;margin-top: 6px;border-radius: 6px;direction: ltr;text-align: left;font-family: sans-serif;line-height: 1.6}
 body.dark-mode .id-trans{color: var(--gold-light);background: rgba(201,160,90,0.12)}
 body.hide-id .id-trans{display: none !important}
-.dars-selector{display: flex;gap: 10px;overflow-x: auto;padding-bottom: 12px;margin-bottom: 20px}
-.dars-pill{background: var(--card-bg);color: var(--text-main);border: 2px solid var(--gold);border-radius: 14px;padding: 10px 18px;cursor: pointer;white-space: nowrap;font-weight: bold;font-family: inherit;font-size: 1rem;transition: 0.2s;min-height: 48px}
-.dars-pill.active,.dars-pill:hover{background: var(--bg-dark-emerald);color: var(--gold-light)}
+.sem-tabs{display:flex;gap:10px;margin-bottom:12px}
+.sem-tab{flex:1;min-width:0;background:var(--card-bg);color:var(--text-main);border:2px solid rgba(201,160,90,.45);border-radius:16px;padding:10px 12px 6px;cursor:pointer;font-family:inherit;line-height:1.5;text-align:center;transition:.2s}
+.sem-tab b{display:block;font-family:'Amiri',serif;font-size:1.3rem}
+.sem-tab small{display:block;font-size:.82rem;color:var(--text-muted)}
+.sem-tab:hover{border-color:var(--gold)}
+.sem-tab.active{background:linear-gradient(135deg,var(--bg-dark-emerald),var(--emerald));color:var(--gold-light);border-color:var(--gold);box-shadow:0 4px 14px rgba(58,40,18,.25)}
+.sem-tab.active small{color:inherit;opacity:.9}
+.dars-selector{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:18px}
+.dars-pill{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--card-bg);color:var(--text-main);border:1.5px solid rgba(201,160,90,.6);border-radius:14px;padding:7px 7px 4px;padding-inline-end:13px;cursor:pointer;white-space:nowrap;font-family:inherit;text-align:start;transition:.2s;min-height:54px}
+.dars-no{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(201,160,90,.3);color:var(--text-main);display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:.95rem;line-height:1}
+.dars-isi{line-height:1.4}
+.dars-isi b,.dars-isi small{display:block}
+.dars-isi b{font-size:1rem}
+.dars-isi small{font-size:.74rem;color:var(--text-muted)}
+.dars-pill.active,.dars-pill:hover{background:var(--bg-dark-emerald);color:var(--gold-light);border-color:var(--gold)}
+.dars-pill.active small,.dars-pill:hover small{color:inherit;opacity:.85}
+.dars-pill.active .dars-no,.dars-pill:hover .dars-no{background:var(--gold);color:var(--bg-dark-emerald)}
+/* layar lebar: semua dars semester itu terlihat sekaligus, tidak perlu digeser */
+@media (min-width:900px){.dars-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--dars-lebar,181px),1fr));overflow:visible;padding-bottom:0}}
 .sub-tabs{display: flex;gap: 8px;flex-wrap: wrap;margin-bottom: 20px;border-bottom: 2px solid rgba(201,160,90,0.3);padding-bottom: 12px}
 .sub-tab{background: rgba(138,90,34,0.1);color: var(--text-main);border: 1px solid transparent;padding: 8px 16px;border-radius: 12px;cursor: pointer;font-family: inherit;font-size: 1rem;font-weight: 600;min-height: 46px}
 .sub-tab.active{background: var(--gold);color: var(--bg-dark-emerald);font-weight: bold}
@@ -452,6 +468,7 @@ body.dark-mode .g-multi-box summary{color:var(--gold-light)}
 .g-multi-jml{display:inline-block;background:var(--gold);color:#fff;border-radius:99px;padding:0 10px;margin-inline-start:6px;font-size:.85em}
 .g-multi-cepat-baris{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .g-multi-cepat{border:1px dashed var(--gold);background:transparent;color:var(--text-main);border-radius:99px;padding:5px 12px;font-family:inherit;cursor:pointer}
+.g-multi-sem{display:block;margin:2px 0 4px;font-size:.95rem;color:var(--text-muted)}
 .g-multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-bottom:6px}
 .g-multi{border:2px solid rgba(201,160,90,.5);background:var(--card-bg);color:var(--text-main);border-radius:12px;padding:5px 6px;font-family:'Amiri',serif;font-size:1rem;cursor:pointer;min-height:42px}
 .g-multi b{font-family:inherit;color:var(--gold);margin-inline-end:4px}
@@ -753,6 +770,7 @@ body:not(.mode-ustadz):not(.mode-santri) .bottom-nav .nav-perlu-masuk { display:
 
   <!-- HALAMAN 2: DARS TASHRIF 9 BAGIAN + QAWAID & I'LAL -->
   <section id="page-dars" class="section-page">
+    <div class="sem-tabs" id="semTabs"></div>
     <div class="dars-selector" id="darsSelector"></div>
 
     <div class="mushaf-header">
@@ -1342,22 +1360,35 @@ const SUFIKS_KELAS = KELAS_APP === 8 ? '' : '_k' + KELAS_APP;
 const API_PER_KELAS = ['ambilData', 'ambilDataAman', 'ubahBagian', 'simpanBaris', 'simpanCatatan', 'tambahSantri', 'hapusSantri', 'imporData'];
 
 /* Batas menunggu jawaban server (detik). Tanpa batas, satu sambungan yang macet menahan semua kiriman berikutnya. */
+const JEDA_ULANG = [600, 1800];
+/* Yang diulang sendiri bila sambungan ke Google terputus sesaat: hanya membaca, atau menulis hal yang sama persis (aman bila sampai dua kali).
+   Jangan masukkan ubahBagian (membalik centang), tambahSantri, gantiKode, gantiPin, dan tutupSemester. */
+const BOLEH_ULANG = ['versi', 'verifikasiPin', 'ambilData', 'ambilDataAman', 'simpanBaris', 'simpanCatatan', 'duelStatus', 'duelPantau',
+  'masukSantri', 'daftarKode', 'progresSantri', 'setoranSaya', 'dasborGuru', 'simpanPengaturan', 'kirimAktivitas', 'mulaiUjian',
+  'daftarSuara', 'dengarSuara', 'hapusRekaman', 'putusSuara', 'batalSuara'];
 const BATAS_TUNGGU = { biasa: 60, tutupSemester: 300, imporData: 180, buatBackup: 180, dengarSuara: 150, hapusRekaman: 150 };
+
+async function kirimApi(fn, args) {
+  for (let kali = 0; ; kali++) {
+    const putus = new AbortController(), jam = setTimeout(() => putus.abort(), (BATAS_TUNGGU[fn] || BATAS_TUNGGU.biasa) * 1000);
+    try {
+      const r = await fetch(window.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), signal: putus.signal });
+      return await r.json();
+    } catch (e) {
+      const luring = navigator.onLine === false;
+      if (luring || putus.signal.aborted || kali >= JEDA_ULANG.length || !BOLEH_ULANG.includes(fn))
+        throw new Error('تَعَذَّرَ الِاتِّصَالُ | ' + (luring ? 'Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.' : 'Tidak bisa terhubung ke server Google. Tunggu sebentar lalu coba lagi.'));
+    } finally { clearTimeout(jam); }
+    await new Promise(r => setTimeout(r, JEDA_ULANG[kali]));
+  }
+}
 
 /** Panggil fungsi server Apps Script sebagai Promise. */
 function api(fn, ...args) {
   if (API_PER_KELAS.includes(fn)) args = args.concat([KELAS_APP]);
   /* Situs statis (GitHub Pages): panggil web app lewat POST JSON */
   if (!(window.google && google.script && google.script.run) && window.API_URL) {
-    const putus = new AbortController();
-    const jam = setTimeout(() => putus.abort(), (BATAS_TUNGGU[fn] || BATAS_TUNGGU.biasa) * 1000);
-    return fetch(window.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), signal: putus.signal })
-      .then(r => r.json())
-      .finally(() => clearTimeout(jam))
-      .then(r => { if (r.ok) return r.data; throw new Error(r.error || 'Galat server'); }, err => {
-        if (err && /Galat server|\|/.test(err.message || '')) throw err;
-        throw new Error('تَعَذَّرَ الِاتِّصَالُ | Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.');
-      });
+    return kirimApi(fn, args).then(r => { if (r.ok) return r.data; throw new Error(r.error || 'Galat server'); });
   }
   return new Promise((resolve, reject) => {
     if (!(window.google && google.script && google.script.run)) {
@@ -1676,18 +1707,76 @@ function renderJadwal22() {
   table.innerHTML = html + '</tbody>';
 }
 
+/* ---------- DARS PER SEMESTER ----------
+   Urutan mengajar tiap semester: sama dengan buku "Pelajaran Shorof 2026-2027" dan DARS_SEMESTER di Kelasku.gs. */
+const urutNomor = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const DARS_SEMESTER = {
+  7: { 1: [1, 2, 3, 4, 5, 6, 19, 7, 8, 9], 2: [10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22] },
+  8: { 1: urutNomor(1, 21), 2: urutNomor(22, 39) },
+  9: { 1: [1, 7, 13, 19, 24, 31, 32, 2, 8, 14, 25, 3, 9, 15, 20, 23, 26, 30], 2: [4, 10, 16, 21, 27, 5, 11, 17, 22, 28, 6, 12, 18, 29] }
+}[KELAS_APP];
+const NAMA_SEMESTER = { 1: 'الْفَصْلُ الْأَوَّلُ', 2: 'الْفَصْلُ الثَّانِي' };
+let semesterTampil = 1;
+
+/** Dars satu semester sebagai indeks lessonsData (mulai 0), menurut urutan mengajar. */
+function darsSemester(n) { return DARS_SEMESTER[n].map(x => x - 1); }
+function semesterDars(idx) { return DARS_SEMESTER[1].includes(idx + 1) ? 1 : 2; }
+/** Semester berjalan: 20 Desember sampai 19 Juni = semester 2. */
+function semesterKini() {
+  const d = new Date(), t = (d.getMonth() + 1) * 100 + d.getDate();
+  return t >= 1220 || t < 620 ? 2 : 1;
+}
+/** Dars saat aplikasi dibuka: yang terakhir dibuka di perangkat ini, atau dars pertama semester berjalan. */
+function darsAwal() {
+  const n = semesterKini(), i = lessonsData.findIndex(d => d.id === prefs.dars);
+  return i >= 0 && semesterDars(i) === n ? i : darsSemester(n)[0];
+}
+
+/** Isi tombol dars: pasangan fi'il (فَرَّ - يَفِرُّ) dan jenisnya; kelas 7: wazan dan contohnya. */
+function namaDars(d) {
+  const pasangan = (/\(([^)]*)\)/.exec(d.title) || ['', d.title])[1].trim();
+  const jenis = (/:\s*(.+?)\s+مِنْ بَابِ/.exec(d.title) || [])[1];
+  const contoh = (/مِثَالُهُ:\s*(\S+\s+\S+)/.exec(d.subtitle) || [])[1];
+  return { pasangan, jenis: jenis || contoh || '' };
+}
+
 function renderDarsSelector() {
-  document.getElementById('darsSelector').innerHTML = lessonsData.map((d, idx) => `
-    <button class="dars-pill ${idx === currentDarsIndex ? 'active' : ''}" onclick="selectDars(${idx})">
-      ${window.fiturLabelKunci ? fiturLabelKunci(idx) : ''}${esc(formatDisplayArabic(d.title.split('(')[0]))}
-    </button>`).join('');
+  document.getElementById('semTabs').innerHTML = [1, 2].map(n => {
+    const r = ringkasNomor(DARS_SEMESTER[n]), jml = DARS_SEMESTER[n].length, muat = r.length <= 14;
+    return `<button type="button" class="sem-tab ${n === semesterTampil ? 'active' : ''}" aria-pressed="${n === semesterTampil}" onclick="pilihSemester(${n})">
+      <b>${esc(formatDisplayArabic(NAMA_SEMESTER[n]))}</b><small>${muat ? 'الدُّرُوسُ ' + angkaArab(r).replace(/,/g, '،') : angkaArab(jml) + ' دَرْسًا'}</small>
+      <span class="tr">Semester ${n} • ${muat ? 'dars ' + r : jml + ' dars'}</span></button>`;
+  }).join('');
+  document.getElementById('darsSelector').innerHTML = darsSemester(semesterTampil).map(idx => {
+    const d = lessonsData[idx], w = namaDars(d);
+    return `<button type="button" class="dars-pill ${idx === currentDarsIndex ? 'active' : ''}" onclick="pilihDars(${idx})" title="${esc(d.title)}">
+      <span class="dars-no">${angkaArab(idx + 1)}</span>
+      <span class="dars-isi"><b>${esc(formatDisplayArabic(w.pasangan))}</b><small>${window.fiturLabelKunci ? fiturLabelKunci(idx) : ''}${esc(formatDisplayArabic(w.jenis))}</small></span>
+    </button>`;
+  }).join('');
   const aktif = document.querySelector('.dars-pill.active');
   if (aktif && aktif.offsetParent) aktif.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+/** Tab semester: tampilkan dars semester itu dan buka dars pertamanya yang tidak terkunci. */
+function pilihSemester(n) {
+  semesterTampil = n;
+  const D = darsSemester(n), i = D.includes(currentDarsIndex) ? -1 : D.find(x => !(window.fiturLabelKunci && fiturLabelKunci(x)));
+  if (i >= 0) selectDars(i); else renderDarsSelector();
+}
+
+/** Tombol dars: buka, lalu gulir sampai judulnya di atas layar. */
+function pilihDars(i) {
+  selectDars(i);
+  if (currentDarsIndex !== i) return; // masih terkunci
+  window.scrollBy({ top: document.querySelector('#page-dars .mushaf-header').getBoundingClientRect().top - 12, behavior: 'smooth' });
 }
 
 function selectDars(index) {
   if (window.fiturDarsTerkunci && fiturDarsTerkunci(index)) return;
   currentDarsIndex = index;
+  semesterTampil = semesterDars(index);
+  if (prefs.dars !== lessonsData[index].id) { prefs.dars = lessonsData[index].id; savePrefs(); }
   renderDarsSelector();
   const dars = lessonsData[index];
   document.getElementById('currentDarsTitle').textContent = formatDisplayArabic(dars.title);
@@ -2835,10 +2924,16 @@ function tampilkanHasil() {
   speakArabic(pct >= 70 ? 'أَحْسَنْتَ، بَارَكَ اللهُ فِيكَ' : 'لَا بَأْسَ، حَاوِلْ مَرَّةً أُخْرَى');
 }
 
+/** Pilihan dars di daftar turun, dikelompokkan per semester; semester berjalan di atas. */
+function opsiDarsSemester() {
+  const n = semesterKini();
+  return [n, 3 - n].map(k => `<optgroup label="${NAMA_SEMESTER[k]}">${darsSemester(k).map(i => `<option value="${i}">${esc(lessonsData[i].title)}</option>`).join('')}</optgroup>`).join('');
+}
+
 function initQuizFilter() {
   document.getElementById('quizDarsFilter').innerHTML =
     `<option value="all">كُلُّ الدُّرُوسِ</option>` +
-    lessonsData.map((d, i) => `<option value="${i}">${esc(d.title)}</option>`).join('');
+    opsiDarsSemester();
   document.getElementById('quizDarsFilter').onchange = () => mulaiKuis('otomatis');
 }
 
@@ -3822,7 +3917,7 @@ function renderHalamanGame() {
   if (!box) return;
   const sel = document.getElementById('gameDars');
   if (!sel.options.length) {
-    sel.innerHTML = lessonsData.map((d, i) => `<option value="${i}">${esc(d.title)}</option>`).join('');
+    sel.innerHTML = opsiDarsSemester();
     sel.value = String(currentDarsIndex);
   }
   const gp = gamePrefs();
@@ -4056,6 +4151,11 @@ function setMultiDars(dari, sampai) {
   savePrefs(); renderHalamanGame();
 }
 
+function setMultiSemester(n) {
+  gamePrefs().multi = darsSemester(n).map(i => lessonsData[i].id);
+  savePrefs(); renderHalamanGame();
+}
+
 function renderMultiGame() {
   const box = document.getElementById('gameMultiBox');
   if (!box) return;
@@ -4066,12 +4166,12 @@ function renderMultiGame() {
       <b class="g-multi-jml">${angkaArab(pilih.length)} ${TL('دَرْسٌ', 'dars')}</b></summary>
     <div class="g-multi-cepat-baris">
       ${tb(-1, 0, TL('دَرْسٌ وَاحِدٌ', 'Satu dars saja'))}
-      ${tb(0, 21, TL('الثُّلَاثِيُّ (١–٢١)', 'Tsulatsi (1–21)'))}
-      ${tb(21, 39, TL('الْمَزِيدُ (٢٢–٣٩)', 'Mazid (22–39)'))}
-      ${tb(0, 39, TL('كُلُّ الدُّرُوسِ', 'Semua dars'))}
+      ${[1, 2].map(n => `<button class="g-multi-cepat" onclick="setMultiSemester(${n})">${TL(NAMA_SEMESTER[n], 'Semester ' + n)}</button>`).join('')}
+      ${tb(0, lessonsData.length, TL('كُلُّ الدُّرُوسِ', 'Semua dars'))}
     </div>
-    <div class="g-multi-grid">${lessonsData.map((d, i) => `<button class="g-multi ${set.has(i) ? 'on' : ''} ${i === utama ? 'utama' : ''}" onclick="toggleMultiDars(${i})"
-      title="${esc(d.title)}"><b>${angkaArab(i + 1)}</b> ${F(namaWazan(d))}</button>`).join('')}</div>
+    ${[semesterKini(), 3 - semesterKini()].map(n => `<b class="g-multi-sem">${TL(NAMA_SEMESTER[n], 'Semester ' + n)}</b>
+    <div class="g-multi-grid">${darsSemester(n).map(i => `<button class="g-multi ${set.has(i) ? 'on' : ''} ${i === utama ? 'utama' : ''}" onclick="toggleMultiDars(${i})"
+      title="${esc(lessonsData[i].title)}"><b>${angkaArab(i + 1)}</b> ${F(namaWazan(lessonsData[i]))}</button>`).join('')}</div>`).join('')}
     <small class="g-petunjuk">${TL('الدَّرْسُ الْمُخْتَارُ فِي الْأَعْلَى ثَابِتٌ، وَاخْتَرْ مَا تَشَاءُ مَعَهُ. يَتَغَيَّرُ الدَّرْسُ فِي كُلِّ سُؤَالٍ.', "Dars di atas selalu ikut; ketuk dars lain untuk digabungkan. Setiap soal diambil acak dari dars-dars yang dipilih. Fi'il pengganti tiap dars mengikuti pilihan yang tersimpan untuk dars itu.")}</small>
   </details>`;
 }
@@ -6035,6 +6135,8 @@ function gantiKelas() {
 function terapkanJilid() {
   const set = (id, teks) => { const el = document.getElementById(id); if (el && teks) el.textContent = teks; };
   set('labelKelas', (NAMA_KELAS[KELAS_APP] || '') + ' • ' + angkaArab(JILID_NO));
+  /* lebar tombol dars di layar lebar: selebar pasangan fi'il terpanjang di jilid itu */
+  document.documentElement.style.setProperty('--dars-lebar', { 7: '166px', 8: '148px', 9: '181px' }[KELAS_APP]);
   if (typeof JILID === 'undefined' || JILID.no === 2) return;
   set('heroJudul', JILID.judul); set('heroSub', JILID.sub); set('heroIdn', JILID.idn);
   set('jadwalKet', JILID.jadwalKet || ('Tabel 22 bab pada Kitab at-Tashrif Jilid ' + JILID.no + ' beserta contoh dari kitab (ketuk untuk mendengar):'));
@@ -6058,7 +6160,7 @@ function terapkanJilid() {
   document.getElementById('btnTesSuara').addEventListener('click', testMaleArabicVoice);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { tutupKataIlal(); tutupPengaturan(); tutupPresentasi(); hentikanSuara(); } });
   renderJadwal22();
-  selectDars(0);
+  selectDars(darsAwal());
   renderKaidahList();
   initQuizFilter();
   mulaiKuis('campur');
@@ -6165,6 +6267,8 @@ body.hide-id #page-dasbor .tr.in,body.hide-id #page-dasbor .btn-tool .tr.in,body
 .lk-sel.contoh b{color:#333}
 .lk-kaki{font-size:9pt;font-family:system-ui,sans-serif;text-align:center;margin-top:4px;color:#444}
 .kk-lk-pilih{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px;max-height:40vh;overflow:auto;margin:8px 0}
+.kk-lk-pilih h5{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:1rem;margin-top:4px}
+.kk-sem{margin-top:6px}.kk-sem>b{font-size:.9rem;color:var(--text-muted)}
 .kk-lk-pilih label{display:flex;gap:6px;align-items:center;font-size:.95rem;border:1px solid rgba(201,160,90,.4);border-radius:10px;padding:4px 8px;cursor:pointer}
 </style>
 
@@ -6366,9 +6470,9 @@ function kkTerimaProgres(d) {
   kkSimpanProg();
   if (lama && d.tugas && d.tugas.minLulus) {
     lessonsData.forEach((L, i) => {
-      if ((lama.lulus[L.id] || 0) < d.tugas.minLulus && (d.lulus[L.id] || 0) >= d.tugas.minLulus && lessonsData[i + 1]) {
-        toast(T('🔓 فُتِحَ الدَّرْسُ التَّالِي: ', 'Dars berikutnya terbuka: ') + esc(kkJudulDars(i + 1)), false, 5000);
-      }
+      if ((lama.lulus[L.id] || 0) >= d.tugas.minLulus || (d.lulus[L.id] || 0) < d.tugas.minLulus) return;
+      const U = darsSemester(semesterDars(i)), b = U[U.indexOf(i) + 1];
+      if (b !== undefined && !kkBelumDibuka(b, d.tugas)) toast(T('🔓 فُتِحَ الدَّرْسُ التَّالِي: ', 'Dars berikutnya terbuka: ') + esc(kkJudulDars(b)), false, 5000);
     });
   }
   kkTerapkan();
@@ -6406,14 +6510,27 @@ window.fiturHasilGame = function (info) {
 function kkKunciInfo(idx) {
   if (isUstadz || !kkSaya || !kkProg || !kkProg.tugas) return null;
   const t = kkProg.tugas;
-  if (t.bukaSampai && idx >= t.bukaSampai) return { sebab: 'jadwal' };
+  if (kkBelumDibuka(idx, t)) return { sebab: 'jadwal' };
   if (t.minLulus) {
-    for (let i = 0; i < idx; i++) {
+    /* wajib urut. Di semester 2 urutannya mulai dari dars pertama semester 2; dars semester 1 bebas dibuka lagi untuk murajaah */
+    const U = semesterKini() === 2 ? darsSemester(2) : kkUrutan();
+    for (const i of U.includes(idx) ? U : []) {
+      if (i === idx) break;
       if ((kkProg.lulus[lessonsData[i].id] || 0) < t.minLulus) return { sebab: 'lulus', dars: i };
     }
   }
   return null;
 }
+/** Urutan mengajar setahun: semester 1 lalu semester 2 (kelas 7 dan 9 tidak persis urut nomor). */
+const kkUrutan = () => [...darsSemester(1), ...darsSemester(2)];
+/** "Dars terbuka sampai …": dars sesudahnya, menurut urutan mengajar, belum dibuka ustadz. */
+function kkBelumDibuka(idx, t) {
+  if (!t.bukaSampai) return false;
+  const U = kkUrutan();
+  return U.indexOf(idx) > U.indexOf(t.bukaSampai - 1);
+}
+/** Nomor dars yang sudah dibuka ustadz, mis. "1–9, 19". */
+function kkNomorTerbuka(t) { return ringkasNomor(kkUrutan().filter(i => !kkBelumDibuka(i, t)).map(i => i + 1)); }
 
 window.fiturLabelKunci = idx => kkKunciInfo(idx) ? '🔒 ' : '';
 window.fiturDarsTerkunci = function (idx) {
@@ -6443,11 +6560,8 @@ function kkTerapkanKunciKuis() {
 
 function kkTargetBerikut() {
   if (!kkProg || !kkProg.tugas || !kkProg.tugas.minLulus) return -1;
-  const batas = kkProg.tugas.bukaSampai || lessonsData.length;
-  for (let i = 0; i < Math.min(batas, lessonsData.length); i++) {
-    if ((kkProg.lulus[lessonsData[i].id] || 0) < kkProg.tugas.minLulus) return i;
-  }
-  return -1;
+  const i = darsSemester(semesterKini()).find(x => (kkProg.lulus[lessonsData[x].id] || 0) < kkProg.tugas.minLulus);
+  return i === undefined || kkBelumDibuka(i, kkProg.tugas) ? -1 : i;
 }
 
 function kkLatihDars(i) {
@@ -6468,9 +6582,9 @@ function kkTerapkan() {
   if (lbl) lbl.textContent = kkSaya ? kkSaya.nama.split(' ').slice(0, 2).join(' ') : 'دُخُولُ الطَّالِبِ';
   try { renderDarsSelector(); } catch (e) {}
   if (kkKunciInfo(currentDarsIndex)) {
-    let i = currentDarsIndex;
-    while (i > 0 && kkKunciInfo(i)) i--;
-    selectDars(i);
+    const U = kkUrutan(); let p = U.indexOf(currentDarsIndex);
+    while (p > 0 && kkKunciInfo(U[p])) p--;
+    selectDars(U[p]);
   }
   kkTerapkanKunciKuis();
   kkRenderKartu();
@@ -6490,9 +6604,9 @@ function kkRenderKartu() {
     return;
   }
   const p = kkProg, t = p.tugas;
-  const N = lessonsData.length;
+  const sem = semesterKini(), D = darsSemester(sem), N = D.length;
   const ambang = (t && t.minLulus) || kkAmbangBawaan();
-  const nLulus = lessonsData.filter(L => (p.lulus[L.id] || 0) >= ambang).length;
+  const nLulus = D.filter(i => (p.lulus[lessonsData[i].id] || 0) >= ambang).length;
   let html = `<div class="kk-atas">
       <div class="kk-nama">👤 ${esc(p.santri.nama)}<small>${esc(kkRombelDari(p.santri))}</small></div>
       <div><button class="kk-btn putih" onclick="kkMuatProgres()">🔄</button>
@@ -6505,7 +6619,7 @@ function kkRenderKartu() {
     </div>` + kkStatusLuring();
   if (t) {
     html += `<div class="kk-info">📌 ${T('الْوَاجِبُ', 'Tugas dari ustadz')}:
-      ${t.bukaSampai ? T('الدُّرُوسُ الْمَفْتُوحَةُ: ١–' + angkaArab(t.bukaSampai), 'dars terbuka 1–' + t.bukaSampai) : T('كُلُّ الدُّرُوسِ مَفْتُوحَةٌ', 'semua dars terbuka')}
+      ${t.bukaSampai ? T('الدُّرُوسُ الْمَفْتُوحَةُ: ' + angkaArab(kkNomorTerbuka(t)).replace(/,/g, '،'), 'dars terbuka ' + kkNomorTerbuka(t)) : T('كُلُّ الدُّرُوسِ مَفْتُوحَةٌ', 'semua dars terbuka')}
       ${t.minLulus ? ' • ' + T('شَرْطُ الِانْتِقَالِ: ' + angkaArab(t.minLulus) + '٪', 'lanjut ke dars berikut setelah nilai latihan ≥ ' + t.minLulus + '%') : ''}
       ${t.catatan ? `<br>📝 ${esc(t.catatan)}` : ''}</div>`;
     const tg = kkTargetBerikut();
@@ -6524,13 +6638,13 @@ function kkRenderKartu() {
     const lain = p.riwayatUjian.filter(r => !p.ujian.some(u => u.id === r.ujianId));
     if (lain.length) html += `<div class="kk-baris">${lain.map(r => `<span class="kk-chip">${esc(r.judul)}: <b>${r.nilai}</b></span>`).join('')}</div>`;
   }
-  html += `<h4 style="margin-top:12px">📖 ${T('تَقَدُّمُ الدُّرُوسِ', 'Progres latihan per dars')}</h4><div class="kk-baris">` +
-    lessonsData.map((L, i) => {
-      const n = p.lulus[L.id];
+  html += `<h4 style="margin-top:12px">📖 ${T('تَقَدُّمُ الدُّرُوسِ', 'Progres latihan per dars')}</h4>` + [sem, 3 - sem].map(k =>
+    `<div class="kk-sem"><b>${T(NAMA_SEMESTER[k], 'Semester ' + k)}</b><div class="kk-baris">` + darsSemester(k).map(i => {
+      const n = p.lulus[lessonsData[i].id];
       const kunci = kkKunciInfo(i);
       const cls = n >= ambang ? 'ok' : kunci ? 'kunci' : '';
       return `<span class="kk-chip ${cls}" style="cursor:pointer" onclick="kkLatihDars(${i})" title="Latihan dars ${i + 1}">${kunci ? '🔒' : n >= ambang ? '✓' : ''} ${angkaArab(i + 1)}${n !== undefined ? ' • ' + n + '%' : ''}</span>`;
-    }).join('') + `</div>`;
+    }).join('') + `</div></div>`).join('');
   if (p.peringkat.length) {
     html += `<h4 style="margin-top:12px">🏆 ${T('أَوَائِلُ الْأُسْبُوعِ فِي فَصْلِكَ', 'Peringkat pekan ini di rombel ' + esc(kkRombelDari(p.santri)))}</h4>
       <table class="kk-tbl"><tr><th>#</th><th>${T('الِاسْمُ', 'Nama')}</th><th>XP</th></tr>` +
@@ -7383,9 +7497,13 @@ function kkHtmlCetak() {
     </div>
     <div class="kk-baris"><button class="kk-btn putih" onclick="document.querySelectorAll('.kk-lk-cb').forEach(c=>c.checked=true)">✓ Semua</button>
       <button class="kk-btn putih" onclick="document.querySelectorAll('.kk-lk-cb').forEach(c=>c.checked=false)">✕ Kosongkan</button></div>
-    <div class="kk-lk-pilih">${lessonsData.map((L, i) => `<label><input type="checkbox" class="kk-lk-cb" value="${i}" ${i === currentDarsIndex ? 'checked' : ''}> ${esc(kkJudulDars(i))}</label>`).join('')}</div>
+    <div class="kk-lk-pilih">${[semesterKini(), 3 - semesterKini()].map(k => `<h5>${T(NAMA_SEMESTER[k], 'Semester ' + k)}
+      <button type="button" class="kk-btn putih" onclick="kkPilihLembar(${k})">✓ ${TL('الْكُلُّ', 'Pilih semua')}</button></h5>
+      ${darsSemester(k).map(i => `<label><input type="checkbox" class="kk-lk-cb" value="${i}" ${i === currentDarsIndex ? 'checked' : ''}> ${esc(kkJudulDars(i))}</label>`).join('')}`).join('')}</div>
     <button class="kk-btn hijau" onclick="kkCetakPilihan()">🖨️ ${TL('طِبَاعَةٌ / PDF', 'Cetak / Simpan PDF')}</button>`;
 }
+
+function kkPilihLembar(k) { const D = darsSemester(k); document.querySelectorAll('.kk-lk-cb').forEach(c => { if (D.includes(+c.value)) c.checked = true; }); }
 
 function kkCetakPilihan() {
   const idx = [...document.querySelectorAll('.kk-lk-cb:checked')].map(c => +c.value);
