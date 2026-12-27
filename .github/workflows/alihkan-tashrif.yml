@@ -1,0 +1,46 @@
+name: Alihkan Tashrif
+on:
+  push:
+    paths: ['.github/workflows/alihkan-tashrif.yml']
+permissions:
+  contents: write
+jobs:
+  alihkan:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r
+          cd r
+          python3 - <<'E'
+          import re
+          def ubah(p, *x):
+              s = open(p, encoding='utf8').read()
+              for a, b in x:
+                  assert s.count(a) == 1, a
+                  s = s.replace(a, b)
+              open(p, 'w', encoding='utf8').write(s)
+          lama = re.search(r"  tashrif: 'https://script[^']+/exec',", open('sumber/isi.js', encoding='utf8').read()).group(0)
+          ubah('sumber/isi.js',
+              (lama, "  /* versi GitHub: lebih cepat dan bisa dibuka tanpa internet; datanya tetap di Google Sheet yang sama */\n  tashrif: '/tashrif-digital/',"),
+              ("Masuk dengan nama", "Masuk dengan kode santri dari ustadz"))
+          s = r"  if (/^\/sirah-digital\//.test(u.pathname)) return;" + "\n"
+          t = r"(\/|$)/.test(u.pathname)) { e.respondWith(fetch(r).catch(function () {"
+          ubah('sumber/sw.js',
+              (t + " return caches.match('/luring/'); })); return; }", t + "\n      /* Kitab at-Tashrif bisa dibuka tanpa internet: langsung ke aplikasinya */\n" + r"      return /^\/tashrif(\/|$)/.test(u.pathname) ? Response.redirect('/tashrif-digital/' + u.search, 302) : caches.match('/luring/');" + "\n    })); return; }"),
+              (s, s + r"  if (/^\/tashrif-digital\//.test(u.pathname)) { if (r.mode === 'navigate') e.respondWith(fetch(r).catch(function () { return caches.match('/luring/'); })); return; }" + "\n"))
+          E
+          node sumber/bangun.js
+          git checkout -q sitemap.xml
+          sha256sum -c <<'E'
+          fd577adc4dd0c5eff00973a6703a62e88f95059340f249b139b411fc4bf931d8  karya/tashrif/index.html
+          b8fbdaaeadf17b5a834146fce19a2e4db383a3f67b38c897ee6b852fec953a6b  sumber/isi.js
+          3b8265a3e5696360cb4a5fc1f3ef1a8c83579ec128a22ed3ca20e3966f23e02d  sw.js
+          f07070fbd5f859cc93d273f34e335cad18509aedc9db6f2e8225ec3995e78e4c  tashrif/index.html
+          E
+          git config user.name "Kitab at-Tashrif"; git config user.email "tashrif@users.noreply.github.com"
+          git add -A; git status --short
+          git commit -q -m "Alamat pendek /tashrif/ menuju Kitab at-Tashrif versi GitHub" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01GTC5HzDmCQaGKy9YhpyMji"
+          git push -q
