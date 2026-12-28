@@ -1,0 +1,28 @@
+name: Tashrif rupa baru
+on:
+  push:
+    paths: ['.github/workflows/tashrif-rupa.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r
+          curl -fsSL --retry 5 --retry-all-errors -o p.gz "https://drive.usercontent.google.com/download?id=1mQ0RxZ8Zgmn9Sebo6PtANVPpNVPKUYQr&export=download&confirm=t"
+          echo "1ec107c371b7e73e245905d48cb11d08c2c2a518c26a96e5f02349768c9ab24f  p.gz" | sha256sum -c
+          gunzip -c p.gz > p.patch
+          cd r; git apply --index ../p.patch
+          sha256sum -c <<'E'
+          bd3199260b917b93fc97d264b0f3f9a1ced50767a854c702fb17905dd8f984a4  tashrif-digital/index.html
+          00480033d1bc7571a4b42159b506777dae8cc2bcade94ce3ea63ca46a659810a  tashrif-digital/k8/index.html
+          3b4f9d2eca3e5adb7b1b8b5ede23891bf39305365281b3b2f17499db0bee25c1  tashrif-digital/setoran/index.html
+          f4d7640b8fa839e932f16b18cc298a52cd9d624840042e0edb3ddba9c9aed4c2  tashrif-digital/sw.js
+          E
+          git config user.name "Kitab at-Tashrif"; git config user.email "tashrif@users.noreply.github.com"
+          git commit -q -m "Kitab at-Tashrif: rupa baru untuk semua halaman" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01GTC5HzDmCQaGKy9YhpyMji"
+          git push -q || { git pull -q --rebase; git push -q; }
