@@ -1,0 +1,30 @@
+name: Tashrif rupa baru 3
+on:
+  push:
+    paths: ['.github/workflows/tashrif-rupa3.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r
+          curl -fsSL --retry 5 --retry-all-errors -o p.gz "https://drive.usercontent.google.com/download?id=1HQ2gl9gIJtL7JH5Fg6uvwQ0RzyneiCLD&export=download&confirm=t"
+          echo "ee8a67b493c131b4f6b1d1efc3b6eada9996251fd59dd8f9316b870c3acee7f5  p.gz" | sha256sum -c
+          gunzip -c p.gz > p.patch
+          cd r; git apply --index ../p.patch
+          sha256sum -c <<'E'
+          bd3199260b917b93fc97d264b0f3f9a1ced50767a854c702fb17905dd8f984a4  tashrif-digital/index.html
+          d0e9a2191a8e02604cf56d9850c486f757833c957e9e6b040e18a3ef64cb019c  tashrif-digital/k7/index.html
+          0895bb438047bb3e9fe9adda277fd387ed570211d0605b18433b492ce08ff57a  tashrif-digital/k8/index.html
+          451fca58a7d0fa95b58a49d6c73bcc42778e5839eb753b077755e5e889b815e6  tashrif-digital/k9/index.html
+          3b4f9d2eca3e5adb7b1b8b5ede23891bf39305365281b3b2f17499db0bee25c1  tashrif-digital/setoran/index.html
+          7822ed3f4a0bbb56e5bae3563b959120a2b4cf88048e8d9e6f1ebd76e0eca2b4  tashrif-digital/sw.js
+          E
+          git config user.name "Kitab at-Tashrif"; git config user.email "tashrif@users.noreply.github.com"
+          git commit -q -m "Kitab at-Tashrif: bagian 4 terbuka di semua dars, harakat tidak menyentuh garis tabel" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01GTC5HzDmCQaGKy9YhpyMji"
+          git push -q || { git pull -q --rebase; git push -q; }
