@@ -1,10 +1,10 @@
-/* Kitab at-Tashrif — pekerja luring, versi 3ba1b235c0 (disusun oleh tools/bangun.js)
+/* Kitab at-Tashrif — pekerja luring, versi 98390d9f83 (disusun oleh tools/bangun.js)
    Halaman dan huruf dibuka dari simpanan di HP: cepat, dan tetap jalan tanpa internet.
    Setiap versi baru diunduh utuh dulu, baru menggantikan yang lama. Panggilan ke Google Sheet tidak pernah disimpan.
    Berkas besar pemeriksa harakat (bunyi/) diurus sendiri oleh setoran/pekerja.js di simpanan "tashrif-bunyi-…". */
-const ISI = 'tashrif-isi-3ba1b235c0', HURUF = 'tashrif-huruf-f009581f', PUSTAKA = 'tashrif-pustaka';
+const ISI = 'tashrif-isi-98390d9f83', HURUF = 'tashrif-huruf-33dd2929', PUSTAKA = 'tashrif-pustaka';
 const DAFTAR = ["./","k7/","k8/","k9/","setoran/","setoran/pekerja.js","manifest.webmanifest","ikon-192.png","ikon-512.png"];
-const DAFTAR_HURUF = ["huruf/ibm-plex-sans-arabic-arabic-400-normal.woff2","huruf/ibm-plex-sans-arabic-arabic-700-normal.woff2","huruf/ibm-plex-sans-arabic-latin-400-normal.woff2","huruf/ibm-plex-sans-arabic-latin-700-normal.woff2","huruf/lalezar-arabic-400-normal.woff2","huruf/lalezar-latin-400-normal.woff2","huruf/scheherazade-new-arabic-400-normal.woff2","huruf/scheherazade-new-arabic-700-normal.woff2","huruf/scheherazade-new-latin-400-normal.woff2","huruf/scheherazade-new-latin-700-normal.woff2"];
+const DAFTAR_HURUF = ["huruf/amiri-arabic-400-normal.woff2","huruf/amiri-arabic-700-normal.woff2","huruf/amiri-latin-400-normal.woff2","huruf/amiri-latin-700-normal.woff2","huruf/noto-naskh-arabic-arabic-400-normal.woff2","huruf/noto-naskh-arabic-arabic-600-normal.woff2","huruf/noto-naskh-arabic-arabic-700-normal.woff2","huruf/noto-naskh-arabic-latin-400-normal.woff2","huruf/noto-naskh-arabic-latin-600-normal.woff2","huruf/noto-naskh-arabic-latin-700-normal.woff2"];
 const AKAR = new URL('./', self.location).pathname;
 
 self.addEventListener('install', e => e.waitUntil((async () => {
