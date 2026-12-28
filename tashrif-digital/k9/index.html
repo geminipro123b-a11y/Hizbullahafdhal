@@ -867,6 +867,32 @@ body.dark-mode .word-chip.special-change .word-arabic{color:#FF9B82}
 #ilalContainer,#dars-tab-amtsilah{margin-top:4px}
 
 /* ---------- laptop ---------- */
+/* peta lebar: tablet dan laptop */
+@media (min-width:700px){
+  .beranda{margin:0 0 12px;border-radius:14px}
+  .peta-atas{position:absolute;z-index:3;inset:14px 20px auto 20px;justify-content:space-between;padding:0;pointer-events:none}
+  .peta-atas>*{pointer-events:auto}
+  .beranda{position:relative}
+  .peta-judul{display:block;margin:0;font-size:clamp(1.1rem,2.1vw,1.75rem);line-height:1.4;color:#fff}
+  .peta-sem{position:absolute;left:34%}
+  .peta-dars{width:4.7cqw;height:4.7cqw}
+  .peta-dars .bintang{font-size:1.75cqw}
+  .peta-dars .bintang::before{inset:.24cqw}
+  .peta-dars .bintang .ik{width:2.4cqw;height:2.4cqw}
+  .peta-dars b{font-size:2.15cqw}
+  .peta.dua .peta-dars{width:5.4cqw;height:5.4cqw}
+  .peta.dua .peta-dars .bintang{font-size:2cqw}
+  .peta.dua .peta-dars b{font-size:2.35cqw}
+  .peta .peta-dars.kini{width:5.8cqw;height:5.8cqw}
+  .peta-dars.kini .bintang{outline:0}
+  .peta-dars.kini::before{content:'';position:absolute;inset:-.7cqw;border-radius:50%;border:.28cqw solid var(--kuning)}
+  .medali b{font-size:calc(6.2cqw*var(--skala,1))}
+  .peta-panel{grid-template-columns:auto minmax(120px,1fr) auto;gap:20px;padding:10px 20px}
+  .peta-maju{display:flex;align-items:center;gap:14px;justify-content:center}
+  .keping9{grid-column:auto;grid-row:auto;width:min(340px,100%);gap:5px}
+  .keping9 i{height:11px}
+  .peta-panel .tombol-utama{grid-column:auto;grid-row:auto}
+}
 @media (min-width:1000px){
   body{padding:0 var(--bilah) 0 0}
   header{position:fixed;inset:0 0 0 auto;z-index:150;width:var(--bilah);height:100vh;flex-direction:column;align-items:stretch;gap:10px;padding:14px 10px 10px;overflow-y:auto;scrollbar-width:none}
@@ -891,29 +917,6 @@ body.dark-mode .word-chip.special-change .word-arabic{color:#FF9B82}
   .mushaf-header{padding-inline-end:200px}
   .mushaf-header::after{width:182px}
 
-  .beranda{margin:0 0 12px;border-radius:14px}
-  .peta-atas{position:absolute;z-index:3;inset:14px 20px auto 20px;justify-content:space-between;padding:0;pointer-events:none}
-  .peta-atas>*{pointer-events:auto}
-  .beranda{position:relative}
-  .peta-judul{display:block;margin:0;font-size:1.75rem;line-height:1.4;color:#fff}
-  .peta-sem{position:absolute;left:36%}
-  .peta-dars{width:4.7cqw;height:4.7cqw}
-  .peta-dars .bintang{font-size:1.75cqw}
-  .peta-dars .bintang::before{inset:.24cqw}
-  .peta-dars .bintang .ik{width:2.4cqw;height:2.4cqw}
-  .peta-dars b{font-size:2.15cqw}
-  .peta.dua .peta-dars{width:5.4cqw;height:5.4cqw}
-  .peta.dua .peta-dars .bintang{font-size:2cqw}
-  .peta.dua .peta-dars b{font-size:2.35cqw}
-  .peta .peta-dars.kini{width:5.8cqw;height:5.8cqw}
-  .peta-dars.kini .bintang{outline:0}
-  .peta-dars.kini::before{content:'';position:absolute;inset:-.7cqw;border-radius:50%;border:.28cqw solid var(--kuning)}
-  .medali b{font-size:calc(6.2cqw*var(--skala,1))}
-  .peta-panel{grid-template-columns:auto minmax(120px,1fr) auto;gap:20px;padding:10px 20px}
-  .peta-maju{display:flex;align-items:center;gap:14px;justify-content:center}
-  .keping9{grid-column:auto;grid-row:auto;width:min(340px,100%);gap:5px}
-  .keping9 i{height:11px}
-  .peta-panel .tombol-utama{grid-column:auto;grid-row:auto}
 
   #page-dars.active{display:grid;grid-template-columns:262px minmax(0,1fr);gap:16px;align-items:start}
   .dars-pilih{position:sticky;top:14px;display:flex;flex-direction:column;max-height:calc(100vh - 28px);margin:0}
@@ -944,7 +947,9 @@ body.dark-mode .word-chip.special-change .word-arabic{color:#FF9B82}
   .kata-panel{margin-top:10px;padding:12px 16px 14px;border-radius:12px}
 }
 @media (min-width:1000px) and (max-width:1180px){.dars-badan{grid-template-columns:minmax(0,1fr) 250px}.roda{width:206px}#page-dars.active{grid-template-columns:244px minmax(0,1fr)}}
-@media (min-width:640px) and (max-width:999px){.beranda .peta{width:min(100%,560px);margin:0 auto}.dars-badan{grid-template-columns:1fr 1fr}.dars-kata b{font-size:3.4rem}}
+@media (min-width:640px) and (max-width:999px){.dars-badan{grid-template-columns:1fr 1fr}.dars-kata b{font-size:3.4rem}}
+@media (min-width:640px) and (max-width:699px){.beranda .peta{width:min(100%,560px);margin:0 auto}}
+@media (min-width:700px) and (max-width:999px){.peta-panel{gap:12px;padding:10px 14px}.peta-dars::after{content:'';position:absolute;inset:-6px}.peta-sem button{padding:4px 11px}}
 
 /* ---------- pelajaran: kaidah, i'lal, contoh ---------- */
 .ilal-box,.kaidah-card{border:1px solid var(--garis);border-radius:12px;background:var(--card-bg);padding:14px 18px 16px;margin-bottom:14px;box-shadow:none}
@@ -1284,6 +1289,14 @@ table.jadwal-table td:hover{background:var(--abu)}
   .pres-kepala span{white-space:nowrap}
 }
 body.dark-mode .kk-nama{color:var(--kuning)}
+/* tablet mendatar: daftar dars di atas, bukan di samping */
+@media (min-width:1000px) and (max-width:1139px){
+  #page-dars.active{display:block}
+  .dars-pilih{position:static;max-height:none;margin-bottom:10px}
+  .dars-selector{display:flex;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}
+  .dars-pill{flex:none;padding-inline-end:12px}
+  .tata-dua{grid-template-columns:250px minmax(0,1fr)}
+}
 </style>
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../huruf/ibm-plex-sans-arabic-arabic-400-normal.woff2">
@@ -2546,7 +2559,7 @@ function jalanPeta(T) {
 function renderBeranda() {
   const box = document.getElementById('beranda');
   if (!box) return;
-  const lebar = matchMedia('(min-width:1000px)').matches, P = lebar ? PETA_LEBAR : PETA_HP, i = currentDarsIndex, D = darsSemester(semesterTampil), q = D.indexOf(i), selesai = bagianSelesai(i), jml = selesai.filter(Boolean).length, lanjut = selesai.indexOf(false);
+  const lebar = matchMedia('(min-width:700px)').matches, P = lebar ? PETA_LEBAR : PETA_HP, i = currentDarsIndex, D = darsSemester(semesterTampil), q = D.indexOf(i), selesai = bagianSelesai(i), jml = selesai.filter(Boolean).length, lanjut = selesai.indexOf(false);
   const T = lebar ? titikPeta(D.length) : [];
   const bintang = (j, x, y, kini) => { const s = bagianSelesai(j), n = s.filter(Boolean).length, kunci = window.fiturLabelKunci && fiturLabelKunci(j); return `<button type="button" class="peta-dars ${kini ? 'kini' : ''} ${y > P.h * .68 ? 'pasir' : ''}" data-warna="${warnaDars(j)}" style="left:${(x / P.w * 100).toFixed(2)}%;top:${(y / P.h * 100).toFixed(2)}%" onclick="bukaDars(${j})" aria-label="${esc(lessonsData[j].title)}" title="${esc(lessonsData[j].title)}"><span class="bintang">${kunci ? ikon('lock') : n === 9 ? ikon('check') : angkaArab(j + 1)}</span><b>${esc(formatDisplayArabic(namaFiil(j)))}</b></button>`; };
   const dekat = lebar ? D.map((j, k) => bintang(j, ...T[k], j === i)) : [...P.sebelum.map((t, k) => q - 1 - k >= 0 ? bintang(D[q - 1 - k], ...t) : ''), ...P.sesudah.map((t, k) => D[q + 1 + k] !== undefined ? bintang(D[q + 1 + k], ...t) : '')];
@@ -2562,7 +2575,7 @@ function renderBeranda() {
       <div class="peta-maju"><span class="keping9" aria-hidden="true">${selesai.map(a => `<i class="${a ? 'on' : ''}"></i>`).join('')}</span><b>${jml ? angkaArab(jml) + ' مِنْ ٩' : 'تِسْعُ قِطَعٍ'}</b></div>
       <button type="button" class="tombol-utama" onclick="bukaDars(${lanjut < 0 && berikut !== undefined ? berikut : i}, ${lanjut < 0 ? 0 : lanjut})"><span>${esc(formatDisplayArabic(ajakan[0]))}<span class="tr">${ajakan[1]}</span></span>${ikon('chevron-left')}</button></div>`;
 }
-if (window.matchMedia) matchMedia('(min-width:1000px)').addEventListener('change', () => { renderBeranda(); aturRangka(); });
+if (window.matchMedia) { matchMedia('(min-width:700px)').addEventListener('change', renderBeranda); matchMedia('(min-width:1000px)').addEventListener('change', aturRangka); }
 
 /** Buka satu dars dari peta (atau halaman lain), langsung di bagian tertentu. */
 function bukaDars(i, k) {

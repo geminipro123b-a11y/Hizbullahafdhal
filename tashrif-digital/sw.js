@@ -1,8 +1,8 @@
-/* Kitab at-Tashrif — pekerja luring, versi df9ed5b655 (disusun oleh tools/bangun.js)
+/* Kitab at-Tashrif — pekerja luring, versi 21ec321ef1 (disusun oleh tools/bangun.js)
    Halaman dan huruf dibuka dari simpanan di HP: cepat, dan tetap jalan tanpa internet.
    Setiap versi baru diunduh utuh dulu, baru menggantikan yang lama. Panggilan ke Google Sheet tidak pernah disimpan.
    Berkas besar pemeriksa harakat (bunyi/) diurus sendiri oleh setoran/pekerja.js di simpanan "tashrif-bunyi-…". */
-const ISI = 'tashrif-isi-df9ed5b655', HURUF = 'tashrif-huruf-f009581f', PUSTAKA = 'tashrif-pustaka';
+const ISI = 'tashrif-isi-21ec321ef1', HURUF = 'tashrif-huruf-f009581f', PUSTAKA = 'tashrif-pustaka';
 const DAFTAR = ["./","k7/","k8/","k9/","setoran/","setoran/pekerja.js","manifest.webmanifest","ikon-192.png","ikon-512.png"];
 const DAFTAR_HURUF = ["huruf/ibm-plex-sans-arabic-arabic-400-normal.woff2","huruf/ibm-plex-sans-arabic-arabic-700-normal.woff2","huruf/ibm-plex-sans-arabic-latin-400-normal.woff2","huruf/ibm-plex-sans-arabic-latin-700-normal.woff2","huruf/lalezar-arabic-400-normal.woff2","huruf/lalezar-latin-400-normal.woff2","huruf/scheherazade-new-arabic-400-normal.woff2","huruf/scheherazade-new-arabic-700-normal.woff2","huruf/scheherazade-new-latin-400-normal.woff2","huruf/scheherazade-new-latin-700-normal.woff2"];
 const AKAR = new URL('./', self.location).pathname;
