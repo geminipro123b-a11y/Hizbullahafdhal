@@ -8,7 +8,7 @@ const petik = t => String(t).replace(/(\w)'(\w)/g, '$1’$2').replace(/'/g, '’
 const rapiArti = t => { const r = kecil(petik(t).replace(/\s*\/\s*/g, ', ').replace(' (satu-satunya contoh di kitab)', '')); return r.charAt(0).toUpperCase() + r.slice(1); };
 const campur = t => petik(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/[\u0600-\u06ff][\u0600-\u06ff\s]*[\u0600-\u06ff]|[\u0600-\u06ff]/g, m => ar(m));
 
-module.exports = function ({ KM, H, tulis, kepala, bilah, kaki, esc, lafal, VER, SITUS }) {
+module.exports = function ({ buku, KM, H, tulis, kepala, bilah, kaki, esc, lafal, VER, SITUS }) {
   /* ---------- data ---------- */
   const harian = new Set(H.k.map(k => k.id)), P = KM.d.map(d => {
     const s = d.s.filter(c => c[0] > 0), no = new Map(); let n = 0; d.s.forEach((c, i) => { if (c[0] > 0) no.set(i, n++); });
@@ -135,7 +135,7 @@ ${bilah(false, '/kamus/')}
     ${d.ilal.length ? `<section class="catat"><h2>Yang berubah pada fi’il ini</h2><ul>${d.ilal.map(x => `<li><p class="wa"><span lang="ar">${x.w}</span><span class="dr">asalnya <span lang="ar">${x.a}</span></span></p><p>${campur(x.id)}</p></li>`).join('')}</ul></section>` : ''}
     ${d.catatan.length ? `<section class="catat"><h2>Tentang bab ini</h2><ul>${d.catatan.map(x => `<li><p>${campur(x.id)}</p></li>`).join('')}</ul></section>` : ''}
     <section class="catat"><h2>Contoh fi’il yang berpola sama</h2><ul class="contoh-f">${d.contoh.map(x => `<li><span lang="ar">${[x[0], x[1], x[2]].filter(Boolean).join(' ')}</span><span>${rapiArti(x[3])}</span></li>`).join('')}</ul></section>
-    <div class="aksi"><a class="tombol" href="/tashrif/?kelas=${kelas}">Buka di aplikasi, kelas ${kelas}</a><a class="ke-latihan" href="/latihan/?f=${d.id}" data-dasar="/latihan/">Cetak lembar latihan</a>${harian.has(d.id) ? `<a href="/kata/?k=${d.id}">Latihan dengan fi’il ini</a>` : ''}<a href="https://wa.me/?text=${encodeURIComponent(`Tashrif ${d.m} ${d.m2}${d.bab ? '' : ' (' + kecil(d.artiR) + ')'}:\n${SITUS}${url}`)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a></div>
+    <div class="aksi"><a class="tombol" href="/tashrif/?kelas=${kelas}">Buka di aplikasi, kelas ${kelas}</a><a href="/buku/${buku.DI[d.id].k}/#h${buku.DI[d.id].h}">Buku kelas ${buku.DI[d.id].k}, halaman ${buku.DI[d.id].h}</a><a class="ke-latihan" href="/latihan/?f=${d.id}" data-dasar="/latihan/">Cetak lembar latihan</a>${harian.has(d.id) ? `<a href="/kata/?k=${d.id}">Latihan dengan fi’il ini</a>` : ''}<a href="https://wa.me/?text=${encodeURIComponent(`Tashrif ${d.m} ${d.m2}${d.bab ? '' : ' (' + kecil(d.artiR) + ')'}:\n${SITUS}${url}`)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a></div>
     <p class="keliru">Menemukan harakat atau penjelasan yang keliru? <a href="mailto:hizbullahafdhal@urwahbinzubair.sch.id?subject=${encodeURIComponent(`Koreksi Kamus Tashrif: ${d.m} ${d.m2}`)}&amp;body=${encodeURIComponent(`Halaman: ${SITUS}${url}\nBentuk yang keliru: \nSeharusnya: `)}">Kirim koreksinya</a>, supaya kamus ini makin baik.</p>
   </div>
 </main>

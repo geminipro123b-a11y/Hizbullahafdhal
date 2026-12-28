@@ -2,8 +2,8 @@
    Halaman selalu diambil dari internet lebih dulu, jadi pembaruan langsung terlihat.
    Simpanan di perangkat hanya dipakai bila sambungan putus atau sangat lambat.
    Berkas ini disusun oleh sumber/bangun.js. */
-var VERSI = "0d4809bc", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
-var DAFTAR = ["/","/kata/","/peta/","/nafas/","/luring/","/aset/gaya.css?v=0d4809bc","/aset/situs.js?v=0d4809bc","/aset/data.js?v=0d4809bc","/aset/data-peta.js?v=0d4809bc","/aset/harian.js?v=0d4809bc","/aset/pengaturan.js","/aset/ikon.svg","/aset/font/alegreya-latin-500-normal.woff2","/aset/font/alegreya-latin-700-normal.woff2","/aset/font/alegreya-sans-latin-400-normal.woff2","/aset/font/alegreya-sans-latin-500-normal.woff2","/aset/font/alegreya-sans-latin-700-normal.woff2","/aset/font/amiri-arabic-400-normal.woff2"];
+var VERSI = "b6e0297e", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
+var DAFTAR = ["/","/kata/","/peta/","/nafas/","/luring/","/aset/gaya.css?v=b6e0297e","/aset/situs.js?v=b6e0297e","/aset/data.js?v=b6e0297e","/aset/data-peta.js?v=b6e0297e","/aset/harian.js?v=b6e0297e","/aset/pengaturan.js","/aset/ikon.svg","/aset/font/alegreya-latin-500-normal.woff2","/aset/font/alegreya-latin-700-normal.woff2","/aset/font/alegreya-sans-latin-400-normal.woff2","/aset/font/alegreya-sans-latin-500-normal.woff2","/aset/font/alegreya-sans-latin-700-normal.woff2","/aset/font/amiri-arabic-400-normal.woff2"], BUKU = 'buku-shorof', EDISI = ["18ed1b68","94e2a448","7e0b7e67"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(INTI).then(function (c) { return c.addAll(DAFTAR); }).then(function () { return self.skipWaiting(); }));
@@ -14,6 +14,9 @@ self.addEventListener('activate', function (e) {
     return Promise.all(n.filter(function (x) { return x.indexOf('situs-') === 0 && x !== INTI; }).map(function (x) { return caches.delete(x); }));
   }).then(function () { return caches.open(BUKA); }).then(function (c) {
     return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { var v = new URL(r.url).searchParams.get('v'); return v && v !== VERSI; }).map(function (r) { return c.delete(r); })); });
+  }).then(function () { return caches.open(BUKU); }).then(function (c) {
+    /* halaman dari edisi buku yang lama dibuang */
+    return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { return EDISI.indexOf(new URL(r.url).searchParams.get('b')) < 0; }).map(function (r) { return c.delete(r); })); });
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -26,6 +29,13 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET' || u.origin !== self.location.origin || r.headers.has('range')) return;
   /* aplikasi yang punya pekerja sendiri di foldernya */
   if (/^\/sirah-digital\//.test(u.pathname)) return;
+  /* PDF buku besar, jadi tidak disimpan. Gambar halamannya disimpan sekali di BUKU, dan alamatnya berganti kalau bukunya direvisi. */
+  if (/^\/buku\//.test(u.pathname)) {
+    if (/\.pdf$/.test(u.pathname)) return;
+    if (u.searchParams.has('b')) {
+      e.respondWith(caches.open(BUKU).then(function (c) { return c.match(r).then(function (j) { return j || fetch(r).then(function (b) { if (b.status === 200) tunggu(e, c.put(r, b.clone()).catch(function () {})); return b; }); }); })); return;
+    }
+  }
   if (/^\/tashrif-digital\//.test(u.pathname)) { if (r.mode === 'navigate') e.respondWith(fetch(r).catch(function () { return caches.match('/luring/'); })); return; }
 
   if (r.mode === 'navigate') {

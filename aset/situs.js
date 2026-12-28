@@ -176,7 +176,7 @@
 
   /* ---------- kata hari ini: berganti tiap tengah malam WITA ---------- */
   function urutHari(n, mulai) { var h = Math.floor((Date.now() + 288e5) / 864e5) - mulai; return ((h % n) + n) % n; }
-  var cuplik = $('.kata-kini');
+  var cuplik = $('#cuplik-kata');
   if (cuplik && D && D.harian) { var kk = D.harian.k[urutHari(D.harian.k.length, D.harian.mulai)]; $('[lang=ar]', cuplik).textContent = kk[0]; $('.ark', cuplik).textContent = '“' + kk[1] + '”'; }
 
   var harian = $('.harian'), DH = window.HARIAN;

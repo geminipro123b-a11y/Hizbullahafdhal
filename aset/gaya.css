@@ -239,6 +239,14 @@ dialog.besar button{position:fixed;right:1rem;top:1rem;background:var(--malam);b
 
 .cari-kini{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:.9rem}
 .latih-kini{margin-top:.9rem}
+.buku-kini{gap:.4rem 1.6rem}
+.buku-kini .sp{display:flex;align-items:flex-end;padding-left:.2rem}
+.buku-kini .sp img{width:4.1rem;height:auto;border-radius:.2rem;box-shadow:0 .25rem .7rem -.1rem rgba(42,27,13,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.buku-kini .sp img+img{margin-left:-1.25rem}
+.buku-kini:hover .sp img:first-child{transform:translateX(-.25rem) rotate(-3deg)}.buku-kini:hover .sp img:last-child{transform:translateX(.25rem) rotate(3deg)}
+.kata-kini.buku-kini .isi-kk{display:grid;gap:.25rem}
+.buku-kini .ark{font-size:1.65rem}
+@media (max-width:52rem){.kata-kini.buku-kini{grid-template-columns:auto minmax(0,1fr)}.kata-kini.buku-kini .isi-kk{grid-column:auto;order:0}.buku-kini .ajk{grid-column:1/-1;margin-top:.3rem}.buku-kini .sp img{width:3.1rem}.buku-kini .sp img+img{margin-left:-1.5rem}.buku-kini .ark{font-size:1.4rem}}
 .cari-kini label{display:grid;gap:.1rem;line-height:1.35}
 .cari-kini .isian{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
 .cari-kini input{width:100%;min-width:0;height:3.2rem;padding:0 1rem;border:1px solid var(--garis);border-radius:.5rem;background:#fffaf0;color:#2a1b0d;font-family:var(--arab),var(--isi);font-size:1.7rem;line-height:1.3;-webkit-appearance:none;appearance:none}

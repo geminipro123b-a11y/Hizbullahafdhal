@@ -137,7 +137,8 @@
 .guna-l li{border-top:1px solid var(--teks);padding-top:1rem}
 .guna-l h3{font-family:var(--judul);font-weight:700;font-size:1.6rem;line-height:1.15}
 .guna-l p{margin:.5rem 0 .8rem;max-width:32em}
-.info-l .catatan{margin-top:2.4rem;max-width:62em}
+.info-l .ke-buku{margin-top:2.6rem;max-width:62em}
+.info-l .catatan{margin-top:1.2rem;max-width:62em}
 
 @media (max-width:64rem){
   .latihan{display:block}

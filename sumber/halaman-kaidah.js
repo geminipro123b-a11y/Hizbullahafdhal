@@ -29,7 +29,7 @@ function wakil(L, maks) {
   return Array.from({ length: maks }, (_, i) => a[Math.round(i * (a.length - 1) / (maks - 1))]);
 }
 
-module.exports = function ({ P, tulis, kepala, bilah, kaki, esc, VER, SITUS }) {
+module.exports = function ({ BK, P, tulis, kepala, bilah, kaki, esc, VER, SITUS }) {
   const U = pemakaian(P), ribu = n => n.toLocaleString('id-ID');
   /* tombol contoh. Bacaan latinnya hanya untuk pembaca layar, karena tidak semua perangkat bisa membacakan huruf Arab. */
   const rantai = (c, isi, data) => `<button class="rantai" type="button" aria-pressed="false" data-a="${c.a}"${data || ''} data-k="${c.w.map(x => x[1]).join('|')}" data-t="${esc(c.w.map(x => x[2]).join('|'))}" data-n="${c.w.map(x => x[3] || '').join('|')}"${c.s ? ` data-s="${c.s}"` : ''}>${isi || `<span lang="ar">${c.w.map(x => `<b>${x[0]}</b>`).join(c.p ? `<i class="pj">${c.p}</i>` : '<i aria-hidden="true">←</i>')}</span>`}<span class="sr"> (${esc(c.w.map(x => A.baca(x[0])).join(c.p ? ` ${c.p} ` : ' menjadi '))})</span></button>`;
@@ -93,7 +93,7 @@ ${LAIN.map(lain).join('\n')}
 
     <section class="catat">
       <p>${ribu(jmlKata)} bentuk di Kamus Tashrif mengikuti kaidah-kaidah di halaman ini. Di kamus, setiap langkah perubahan menyebut nomor kaidahnya.</p>
-      <div class="aksi"><a class="tombol" href="/kamus/">Cari kata di kamus</a><button class="cetak" type="button">Cetak semua kaidah</button></div>
+      <div class="aksi"><a class="tombol" href="/kamus/">Cari kata di kamus</a><button class="cetak" type="button">Cetak semua kaidah</button><a href="/buku/8/#h${BK[8].isi.flatMap(b => b.isi).find(x => /^Ringkasan kaidah 11/.test(x.t)).h}">Ringkasannya di buku kelas 8</a></div>
       <p class="keliru">Menemukan bunyi atau contoh yang keliru? <a href="mailto:hizbullahafdhal@urwahbinzubair.sch.id?subject=${encodeURIComponent('Koreksi halaman Kaidah I’lal')}&amp;body=${encodeURIComponent('Nomor kaidah: \nYang keliru: \nSeharusnya: ')}">Kirim koreksinya</a>.</p>
     </section>
   </div>

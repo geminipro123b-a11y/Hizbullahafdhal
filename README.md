@@ -17,15 +17,30 @@ Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu klik **Commit changes**. 
 | Kata hari ini: arti, bentuk, dan urutannya | `sumber/harian.json`, lalu susun ulang (lihat **Folder sumber**) |
 | Peta Sirah: peristiwa, letak, dan ceritanya | `sumber/isi.js`, bagian `kisah` (halaman utama) dan `tambahan` (hanya di `/peta/`), lalu susun ulang |
 | Kamus Tashrif: kata, wazan, dan asal-usulnya | `sumber/kamus.json`, dibuat dari data aplikasi Kitab at-Tashrif. Lihat **Kamus Tashrif** |
+| Buku Pelajaran Shorof: PDF, gambar halaman, dan daftar isinya | dibuat dari PDF-nya. Lihat **Buku Pelajaran Shorof** |
 | Kaidah i'lal: bunyi, penjelasan, dan contohnya | `sumber/isi-kaidah.js`, lalu susun ulang |
 | Lembar latihan: isinya ikut kamus, tata letaknya sendiri | `aset/latihan.css` untuk ukuran dan garis, `aset/latihan.js` untuk susunan dan kalimat perintahnya, lalu susun ulang |
 | Tentang saya: pendidikan, mengajar, pelatihan | `sumber/isi.js`, bagian `tentang`, lalu susun ulang |
 
-Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/kamus.js`, `aset/kaidah.js`, `aset/kaidah.css`, `aset/latihan.js`, `aset/latihan.css`, `aset/data.js`, `aset/data-peta.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
+Gaya dan skrip (`aset/gaya.css`, `aset/situs.js`, `aset/kamus.js`, `aset/kaidah.js`, `aset/kaidah.css`, `aset/latihan.js`, `aset/latihan.css`, `aset/buku.js`, `aset/buku.css`, `aset/data.js`, `aset/data-peta.js`, `aset/harian.js`) jangan diubah langsung. Ubah lewat `sumber/bangun.js`, supaya nomor versinya ikut berganti dan pengunjung lama tidak memakai simpanan yang lama.
 
 Halaman **Tentang saya** (`/tentang/`) sengaja belum ditautkan selama isiannya masih kosong. Begitu semua isian di `sumber/isi.js` terisi dan situs disusun ulang, halaman itu masuk ke menu, peta situs, dan boleh ditampilkan Google.
 
 Berkas `googled5a6dd5f7d7f635d.html` adalah bukti kepemilikan situs untuk Google Search Console. Jangan dihapus.
+
+## Buku Pelajaran Shorof
+
+`/buku/` berisi rak tiga buku, dan `/buku/7/`, `/buku/8/`, `/buku/9/` untuk membacanya. PDF di folder `buku` sama persis dengan berkas aslinya. Gambar setiap halaman di `buku/7/h/` dan seterusnya dibuat dari PDF itu.
+
+Setiap halaman punya alamat. `/buku/8/#h23` membuka buku kelas 8 di halaman 23.
+
+Kalau bukunya direvisi, mengganti PDF-nya saja belum cukup, karena yang dibaca di layar adalah gambarnya:
+
+1. Siapkan tiga PDF dalam satu folder dengan nama `Pelajaran Shorof Kelas 7 2026-2027 - Modern.pdf`, begitu juga kelas 8 dan 9.
+2. Buka `sumber/alat-kamus.zip`, lalu jalankan `python3 buku.py <folder PDF> <folder situs>`. Perlu `pip install pymupdf pillow`, dan waktunya sekitar 20 menit.
+3. Salin `buku.json` yang dihasilkan ke folder `sumber`, lalu susun ulang situsnya.
+
+Daftar isi diambil dari penanda (bookmark) di PDF. Judul setiap dars harus tetap berbentuk `Dars 4: رَمَى يَرْمِي (Naqish)` supaya terpasang ke Kamus Tashrif. Kunci tadribat untuk guru tidak disimpan di sini.
 
 ## Kamus Tashrif
 
@@ -63,7 +78,7 @@ Aplikasi Sirah versi web, terpisah dari situs ini. `sumber/bangun.js` dan `sw.js
 
 ## Tanpa internet
 
-`sw.js` menyimpan halaman utama, Kata hari ini, Peta Sirah, dan NAFAS di perangkat pengunjung, supaya tetap terbuka saat internet putus. Kamus dan halaman lain ikut tersimpan setelah pernah dibuka. Selama ada internet, halaman terbaru selalu diambil dari GitHub.
+`sw.js` menyimpan halaman utama, Kata hari ini, Peta Sirah, dan NAFAS di perangkat pengunjung, supaya tetap terbuka saat internet putus. Kamus, halaman buku, dan halaman lain ikut tersimpan setelah pernah dibuka. PDF bukunya tidak ikut disimpan. Selama ada internet, halaman terbaru selalu diambil dari GitHub.
 
 ## Kalau NAFAS diganti dengan versi baru
 

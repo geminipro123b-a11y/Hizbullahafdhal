@@ -59,6 +59,7 @@ ${bilah(false, '/latihan/')}
       <li><h3>Bentuk pokok</h3><p>Untuk setoran hafalan. Lima fi’il berpola sama dalam satu halaman, dari madhi sampai mudhari’ majhul.</p><a href="/latihan/?j=pokok&amp;f=istaana,istaana.istafaada,istaana.istaqaama,istaana.istajaaba,istaana.istathaala" data-lembar="POKOK">Coba dengan <span lang="ar">اِسْتَعَانَ</span></a></li>
       <li><h3>Soal acak</h3><p>Untuk ulangan. Empat paket dengan kata yang berbeda, supaya santri yang duduk bersebelahan tidak mengerjakan soal yang sama.</p><a href="/latihan/?j=soal&amp;dari=radda&amp;sampai=raa&amp;pk=4" data-lembar="?j=soal&amp;dari=radda&amp;sampai=raa&amp;pk=4">Coba empat paket kelas 8</a></li>
     </ul>
+    <p class="ke-buku">Ingin soal yang sudah tersusun per dars? Setiap dars di <a href="/buku/">buku Pelajaran Shorof</a> ditutup tadribat berisi 18 soal, dan halamannya bisa dicetak satu per satu.</p>
     <p class="catatan">Di jendela cetak, pilih printer atau Simpan sebagai PDF. Kalau tepi lembarnya terpotong, pilih margin Tidak ada dan skala 100%. Tautan yang disalin menyimpan semua pilihan, kecuali nama sekolah dan judul lembar.</p>
   </div>
 </section>
