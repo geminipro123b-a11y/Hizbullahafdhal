@@ -78,7 +78,7 @@ Aplikasi Sirah versi web, terpisah dari situs ini. `sumber/bangun.js` dan `sw.js
 
 ## Tanpa internet
 
-`sw.js` menyimpan halaman utama, Kata hari ini, Peta Sirah, dan NAFAS di perangkat pengunjung, supaya tetap terbuka saat internet putus. Kamus, halaman buku, dan halaman lain ikut tersimpan setelah pernah dibuka. PDF bukunya tidak ikut disimpan. Selama ada internet, halaman terbaru selalu diambil dari GitHub.
+`sw.js` menyimpan halaman utama, Kata hari ini, Peta Sirah, dan NAFAS di perangkat pengunjung, supaya tetap terbuka saat internet putus. Kamus, halaman buku, dan halaman lain ikut tersimpan setelah pernah dibuka. PDF bukunya tidak ikut disimpan. Selama ada internet, halaman selalu ditanyakan ke server lebih dulu, jadi pembaruan langsung terlihat. Tab yang lama terbuka membaca `/versi.txt` saat dilihat lagi, lalu memuat ulang sendiri kalau ada versi baru. Selama ada internet, halaman terbaru selalu diambil dari GitHub.
 
 ## Kalau NAFAS diganti dengan versi baru
 

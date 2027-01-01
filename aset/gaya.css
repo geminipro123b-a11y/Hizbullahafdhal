@@ -148,6 +148,17 @@ dialog.pintu .kls a:hover{background:var(--emas);color:#1b1209}
   .ajak-hp{display:block;margin-left:auto;color:var(--emas)}
   .pembuka .langkah{display:none}
 }
+/* jalan pintas: tampil hanya selama menu atas terlipat (HP dan tablet) */
+.cepat{display:none}
+@media (max-width:66rem) and (min-height:32.01rem){
+  .cepat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;grid-area:2/1/3/-1;width:100%;max-width:36rem}
+  .cepat a{display:grid;justify-items:center;align-content:end;gap:.3rem;min-height:4.3rem;padding:.55rem .2rem .5rem;border:1px solid rgba(244,234,214,.22);border-radius:.6rem;background:rgba(244,234,214,.05);color:var(--kertas);text-decoration:none;font-weight:700;font-size:1.08rem;line-height:1.15}
+  .cepat a:hover,.cepat a:active{border-color:var(--emas);background:rgba(244,234,214,.1)}
+  .cepat .seni{height:1.75rem;width:auto;max-width:86%;object-fit:contain}
+}
+@media (min-width:48.01rem) and (max-width:66rem) and (min-height:32.01rem){.pembuka .bawah{grid-template-rows:minmax(13rem,1fr) auto;gap:1.3rem 3rem;min-height:0}.pembuka .naskah{grid-area:1/1}.pembuka .bawah>div:last-child{grid-area:1/2}}
+/* barisnya dipesan setinggi teks yang terpanjang, supaya hurufnya menyusut dan tidak pernah bertumpuk dengan tulisan */
+@media (max-width:48rem) and (min-height:32.01rem){.pembuka .bawah{grid-template-rows:minmax(var(--tn,13.4rem),1fr) auto auto;gap:1.15rem;min-height:0}}
 @media (max-width:24rem){.pembuka .legenda{gap:.8rem}}
 @media (max-width:21rem){.ajak-hp{display:none}}
 @media (max-height:32rem){.pembuka .bawah{min-height:9.5rem}.pembuka h1{font-size:2.4rem}.pembuka .naskah p{margin-top:.4rem;font-size:1.05rem}}
@@ -749,3 +760,10 @@ kbd{display:inline-block;min-width:2rem;padding:.12rem .5rem;border:1px solid va
   .js .muncul .h{opacity:1;transform:none}
 }
 @media print{.bar,.pembuka .langkah,dialog{display:none}}
+
+/* ---------- pemberitahuan versi baru ---------- */
+.kabar-baru{position:fixed;z-index:60;top:calc(var(--bar) + .7rem);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.4rem .7rem;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 2*var(--tepi));padding:.6rem .6rem .6rem 1.1rem;border-radius:.7rem;background:#fbf5e6;color:#2a1c0e;box-shadow:0 .9rem 2.4rem rgba(14,9,4,.34);font-size:1.05rem;line-height:1.3}
+.kabar-baru button{font:inherit;min-height:2.6rem;padding:.2rem .95rem;border-radius:.45rem;border:0;cursor:pointer}
+.kabar-baru .muat{background:#7c5512;color:#fff;font-weight:700}
+.kabar-baru .nanti{background:none;color:#5d4526;text-decoration:underline;text-underline-offset:.2em}
+@media print{.kabar-baru{display:none}}

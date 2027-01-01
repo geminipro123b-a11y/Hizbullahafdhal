@@ -14,7 +14,8 @@ const BK = JSON.parse(fs.readFileSync(bahan('build/buku.json'), 'utf8')), JSB = 
 const tulis = (f, s) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 const rapat = s => s.replace('&', '&amp;').replace(/at-Tashrif/g, '<span style="white-space:nowrap">at-Tashrif</span>').replace(/Guru–Musyrif/g, '<span style="white-space:nowrap">Guru–Musyrif</span>');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const VER = require('crypto').createHash('sha1').update(fs.readFileSync(CSS)).update(fs.readFileSync(JS)).update(JSON.stringify(K)).update(JSON.stringify(P)).update(JSON.stringify(kisah)).update(JSON.stringify(kisahPenuh)).update(JSON.stringify(H)).update(JSON.stringify(KM)).update(fs.readFileSync(JSK)).update(fs.readFileSync(bahan('src/halaman-kamus.js', 'sumber/halaman-kamus.js'))).update(fs.readFileSync(JSL)).update(fs.readFileSync(CSL)).update(fs.readFileSync(bahan('src/halaman-latihan.js', 'sumber/halaman-latihan.js'))).update(fs.readFileSync(JSD)).update(fs.readFileSync(CSD)).update(fs.readFileSync(bahan('src/halaman-kaidah.js', 'sumber/halaman-kaidah.js'))).update(fs.readFileSync(bahan('src/isi-kaidah.js', 'sumber/isi-kaidah.js'))).update(JSON.stringify(BK)).update(fs.readFileSync(JSB)).update(fs.readFileSync(CSB)).update(fs.readFileSync(bahan('src/halaman-buku.js', 'sumber/halaman-buku.js'))).digest('hex').slice(0, 8);
+/* berganti setiap kali isi atau susunan situs berubah, termasuk berkas ini sendiri */
+const VER = require('crypto').createHash('sha1').update(fs.readFileSync(__filename)).update(fs.readFileSync(path.join(__dirname, 'isi.js'))).update(fs.readFileSync(bahan('src/sw.js', 'sumber/sw.js'))).update(fs.readFileSync(CSS)).update(fs.readFileSync(JS)).update(JSON.stringify(K)).update(JSON.stringify(P)).update(JSON.stringify(kisah)).update(JSON.stringify(kisahPenuh)).update(JSON.stringify(H)).update(JSON.stringify(KM)).update(fs.readFileSync(JSK)).update(fs.readFileSync(bahan('src/halaman-kamus.js', 'sumber/halaman-kamus.js'))).update(fs.readFileSync(JSL)).update(fs.readFileSync(CSL)).update(fs.readFileSync(bahan('src/halaman-latihan.js', 'sumber/halaman-latihan.js'))).update(fs.readFileSync(JSD)).update(fs.readFileSync(CSD)).update(fs.readFileSync(bahan('src/halaman-kaidah.js', 'sumber/halaman-kaidah.js'))).update(fs.readFileSync(bahan('src/isi-kaidah.js', 'sumber/isi-kaidah.js'))).update(JSON.stringify(BK)).update(fs.readFileSync(JSB)).update(fs.readFileSync(CSB)).update(fs.readFileSync(bahan('src/halaman-buku.js', 'sumber/halaman-buku.js'))).digest('hex').slice(0, 8);
 
 /* ---------- kata sebagai svg diam ---------- */
 function lafal(o, cls = '', label = '', Q = K) {
@@ -61,14 +62,15 @@ const bilah = (dasar, kini = '') => `<a class="lompat" href="#isi">Langsung ke i
 </header>
 <dialog class="menu" aria-label="Menu"><div class="dalam"><div class="atas"><button class="tutup" type="button">Tutup</button></div><ul>${NAV.map(n => `<li><a href="${arah(n.u, dasar)}"${n.u === kini ? ' aria-current="page"' : ''}><span>${n.p || n.t}</span>${seni(n.l)}</a>${n.anak ? `<p class="anak">${n.anak.map(a => `<a href="${arah(a[0], dasar)}">${a[1]}</a>`).join('')}</p>` : ''}</li>`).join('')}</ul></div></dialog>
 <dialog class="pintu" aria-labelledby="judul-pintu"><div class="dalam">
-  <div class="atas"><h2 id="judul-pintu">Buka aplikasi</h2><button class="tutup" type="button">Tutup</button></div>
+  <div class="atas"><h2 id="judul-pintu">Buka aplikasi dan buku</h2><button class="tutup" type="button">Tutup</button></div>
   <ul>
     <li class="berkelas"><div class="nmk"><b>Kitab at-Tashrif</b><span>Latihan shorof. Pilih kelas:</span></div>${seni('tashrif')}<div class="kls">${[7, 8, 9].map(k => `<a href="/tashrif/?kelas=${k}">Kelas ${k}</a>`).join('')}</div></li>
-${[['kamus', 'Kamus Tashrif', 'Cari akar dan bentuk kata', '/kamus/'], ['kata', 'Kata hari ini', 'Satu fi’il setiap hari', '/kata/'], ['latihan', 'Lembar latihan', 'Cetak soal dan kuncinya', '/latihan/'], ['sirah', 'Sirah Nabawiyah', 'Santri kelas 7', '/sirah/'], ['peta', 'Peta Sirah', 'Untuk layar kelas', '/peta/'], ['aqidah', 'Kajian Kitab Aqidah', 'Terbuka untuk semua', '/aqidah/'], ['nafas', 'NAFAS', 'IPA kelas VIII', '/nafas/']].map(a => `    <li><a href="${a[3]}"><span class="nmk"><b>${a[1]}</b><span>${a[2]}</span></span>${seni(a[0])}</a></li>`).join('\n')}
+${[['buku', 'Buku Pelajaran Shorof', 'Kelas 7, 8, dan 9', '/buku/'], ['kamus', 'Kamus Tashrif', 'Cari akar dan bentuk kata', '/kamus/'], ['kata', 'Kata hari ini', 'Satu fi’il setiap hari', '/kata/'], ['latihan', 'Lembar latihan', 'Cetak soal dan kuncinya', '/latihan/'], ['sirah', 'Sirah Nabawiyah', 'Santri kelas 7', '/sirah/'], ['peta', 'Peta Sirah', 'Untuk layar kelas', '/peta/'], ['aqidah', 'Kajian Kitab Aqidah', 'Terbuka untuk semua', '/aqidah/'], ['nafas', 'NAFAS', 'IPA kelas VIII', '/nafas/']].map(a => `    <li><a href="${a[3]}"><span class="nmk"><b>${a[1]}</b><span>${a[2]}</span></span>${seni(a[0])}</a></li>`).join('\n')}
   </ul>
   <button class="pasang" type="button" hidden>Pasang situs ini di layar HP</button>
 </div></dialog>`;
-const kaki = `<footer class="lapis kaki"><p>© 2026 Hizbullah Afdhal</p><p>Huruf Amiri dan Alegreya. Peta dari Natural Earth, relief dari SRTM dan GMTED2010 (USGS).</p></footer>
+const TAHUN = new Date().getFullYear();
+const kaki = `<footer class="lapis kaki"><p>© 2026${TAHUN > 2026 ? '–' + TAHUN : ''} Hizbullah Afdhal</p><p>Huruf Amiri dan Alegreya. Peta dari Natural Earth, relief dari SRTM dan GMTED2010 (USGS).</p></footer>
 <dialog class="besar" aria-label="Gambar diperbesar"><div class="dalam"><button type="button">Tutup</button><img alt=""><p></p></div></dialog>`;
 
 const kepala = o => `<!doctype html>
@@ -136,6 +138,7 @@ ${HERO.map((h, i) => `        <div>
           <p>Itulah nama belakang saya. Nama bentuknya, isim tafdhil, lahir dari akar yang sama.</p>` : ''}
         </div>`).join('\n')}
       </div>
+      <nav class="cepat" aria-label="Jalan pintas">${[['buku', 'Buku', 'Buku Pelajaran Shorof', '/buku/'], ['tashrif', 'Tashrif', 'Kitab at-Tashrif', '/tashrif/'], ['kamus', 'Kamus', 'Kamus Tashrif', '/kamus/'], ['sirah', 'Sirah', 'Sirah Nabawiyah', '/sirah/']].map(a => `<a href="${a[3]}" aria-label="${a[2]}">${seni(a[0]).replace(' loading="lazy"', '')}<span>${a[1]}</span></a>`).join('')}</nav>
       <div>
         <div class="legenda" aria-label="Arti warna">
           <span><i style="--w:var(--emas)"></i>huruf akar</span>
@@ -664,6 +667,7 @@ const HURUF = fs.readdirSync(path.join(OUT, 'aset/font')).filter(f => f.endsWith
 tulis('sw.js', fs.readFileSync(bahan('src/sw.js', 'sumber/sw.js'), 'utf8').replace('"VERSI"', JSON.stringify(VER)).replace('["EDISI"]', JSON.stringify(Object.values(BK).map(b => b.v))).replace('["DAFTAR"]', JSON.stringify(['/', '/kata/', '/peta/', '/nafas/', '/luring/', `/aset/gaya.css?v=${VER}`, `/aset/situs.js?v=${VER}`, `/aset/data.js?v=${VER}`, `/aset/data-peta.js?v=${VER}`, `/aset/harian.js?v=${VER}`, '/aset/pengaturan.js', '/aset/ikon.svg', ...HURUF])));
 const tgl = new Date().toISOString().slice(0, 10);
 tulis('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/buku/', ...buku.KLS.map(k => `/buku/${k}/`), ...kamus.alamat.slice(0, 1), '/kaidah/', '/latihan/', '/peta/', '/kata/', ...(tentangSiap ? ['/tentang/'] : []), ...urutan.map(s => `/karya/${s}/`), '/nafas/', ...kamus.alamat.slice(1)].map(u => `  <url><loc>${SITUS}${u}</loc><lastmod>${tgl}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+tulis('versi.txt', VER + '\n'); /* dibaca halaman yang lama terbuka, lihat situs.js */
 tulis('robots.txt', `User-agent: *\nDisallow: /sumber/\n\nSitemap: ${SITUS}/sitemap.xml\n`);
 /* bukti kepemilikan untuk Google Search Console (akun geminipro123b). Jangan dihapus. */
 tulis('googled5a6dd5f7d7f635d.html', 'google-site-verification: googled5a6dd5f7d7f635d.html\n');

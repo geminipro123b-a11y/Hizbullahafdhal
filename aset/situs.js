@@ -533,6 +533,36 @@
   addEventListener('appinstalled', function () { ajakPasang = null; if (tPasang) tPasang.hidden = true; });
   if (tPasang) tPasang.addEventListener('click', function () { if (!ajakPasang) return; ajakPasang.prompt(); ajakPasang = null; tPasang.hidden = true; });
 
+  /* ---------- halaman yang lama terbuka tidak tertinggal versi ----------
+     Di laptop, tab sering dibiarkan terbuka berhari-hari. Saat tabnya dilihat lagi, nomor versinya dicocokkan dengan server.
+     Kalau ada yang baru: dimuat ulang sendiri, kecuali sedang dipakai (layar penuh, jendela terbuka, atau sedang mengetik); saat itu hanya ditawarkan. */
+  (function () {
+    var m = document.querySelector('meta[name="situs-versi"]'), V = m && m.content, terakhir = Date.now(), kabar = null;
+    if (!V || !window.fetch || !/^(hizbullahafdhal\.my\.id|localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    function dipakai() { var a = document.activeElement; return document.fullscreenElement || document.querySelector('dialog[open]') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); }
+    function tawarkan() {
+      if (kabar) return; kabar = document.createElement('div'); kabar.className = 'kabar-baru'; kabar.setAttribute('role', 'status');
+      kabar.innerHTML = '<span>Ada versi baru.</span><button type="button" class="muat">Muat ulang</button><button type="button" class="nanti" aria-label="Tutup pemberitahuan">Nanti</button>';
+      (document.fullscreenElement || document.body).appendChild(kabar);
+      kabar.querySelector('.muat').addEventListener('click', function () { location.reload(); });
+      kabar.querySelector('.nanti').addEventListener('click', function () { kabar.remove(); });
+    }
+    function cek(kembali) {
+      if (document.visibilityState === 'hidden' || navigator.onLine === false) return; terakhir = Date.now();
+      fetch('/versi.txt?' + terakhir, { cache: 'no-store' }).then(function (j) { return j.ok ? j.text() : ''; }).then(function (t) {
+        t = t.trim(); if (!/^[0-9a-f]{8}$/.test(t) || t === V) return;
+        /* paling banyak satu kali muat ulang sendiri untuk setiap versi, supaya tidak pernah berputar-putar */
+        var ulang = false; if (kembali && !dipakai()) try { ulang = sessionStorage.getItem('muat-ulang') !== t; if (ulang) sessionStorage.setItem('muat-ulang', t); } catch (e) { ulang = false; }
+        if (ulang) location.reload(); else tawarkan();
+      }).catch(function () {});
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - terakhir > 60000) cek(true); });
+    addEventListener('pageshow', function (e) { if (e.persisted) cek(true); });
+    /* halaman yang tampil dari simpanan karena sambungan lambat, dan tab yang terus terlihat seharian */
+    addEventListener('load', function () { setTimeout(cek, 4000); });
+    setInterval(function () { if (Date.now() - terakhir > 18e5) cek(); }, 3e5);
+  })();
+
   /* ---------- versi Apps Script: jangkar pada alamat luar dibaca lewat google.script.url ---------- */
   try { if (window.google && google.script && google.script.url) google.script.url.getLocation(function (l) {
     if (!l || !l.hash) return; var ke = function () { keBagian(l.hash, true); }; ke(); /* diulang setelah huruf dan halaman selesai dimuat, karena tinggi teksnya berubah */

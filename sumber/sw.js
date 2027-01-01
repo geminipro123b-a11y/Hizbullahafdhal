@@ -1,5 +1,5 @@
 /* Membuat situs tetap terbuka saat internet putus. Simpanan milik aplikasi lain di domain ini (misalnya sirah-...) tidak disentuh.
-   Halaman selalu diambil dari internet lebih dulu, jadi pembaruan langsung terlihat.
+   Halaman selalu ditanyakan ke server lebih dulu, jadi pembaruan langsung terlihat di semua perangkat.
    Simpanan di perangkat hanya dipakai bila sambungan putus atau sangat lambat.
    Berkas ini disusun oleh sumber/bangun.js. */
 var VERSI = "VERSI", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
@@ -13,7 +13,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (n) {
     return Promise.all(n.filter(function (x) { return x.indexOf('situs-') === 0 && x !== INTI; }).map(function (x) { return caches.delete(x); }));
   }).then(function () { return caches.open(BUKA); }).then(function (c) {
-    return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { var v = new URL(r.url).searchParams.get('v'); return v && v !== VERSI; }).map(function (r) { return c.delete(r); })); });
+    return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { var v = new URL(r.url).searchParams.get('v'); return v && v !== VERSI || new URL(r.url).pathname === '/versi.txt'; }).map(function (r) { return c.delete(r); })); });
   }).then(function () { return caches.open(BUKU); }).then(function (c) {
     /* halaman dari edisi buku yang lama dibuang */
     return c.keys().then(function (k) { return Promise.all(k.filter(function (r) { return EDISI.indexOf(new URL(r.url).searchParams.get('b')) < 0; }).map(function (r) { return c.delete(r); })); });
@@ -27,6 +27,8 @@ function simpan(kunci, jawab) { return caches.open(BUKA).then(function (c) { ret
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== self.location.origin || r.headers.has('range')) return;
+  /* nomor versi situs: dibaca halaman yang lama terbuka, jadi tidak boleh datang dari simpanan */
+  if (u.pathname === '/versi.txt') return;
   /* aplikasi yang punya pekerja sendiri di foldernya */
   if (/^\/sirah-digital\//.test(u.pathname)) return;
   /* PDF buku besar, jadi tidak disimpan. Gambar halamannya disimpan sekali di BUKU, dan alamatnya berganti kalau bukunya direvisi. */
@@ -45,7 +47,9 @@ self.addEventListener('fetch', function (e) {
       return /^\/tashrif(\/|$)/.test(u.pathname) ? Response.redirect('/tashrif-digital/' + u.search, 302) : caches.match('/luring/');
     })); return; }
     var kunci = u.origin + u.pathname, ada = function () { return caches.open(BUKA).then(function (c) { return c.match(kunci); }).then(function (j) { return j || caches.match(kunci); }); };
-    var jaringan = fetch(r).then(function (j) { if (j.ok && !j.redirected) tunggu(e, simpan(kunci, j.clone())); return j; });
+    /* 'no-cache' memaksa peramban bertanya ke server. Tanpa ini simpanan 10 menit dari GitHub, tombol mundur, dan tab yang dipulihkan menampilkan versi lama.
+       Kalau halamannya belum berubah, jawabannya hanya "304" yang sangat kecil. Dibuat dari alamatnya, karena sebagian peramban menolak pilihan ini pada permintaan navigasi. */
+    var jaringan = fetch(r.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' }).then(function (j) { if (j.ok && !j.redirected) tunggu(e, simpan(kunci, j.clone())); return j; });
     var lambat = new Promise(function (ok) { setTimeout(function () { ada().then(function (j) { if (j) ok(j); }); }, 5000); });
     e.respondWith(Promise.race([jaringan, lambat]).catch(function () { return ada().then(function (j) { return j || caches.match('/luring/'); }); }));
     return;
