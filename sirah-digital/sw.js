@@ -1,6 +1,6 @@
 /* Aplikasi Sirah tetap terbuka saat internet putus. Halaman diambil dari internet dulu; berkas ber-versi dari simpanan. */
-var VERSI = "aae20be3", INTI = "sirah-" + VERSI, FONT = "sirah-font";
-var DAFTAR = ["./", "aplikasi.css?v=390d6e52", "materi.js?v=05abae24", "aplikasi.js?v=e4437dfc", "ikon-192.png"];
+var VERSI = "9ed0e2b6", INTI = "sirah-" + VERSI, FONT = "sirah-font";
+var DAFTAR = ["./", "aplikasi.css?v=390d6e52", "materi.js?v=3d996f84", "aplikasi.js?v=ac9245d3", "ikon-192.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(INTI).then(function (c) { return c.addAll(DAFTAR); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (n) { return Promise.all(n.filter(function (x) { return x.indexOf("sirah-") === 0 && x !== INTI && x !== FONT; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); }));
