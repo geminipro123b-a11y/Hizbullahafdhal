@@ -1,0 +1,56 @@
+name: Sirah Digital semester 2
+# Sekali pakai: bab 23 dipindah ke semester 2, dan pilihan materi UH 1, UTS, UH 2 ditambahkan (sesuai RPP)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sirah-semester2.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  ubah:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ubah dan periksa
+        run: |
+          set -euo pipefail
+          cat > /tmp/ubah.py <<'AKHIR'
+          import hashlib,re,sys,os
+          D=sys.argv[1]; R=lambda f:open(os.path.join(D,f),encoding='utf8',newline='').read()
+          def W(f,t): open(os.path.join(D,f),'w',encoding='utf8',newline='').write(t)
+          h=lambda t:hashlib.sha256(t.encode()).hexdigest()[:8]
+          def ganti(t,l):
+              for a,b in l:
+                  assert t.count(a)==1,(t.count(a),a); t=t.replace(a,b)
+              return t
+          m,a=R('materi.js'),R('aplikasi.js'); hm,ha=h(m),h(a)
+          m=ganti(m,[('"semBatas":23','"semBatas":22')])
+          a=ganti(a,[('dari hijrah ke Habasyah hingga tiba di Madinah','dari tuntutan kaum Quraisy hingga tiba di Madinah'),('dari awal turunnya wahyu hingga tuntutan kaum Quraisy','dari awal turunnya wahyu hingga gangguan terhadap para sahabat'),('"مِنَ الْهِجْرَةِ إِلَى الْحَبَشَةِ إِلَى الْوُصُولِ إِلَى الْمَدِينَةِ":"مِنْ بَدْءِ الْوَحْيِ إِلَى مَطَالِبِ قُرَيْشٍ"','"مِنْ مَطَالِبِ قُرَيْشٍ إِلَى الْوُصُولِ إِلَى الْمَدِينَةِ":"مِنْ بَدْءِ الْوَحْيِ إِلَى إِيذَاءِ قُرَيْشٍ لِلصَّحَابَةِ"'),('id:"Periode 2: Bab 12–23",ids:[12,13,14,15,16,17,18,19,20,21,22,23]','id:"Periode 2: Bab 12–22",ids:[12,13,14,15,16,17,18,19,20,21,22]'),
+          ('{k:"s2a",sem:2,','{k:"uh1",sem:2,ar:"الِاخْتِبَارُ الْيَوْمِيُّ الْأَوَّلُ",id:"Ujian Harian 1: Bab 23–28",ids:[23,24,25,26,27,28]},{k:"uts2",sem:2,ar:"اخْتِبَارُ مُنْتَصَفِ الْفَصْلِ",id:"UTS: Bab 23–33",ids:[23,24,25,26,27,28,29,30,31,32,33]},{k:"uh2",sem:2,ar:"الِاخْتِبَارُ الْيَوْمِيُّ الثَّانِي",id:"Ujian Harian 2: Bab 34–41",ids:[34,35,36,37,38,39,40,41]},{k:"s2a",sem:2,'),
+          ("id:\"Bab 24–35: Habasyah s.d. Isra'\",ids:[24,","id:\"Bab 23–35: Habasyah s.d. Isra'\",ids:[23,24,"),
+          ('id:"Kuis Bab 12–23 selesai semua",ok:()=>ALL_LESSONS.filter((a=>a.dawr===2&&a.id<=23))','id:"Kuis Bab 12–22 selesai semua",ok:()=>ALL_LESSONS.filter((a=>a.dawr===2&&a.id<=22))'),
+          ('id:"Kuis Bab 24–48 selesai semua",ok:()=>LESSONS_S2.length>0&&LESSONS_S2.every((a=>state.lessonScores[a.id]))','id:"Kuis Bab 23–48 selesai semua",ok:()=>ALL_LESSONS.filter((a=>a.id>=23)).every((a=>state.lessonScores[a.id]))'),
+          ('(الدُّرُوسُ ٢٤–"+toArabicDigits(','(الدُّرُوسُ ٢٣–"+toArabicDigits('),('(الدُّرُوسُ ١٢–٢٣)','(الدُّرُوسُ ١٢–٢٢)')])
+          i,s=R('index.html'),R('sw.js'); print('lama',hm,ha,'baru',h(m),h(a))
+          i=ganti(i,[('materi.js?v=05abae24','materi.js?v='+h(m)),('aplikasi.js?v=e4437dfc','aplikasi.js?v='+h(a))])
+          s=ganti(s,[('materi.js?v=05abae24','materi.js?v='+h(m)),('aplikasi.js?v=e4437dfc','aplikasi.js?v='+h(a)),('VERSI = "aae20be3"','VERSI = "'+h(m+a)+'"')])
+          W('materi.js',m); W('aplikasi.js',a); W('index.html',i); W('sw.js',s)
+          AKHIR
+          python3 /tmp/ubah.py sirah-digital
+          node --check sirah-digital/aplikasi.js
+          echo "3d996f84be3c8897ca0ac624008d26eefbf0d3747e3bc385897e7f1b9523db1a  sirah-digital/materi.js" | sha256sum -c
+          echo "ac9245d3ab2b037e01fb1965c0728f9b8ecfd85eb0c3048e27cf2f4897f15520  sirah-digital/aplikasi.js" | sha256sum -c
+      - name: Simpan ke repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sirah-digital
+          git commit -m "Sirah Digital: bab 23 masuk semester 2, pilihan materi UH dan UTS"
+          git pull --rebase origin main
+          git push
+      - name: Terbitkan halaman
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
