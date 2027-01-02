@@ -99,7 +99,7 @@ table.jadwal-table td:hover{background: rgba(201,160,90,0.2)}
 #toast{position: fixed;bottom: 96px;left: 50%;transform: translateX(-50%) translateY(20px);background: var(--bg-dark-emerald);color: #fff;border: 1px solid var(--gold);padding: 10px 18px;border-radius: 12px;font-size: .9rem;line-height: 1.6;max-width: min(92vw,560px);z-index: 500;opacity: 0;pointer-events: none;transition: .25s;box-shadow: var(--shadow);direction: rtl;text-align: center}#toast.show{opacity: 1;transform: translateX(-50%) translateY(0);pointer-events: auto}#toast.error{background: var(--danger)}
 .modal-back{position: fixed;inset: 0;background: rgba(0,0,0,.45);z-index: 400;display: none;align-items: center;justify-content: center;padding: 16px}.modal-back.show{display: flex}.modal{background: var(--card-bg);color: var(--text-main);border-radius: 18px;border: 2px solid var(--gold);width: min(520px,100%);padding: 20px;box-shadow: var(--shadow);max-height: 90vh;overflow: auto}.modal h3{color: var(--emerald);margin-bottom: 8px;font-size: 1.3rem}body.dark-mode .modal h3{color: var(--gold-light)}.modal p{font-size: .95rem;margin-bottom: 10px}.modal textarea,.modal input{width: 100%;margin-bottom: 10px}.modal textarea{min-height: 140px;resize: vertical;line-height: 1.7}.modal-actions{display: flex;gap: 8px;justify-content: flex-start;flex-wrap: wrap}
 .quiz-controls{display: flex;gap: 8px;flex-wrap: wrap;align-items: center}.quiz-controls select{min-height: 42px;padding: 4px 10px}.quiz-progress{display: flex;gap: 4px;flex-wrap: wrap;margin-bottom: 14px}.quiz-dot{width: 26px;height: 26px;border-radius: 50%;border: 2px solid var(--gold);font-size: .7rem;display: inline-flex;align-items: center;justify-content: center;font-family: system-ui,sans-serif;cursor: pointer;background: transparent;color: var(--text-main)}.quiz-dot.now{outline: 3px solid var(--emerald);outline-offset: 1px}.quiz-dot.ok{background: var(--success);border-color: var(--success);color: #fff}.quiz-dot.ng{background: var(--danger);border-color: var(--danger);color: #fff}.option-btn:disabled{cursor: default}.option-btn:disabled:hover{background: var(--card-bg)}.option-btn.correct:disabled:hover{background: rgba(78,122,46,0.2)}.option-btn.wrong:disabled:hover{background: rgba(168,64,31,0.2)}.quiz-summary{text-align: center;padding: 10px 0}.quiz-summary .big{font-size: 3rem;font-weight: bold;color: var(--emerald);font-family: system-ui,sans-serif}body.dark-mode .quiz-summary .big{color: var(--gold-light)}
-html,body{max-width: 100%;overflow-x: hidden}.input-text,select.input-text{max-width: 100%;min-width: 0}.setoran-controls>*,.quiz-controls>*{min-width: 0;max-width: 100%}#setoranWazanSelect,#quizDarsFilter{flex: 1 1 260px}#setoranCari,#newSantriInput{flex: 1 1 200px}.id-trans,.setoran-note{overflow-wrap: anywhere}
+html,body{max-width: 100%;overflow-x: hidden}html:has(> body[style*="overflow: hidden"]){overflow:hidden}.input-text,select.input-text{max-width: 100%;min-width: 0}.setoran-controls>*,.quiz-controls>*{min-width: 0;max-width: 100%}#setoranWazanSelect,#quizDarsFilter{flex: 1 1 260px}#setoranCari,#newSantriInput{flex: 1 1 200px}.id-trans,.setoran-note{overflow-wrap: anywhere}
 @media (max-width: 640px){.nav-item{font-size: .72rem;padding: 4px 6px}.btn-tool{font-size: .8rem;padding: 4px 8px}header{padding: 8px 12px}.brand-title{font-size: 1.05rem}.container{padding-left: 12px;padding-right: 12px}.setoran-controls>*,.quiz-controls>*{flex: 1 1 100%}.quiz-controls>.btn-tool,.setoran-controls>.btn-tool{flex: 1 1 45%;justify-content: center}#newKelompokInput{max-width: 100% !important}}
 header{background:linear-gradient(135deg,rgba(58,40,18,.97),rgba(110,76,34,.96))}
 .brand-logo{width:52px;height:58px;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
@@ -5665,24 +5665,25 @@ function keSlide(i) {
 function pasLembar(isi) {
   if (!isi || !isi.clientHeight) return;
   const susunan = ['', 'padat', 'padat dua'], pasang = s => { isi.classList.remove('padat', 'dua'); if (s) isi.classList.add(...s.split(' ')); };
-  pasang(''); isi.style.fontSize = '';
+  pasang(''); isi.style.fontSize = isi.style.overflow = '';
   if (Math.min(innerWidth, innerHeight) < 440) return;
   const tegak = innerHeight > innerWidth, awal = parseFloat(getComputedStyle(isi).fontSize), atas = tegak ? awal * (isi.querySelector('.pres-grid, .rantai-box') ? 2.3 : 1.5) : awal;
-  const sentuh = window.matchMedia && matchMedia('(pointer:coarse)').matches, bawah = Math.min(awal, sentuh && isi.querySelector('.rantai-box') ? 16 : 12.5);
+  const sentuh = window.matchMedia && matchMedia('(pointer:coarse)').matches, bawah = Math.min(awal, sentuh && isi.querySelector('.rantai-box') ? 16 : 12);
   const muat = () => isi.scrollHeight <= isi.clientHeight + 1 && isi.scrollWidth <= isi.clientWidth + 1 &&
     ![...isi.querySelectorAll('.pres-kata b, .pres-langkah b, .rantai-kata')].some(b => b.scrollWidth > b.clientWidth + 1);
   const coba = h => { isi.style.fontSize = h.toFixed(1) + 'px'; return muat(); };
   let terbaik = ['', 0];
-  isi.style.overflow = 'hidden'; // batang gulir tidak ikut mengubah lebar selama mengukur
+  isi.style.overflow = 'hidden'; // selama mengukur, dan seterusnya bila muat: batang gulir Windows tidak ikut tampil
   for (const s of susunan) {
     if (s === 'padat dua' && (innerWidth < 900 || tegak || !isi.querySelector('.rantai-box'))) break;
     pasang(s);
-    if (coba(atas)) { isi.style.overflow = ''; return; }
+    if (coba(atas)) return;
     let kecil = 0, a = bawah, b = atas;
     if (coba(a)) { kecil = a; for (let n = 0; n < 8; n++) { const h = (a + b) / 2; if (coba(h)) kecil = a = h; else b = h; } }
     if (kecil > terbaik[1] + 0.4) terbaik = [s, kecil];
   }
-  isi.style.overflow = ''; pasang(terbaik[0]); isi.style.fontSize = (terbaik[1] || bawah).toFixed(1) + 'px'; // tetap tidak muat: digulir, hurufnya masih terbaca
+  pasang(terbaik[0]); isi.style.fontSize = (terbaik[1] || bawah).toFixed(1) + 'px';
+  if (!terbaik[1]) isi.style.overflow = ''; // tetap tidak muat: digulir, hurufnya masih terbaca
 }
 /** Ukur ulang lembar yang sedang terbuka: layar diputar, layar penuh, terjemah dinyalakan, atau huruf baru selesai dimuat. */
 function pasLembarTerbuka() {
