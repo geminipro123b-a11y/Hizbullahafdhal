@@ -1,0 +1,41 @@
+name: Tashrif tayang
+on:
+  push:
+    paths: ['.github/workflows/tashrif-tayang.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r
+          base64 -d <<'P' | gunzip > p.patch
+          H4sIAAAAAAACA+1Y227bRhB911dMYzQSLZIiKYkXCUkTtDBqpAGKOkYeAj8MyaW4FkUq5LKS7QjoR/QL+yWdJSVZ8SV0khYxEEHAQjs7O3PmDJc62pBHEWja
+          hAvAnsAiznmkhZzmmPSmTo+nIVvqsZgl4H96vVV9hYD5OMBI1+0gsIxoCKZh2INBS9O0pgytbrfbmOXFC9BMw4KuHGgi0E+Yfo7hAhOtmoAIR3H2J8uvfAym
+          kzwr03AE+cTHjmWYqmkbqmeohm4pq5YmY6p+Fl5czXCpLXgo4pGE/ONYRoiSbKEtRxDzMGTpSufpvBSaYEuhFixhgdix3Aow4+lmbqz0goksx1QLslTkWVI8
+          P1T19yW/3DFc7e4Y3wi3OlhHeIuXmJ5U2dUDGeEXzIsjnggqOEoYoTXpY9nGfLnd8zPmXD1I2eIEKRk/lqB3nQ3prPNQE+RcqFuwaSbY1ZaIRY7zEWB6sYhZ
+          zlat7meRJ51HMRad5yC3vCvERcIOnz3ZuG4cn5wp25SjPfF3ES/PQN+2PehWI02jMg0Ez1KYY/Ebm/mYd3jBFbhqaSBtmE467bYyBrLqFfN6ROWf8EsGz6Dd
+          Hre6D/C7Nm6grTfXgBxLAnKsRkDEfCGgYKkoY4qwoOOdLfQZiiB+zUKO8PQpXM867c484ynRPAoyopwpbaV2ZoUKPi5QBnmNItapjx2aJ+omOAWSoN+XLL+o
+          W5flnbZOFAvkmp8t2wr8BKYN1A9LHyoVD48UnrLl2al4dhp5vrtf9Zlqj6HXI3iCWg6TMuE5CB7iFPi0FDBj6aT0CXlCr/Oc4CY4w9o6LXNJUnPsG5tUCDEl
+          IxFVFukFgs8TWi1RjD6G8bbiu9iFI3A258m6fNeU5dPYVD6BjKATZPTip/iFQuZ7H2HImSjzdAwrWdztnevlDQS7gmCr1hf2gBKuTxvR4SOfvjPO7jt1Wxfz
+          DD58qJ8oRRfZEV+ysGMq0IX2fFlzLpjA+Zq5mlr6FZWsqhCXeRlJ3mdY8BiqoAHunPv/Dkn1fBCBP1z7K/cT8UWww0/qFrdBt7i3dYtpBUNvYOm6FxnGIGQN
+          usV9gG5x97plr1v2xH+sW4a27UK3Gh+HbhnajikBOeZet/yfuoUYtiue7e9Stwxt15Dl0/itdAslH1YQhnvd8jh1i9egW7zbusUz/SAMTV03B6YX9AcNusV7
+          gG7x9rplr1v2xN+4b3Fs+adPjo/kvsWpLoCcB1wA7XXL19y3OM5A8kzjd3nf4jhuVb777e5bHLcvIbj9vW55lLqlWOjnxR1KorJv7ldsNvAjV9cdr88iv+F+
+          pd55tz6p1ypdQqqEHoiW1juEV7TmAwrtTe0O//z1N8zZlOXnCEmZ83SiAhFRcEAMPN9nnutBJ+RFWZQpZAmjYjP6eer51JwypRxKq/t5gX0HXcOyLcttClzJ
+          cdLiFfr6/Xd8ciwbtKmW2qddA22r8OvpH6dHux5Vp7R+Pwwtz5Iev5+evHn56uWuz7wsBE5RPiL3ZrlG/fVZ/gV3+R6FTxwAAA==
+          P
+          echo "e798e2a609153eed7bebd7d4a99301a1684ba1cbc2c8986c81ebcdf08a67120e  p.patch" | sha256sum -c
+          cd r; git apply --index --unidiff-zero ../p.patch
+          sha256sum -c <<'E'
+          7991d4fe68e34e7def817bacfce2cd7c5ba0be7425cc8d1c68de0cefe9bf7c35  tashrif-digital/k7/index.html
+          ff2fd5ac6b7c08e9d64d75f1584e4bbd0e28b668843bcafbec03d01db26f911a  tashrif-digital/k8/index.html
+          bf9b02fdebac1aa1e62d6086832b8a8c1df0e11265f005f7a7e64c69bb3eff27  tashrif-digital/k9/index.html
+          52a6105f00833c3ad6c36592b58b250c2bc702dc6f01b24fbd686a8fe0336ce2  tashrif-digital/sw.js
+          E
+          git config user.name "Kitab at-Tashrif"; git config user.email "tashrif@users.noreply.github.com"
+          git commit -q -m "Kitab at-Tashrif: mode presentasi tanpa batang gulir di laptop Windows" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01GTC5HzDmCQaGKy9YhpyMji"
+          git push -q || { git pull -q --rebase; git push -q; }
