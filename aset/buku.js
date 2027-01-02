@@ -117,8 +117,8 @@
   } else buka.hidden = true;
 
   /* ---------- pembesar: ketuk satu bagian halaman, bagian itu memenuhi layar ----------
-     Bagian-bagiannya ada di data-g setiap halaman. Di layar sempit, tulisan tampil sebagai teks dan kotak-kotak disusun tiga sebaris;
-     tabel selebar halaman bisa diputar supaya memakai tinggi layar. */
+     Bagian-bagiannya ada di data-g setiap halaman. Bagian selebar halaman hampir tidak bertambah besar di HP dan tablet kalau gambarnya saja
+     yang dipakai. Karena itu tulisannya tampil sebagai teks berhuruf besar, kotak-kotak disusun tiga sebaris, dan tabel lebar bisa diputar. */
   var lup = doc.querySelector('dialog.lup'), sorot = null, petunjuk = B.querySelector('.petunjuk-b');
   if (lup && lup.showModal) (function () {
     var rel = lup.querySelector('.rel-l'), bar = lup.querySelector('.alat-l'), ket = lup.querySelector('#ket-lup'), putar = lup.querySelector('.putar-l'), lm = lup.querySelector('.mdr'), lj = lup.querySelector('.mju');
@@ -131,18 +131,21 @@
     S.forEach(function () { var d = doc.createElement('div'); d.className = 'sl'; d.inert = true; rel.appendChild(d); });
     var sl = rel.children;
     function ambilTeks() { if (!minta) minta = fetch(lup.dataset.teks).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { TEKS = j; putus = false; if (lup.open) isiSekitar(true); }).catch(function () { minta = null; if (!putus) { putus = true; if (lup.open) isiSekitar(true); } }); return minta; }
-    /* teks diambil lebih awal di layar sempit, begitu halamannya disentuh */
-    baca.addEventListener('touchstart', function () { if (innerWidth < 760) ambilTeks(); }, { once: true, passive: true });
+    /* teks diambil lebih awal di HP dan tablet, begitu halamannya disentuh */
+    baca.addEventListener('touchstart', function () { if (sempit.matches) ambilTeks(); }, { once: true, passive: true });
+    var jari = matchMedia('(pointer:coarse)');
 
     /* ----- ukuran: lebar halaman (px) supaya bagian itu pas ----- */
     function ruang() { var s = innerWidth < 600 ? 10 : 22; return { l: rel.clientWidth - 2 * s, t: rel.clientHeight - 2 * s, s: s }; }
     function cara(e) {
-      var R = ruang(), sl = R.l / e.w, st = R.t / (e.t * A), dasar = hl[0].querySelector('div').clientWidth || R.l, s = Math.min(sl, st);
-      if (e.w >= .6) {
-        if (e.j === 't' && sl < 845) { if (TEKS) return { j: 't' }; ambilTeks(); if (!putus) return { j: 'g', s: sl }; }
-        if (e.j === 'k' && sl < 620) return { j: 'k' };
-        /* tabel lebar di layar tegak: diputar supaya panjangnya memakai tinggi layar, kecuali tabelnya pendek atau pembaca memilih tegak */
-        if (sl < 620 && R.t > R.l * 1.15) { if (miring === '1' || miring === null && e.t >= .12) return { j: 'g', putar: 1, s: Math.min(R.t / e.w, 1100) }; return { j: 'g', bisa: 1, s: sl }; }
+      var R = ruang(), sl = R.l / e.w, st = R.t / (e.t * A), dasar = hl[0].querySelector('div').clientWidth || R.l, s = Math.min(sl, st), tegak = R.t > R.l, x = e.j === 't' && TEKS && TEKS[e.h + '.' + e.n];
+      if (e.w >= .6 && sl < 1.3 * dasar) {
+        /* di layar mendatar, tabel tetap memakai gambarnya supaya terlihat utuh */
+        if (e.j === 't' && (tegak || !x || x.indexOf('class="tt') < 0)) { if (x) return { j: 't', z: R.l < 560 ? 1 : R.t < 480 ? 1.1 : Math.max(1.25, Math.min(R.l / 540, tegak ? 1.8 : 1.4)) }; ambilTeks(); if (!putus) return { j: 'g', s: sl }; }
+        if (e.j === 'k' && tegak) return { j: 'k' };
+        /* tabel lebar di layar tegak: diputar supaya panjangnya memakai tinggi layar. Bukan tabel yang pendek, bukan kalau tambahnya hanya sedikit,
+           dan bukan kalau pembaca memilih tegak. */
+        if (R.t > R.l * 1.15) { if (miring === '1' || miring === null && e.t >= .12 && R.t >= R.l * 1.25 && (jari.matches || innerWidth < 600)) return { j: 'g', putar: 1, s: Math.min(R.t / e.w, Math.max(1100, 1.7 * dasar)) }; return { j: 'g', bisa: 1, s: sl }; }
       }
       /* seluruh bagian terlihat sekaligus kalau tulisannya tetap besar; kalau tidak, diperbesar dan digulir ke bawah */
       if (s < sl && s < Math.max(900, 1.1 * dasar)) s = Math.min(sl, Math.max(900, 1.55 * dasar));
@@ -154,11 +157,14 @@
       var c = cara(e), im = hl[e.h - 1].querySelector('img').getAttribute('src'), h = '', R = ruang(); d.className = 'sl ' + c.j + (c.putar ? ' mr' : '');
       if (c.j === 't') h = TEKS[e.h + '.' + e.n];
       else if (c.j === 'k') {
-        var lk = 0; e.p.forEach(function (x) { if (x[0]) lk = Math.max(lk, x[1][2] / 1000); });
-        h = '<div class="kp kt">' + e.p.map(function (x) {
+        var lk = 0, L = R.l, tk = 0; e.p.forEach(function (x) { if (x[0]) lk = Math.max(lk, x[1][2] / 1000); });
+        /* di tablet, lebarnya dikurangi sedikit kalau dengan begitu semua kotak terlihat sekaligus */
+        e.p.forEach(function (x) { tk += x[0] ? Math.ceil((x.length - 1) / 3) * (x[1][3] / 1000 * A * (L - 12) / (3 * x[1][2] / 1000) + 6) : x[4] / 1000 * A * Math.min(L / (x[3] / 1000), (L - 12) / (3 * lk)) + 12; });
+        if (L >= 560 && tk > R.t) L = Math.max(.7 * L, L * (R.t - 4) / tk);
+        h = '<div class="kp kt" style="width:' + L.toFixed(1) + 'px">' + e.p.map(function (x) {
           var K = (x[0] ? x.slice(1) : [x.slice(1)]).map(function (q) { return q.map(function (v) { return v / 1000; }); });
-          if (!x[0]) return '<div class="jg">' + potong(e, K[0], Math.min(R.l / K[0][2], (R.l - 12) / (3 * lk)), im) + '</div>';
-          var s = (R.l - 12) / (3 * K[0][2]), o = ''; for (var a = 0; a < K.length; a += 3) o += '<div class="bk3">' + K.slice(a, a + 3).map(function (q) { return potong(e, q, s, im); }).join('') + '</div>'; return o;
+          if (!x[0]) return '<div class="jg">' + potong(e, K[0], Math.min(L / K[0][2], (L - 12) / (3 * lk)), im) + '</div>';
+          var s = (L - 12) / (3 * K[0][2]), o = ''; for (var a = 0; a < K.length; a += 3) o += '<div class="bk3">' + K.slice(a, a + 3).map(function (q) { return potong(e, q, s, im); }).join('') + '</div>'; return o;
         }).join('') + '</div>';
       } else {
         /* potongan kedua yang berada di tepi kiri (daftar Indonesia di bawah judul Arab) tetap rata kiri */
@@ -166,7 +172,10 @@
         var lb = e.w * c.s, tg = e.t * c.s * A + (e.r.length - 1) * 8;
         h = c.putar ? '<div class="pm" style="width:' + tg.toFixed(1) + 'px;height:' + lb.toFixed(1) + 'px"><div class="kp" style="width:' + lb.toFixed(1) + 'px">' + h + '</div></div>' : '<div class="kp" style="width:' + lb.toFixed(1) + 'px">' + h + '</div>';
       }
-      d.innerHTML = h; d.setAttribute('role', 'group'); d.setAttribute('aria-label', hl[e.h - 1].querySelector('img').alt + ', bagian ' + (e.n + 1) + ' dari ' + e.dari); d._c = c; d.scrollTop = 0; d.scrollLeft = c.putar ? d.scrollWidth : 0;
+      d.innerHTML = h; d.setAttribute('role', 'group'); d.setAttribute('aria-label', hl[e.h - 1].querySelector('img').alt + ', bagian ' + (e.n + 1) + ' dari ' + e.dari); d._c = c;
+      /* di tablet hurufnya lebih besar; dikecilkan sedikit kalau dengan begitu seluruhnya muat tanpa digulir */
+      if (c.z > 1) { var tx = d.querySelector('.tk'); tx.style.setProperty('--z', c.z); for (var z = c.z; z > 1.2 && d.scrollHeight > d.clientHeight + 1;) { z = Math.max(1.2, z * .95); tx.style.setProperty('--z', z); } if (d.scrollHeight > d.clientHeight + 1) tx.style.setProperty('--z', c.z); }
+      d.scrollTop = 0; d.scrollLeft = c.putar ? d.scrollWidth : 0;
     }
     function isiSekitar(ulang) { for (var j = 0; j < sl.length; j++) { if (Math.abs(j - ki) <= 2) isi(j, ulang); else if (sl[j].firstChild) { sl[j].textContent = ''; } } if (!TEKS && putus && S[ki].j === 't') ambilTeks(); tombol(); }
     /* hanya bagian yang sedang tampil yang bisa difokus; panah atas dan bawah menggulirnya */

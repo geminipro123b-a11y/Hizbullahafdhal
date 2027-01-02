@@ -2,8 +2,8 @@
    Halaman selalu ditanyakan ke server lebih dulu, jadi pembaruan langsung terlihat di semua perangkat.
    Simpanan di perangkat hanya dipakai bila sambungan putus atau sangat lambat.
    Berkas ini disusun oleh sumber/bangun.js. */
-var VERSI = "0e656436", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
-var DAFTAR = ["/","/kata/","/peta/","/nafas/","/luring/","/aset/gaya.css?v=0e656436","/aset/situs.js?v=0e656436","/aset/data.js?v=0e656436","/aset/data-peta.js?v=0e656436","/aset/harian.js?v=0e656436","/aset/pengaturan.js","/aset/ikon.svg","/aset/font/alegreya-latin-500-normal.woff2","/aset/font/alegreya-latin-700-normal.woff2","/aset/font/alegreya-sans-latin-400-normal.woff2","/aset/font/alegreya-sans-latin-500-normal.woff2","/aset/font/alegreya-sans-latin-700-normal.woff2","/aset/font/amiri-arabic-400-normal.woff2"], BUKU = 'buku-shorof', EDISI = ["18ed1b68","94e2a448","7e0b7e67"];
+var VERSI = "3092081a", INTI = 'situs-' + VERSI, BUKA = 'pernah-dibuka';
+var DAFTAR = ["/","/kata/","/peta/","/nafas/","/luring/","/aset/gaya.css?v=3092081a","/aset/situs.js?v=3092081a","/aset/data.js?v=3092081a","/aset/data-peta.js?v=3092081a","/aset/harian.js?v=3092081a","/aset/pengaturan.js","/aset/ikon.svg","/aset/font/alegreya-latin-500-normal.woff2","/aset/font/alegreya-latin-700-normal.woff2","/aset/font/alegreya-sans-latin-400-normal.woff2","/aset/font/alegreya-sans-latin-500-normal.woff2","/aset/font/alegreya-sans-latin-700-normal.woff2","/aset/font/amiri-arabic-400-normal.woff2"], BUKU = 'buku-shorof', EDISI = ["18ed1b68","94e2a448","7e0b7e67"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(INTI).then(function (c) { return c.addAll(DAFTAR); }).then(function () { return self.skipWaiting(); }));

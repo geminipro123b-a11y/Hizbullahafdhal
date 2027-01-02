@@ -41,7 +41,7 @@ Kalau bukunya direvisi, mengganti PDF-nya saja belum cukup, karena yang dibaca d
 3. Jalankan `python3 bagian.py <folder PDF>`. Ini memetakan tabel dan tulisan di setiap halaman untuk pembesarnya, kurang dari satu menit.
 4. Salin `buku.json` dan `bagian.json` yang dihasilkan ke folder `sumber`, lalu susun ulang situsnya. Kalau `bagian.json` lupa diperbarui, penyusunannya berhenti dan memberi tahu.
 
-**Pembesar.** Mengetuk satu tabel atau tombol "Perbesar" membuka bagian itu memenuhi layar. Di layar sempit, kaidah, keterangan, soal, dan tabel mashdar sampai isim alat tampil sebagai teks sungguhan (`buku/8/teks.json` dan seterusnya). Teks itu dibaca dari PDF-nya huruf demi huruf, jadi salah ketik di PDF ikut terbawa. Tabel lain memakai gambar halamannya.
+**Pembesar.** Mengetuk satu tabel atau tombol "Perbesar" membuka bagian itu memenuhi layar. Di HP dan tablet, kaidah, keterangan, soal, dan tabel mashdar sampai isim alat tampil sebagai teks sungguhan berhuruf besar (`buku/8/teks.json` dan seterusnya). Teks itu dibaca dari PDF-nya huruf demi huruf, jadi salah ketik di PDF ikut terbawa. Tabel lain memakai gambar halamannya.
 
 **Tablet.** Tablet yang dipegang mendatar memakai tata letak yang sama dengan HP: halaman bukunya selebar mungkin, dan daftar isinya di balik tombol. Laptop memakai panel samping.
 

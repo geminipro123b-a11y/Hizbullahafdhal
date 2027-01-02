@@ -281,7 +281,7 @@ dialog.lup::backdrop{background:none}
 .pm{position:relative;flex:none}
 .mr .kp{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
 /* kotak bentuk pokok: tiga sebaris, dari kanan */
-.kt{width:100%;align-items:stretch;gap:6px}
+.kt{align-items:stretch;gap:6px}
 .jg{display:flex;justify-content:flex-end;padding-bottom:.35rem}
 .bk3{display:flex;flex-direction:row-reverse;gap:6px}
 @media (max-width:37.49rem){.sl{padding:10px}}
@@ -306,57 +306,57 @@ dialog.lup::backdrop{background:none}
 .petunjuk-b[hidden]{display:none}
 .baca-b:fullscreen .petunjuk-b{display:none}
 
-/* tulisan buku sebagai teks, untuk layar sempit */
-.tk{--w:#6e4419;--wg:#5c3713;--wm:#f5eee2;width:min(100%,44rem);padding:.4rem .3rem .8rem;font-size:1.19rem;line-height:1.58}
+/* tulisan buku sebagai teks, untuk HP dan tablet. --z diisi buku.js: di tablet hurufnya ikut lebih besar */
+.tk{--z:1;--w:#6e4419;--wg:#5c3713;--wm:#f5eee2;width:min(100%,calc(44rem*var(--z)));padding:calc(.4rem*var(--z)) calc(.3rem*var(--z)) calc(.8rem*var(--z));font-size:calc(1.19rem*var(--z));line-height:1.58}
 @supports (color:color-mix(in srgb,red,blue)){.tk{--wg:color-mix(in srgb,var(--w) 66%,#2a1b0d);--wm:color-mix(in srgb,var(--w) 10%,#fff)}}
 .tk h3,.tk h4{margin:0}
-.tk>*+*{margin-top:.75rem}
-.tk h3{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .8rem;direction:rtl;font-weight:400}
-.tk h3 span{font-size:1.72rem;line-height:1.65}
-.tk h3 small,.tk .bs small{font-size:1.06rem;color:#5b452a;direction:ltr;unicode-bidi:isolate}
-.tk h3 i{padding:0 .7rem;border-radius:.4rem;background:var(--w);color:var(--wt,#fff);font-style:normal;font-size:1.25rem;line-height:1.75}
+.tk>*+*{margin-top:calc(.75rem*var(--z))}
+.tk h3{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.1rem*var(--z)) calc(.8rem*var(--z));direction:rtl;font-weight:400}
+.tk h3 span{font-size:calc(1.72rem*var(--z));line-height:1.65}
+.tk h3 small,.tk .bs small{font-size:calc(1.06rem*var(--z));color:#5b452a;direction:ltr;unicode-bidi:isolate}
+.tk h3 i{padding:0 calc(.7rem*var(--z));border-radius:calc(.4rem*var(--z));background:var(--w);color:var(--wt,#fff);font-style:normal;font-size:calc(1.25rem*var(--z));line-height:1.75}
 .tk i{font-style:normal}
 .tk h4{font-weight:400}
-.tk>*+h4{margin-top:.75rem}
-.tk .jk,.tk .un{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;align-items:start;color:var(--wg)}
-.tk .jk span{font-size:2rem;line-height:1.55}
-.tk .un span{font-size:1.5rem;line-height:1.7}
-.tk .jk i,.tk .un i,.tk .no i{display:grid;place-items:center;min-width:1.95rem;height:1.95rem;padding:0 .35rem;border-radius:.45rem;background:var(--w);color:var(--wt,#fff);font-family:var(--arab);font-size:1.25rem;line-height:1;font-variant-numeric:lining-nums}
-.tk .jk i{margin-top:.68rem}
-.tk .un i{margin-top:.35rem}
-.tk .jk+.as{margin-top:.1rem}
-.tk .as{font-size:1.5rem;line-height:1.85}
-.tk .as small{font-size:1.1rem;color:#5b452a}
-.tk .kd{padding:.45rem .95rem .6rem;border-radius:.65rem;background:var(--wm);font-size:1.6rem;line-height:1.9}
-.tk .pr{font-size:1.48rem;line-height:1.95}
-.tk .ct{font-size:1.72rem;line-height:1.8;color:var(--wg)}
-.tk .ul{font-size:1.36rem;line-height:1.85;color:#4f3c25}
-.tk .rj{font-size:1.16rem;line-height:1.6;color:#5b452a}
+.tk>*+h4{margin-top:calc(.75rem*var(--z))}
+.tk .jk,.tk .un{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(.7rem*var(--z));align-items:start;color:var(--wg)}
+.tk .jk span{font-size:calc(2rem*var(--z));line-height:1.55}
+.tk .un span{font-size:calc(1.5rem*var(--z));line-height:1.7}
+.tk .jk i,.tk .un i,.tk .no i{display:grid;place-items:center;min-width:calc(1.95rem*var(--z));height:calc(1.95rem*var(--z));padding:0 calc(.35rem*var(--z));border-radius:calc(.45rem*var(--z));background:var(--w);color:var(--wt,#fff);font-family:var(--arab);font-size:calc(1.25rem*var(--z));line-height:1;font-variant-numeric:lining-nums}
+.tk .jk i{margin-top:calc(.68rem*var(--z))}
+.tk .un i{margin-top:calc(.35rem*var(--z))}
+.tk .jk+.as{margin-top:calc(.1rem*var(--z))}
+.tk .as{font-size:calc(1.5rem*var(--z));line-height:1.85}
+.tk .as small{font-size:calc(1.1rem*var(--z));color:#5b452a}
+.tk .kd{padding:calc(.45rem*var(--z)) calc(.95rem*var(--z)) calc(.6rem*var(--z));border-radius:calc(.65rem*var(--z));background:var(--wm);font-size:calc(1.6rem*var(--z));line-height:1.9}
+.tk .pr{font-size:calc(1.48rem*var(--z));line-height:1.95}
+.tk .ct{font-size:calc(1.72rem*var(--z));line-height:1.8;color:var(--wg)}
+.tk .ul{font-size:calc(1.36rem*var(--z));line-height:1.85;color:#4f3c25}
+.tk .rj{font-size:calc(1.16rem*var(--z));line-height:1.6;color:#5b452a}
 .tk .kc{color:#5b452a}
 .tk .in b{font-weight:400;font-size:1.27em;line-height:1}
-.tk .pm{font-size:1.28rem}
+.tk .pm{font-size:calc(1.28rem*var(--z))}
 .tk .ut{white-space:nowrap}
-.tk .no{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem;align-items:start}
-.tk .no>i{font-family:var(--isi);font-weight:700;font-size:1.1rem}
-.tk .no>i:lang(ar),.tk [lang=ar].no>i{font-family:var(--arab);font-weight:400;font-size:1.25rem}
-.tk .kd.no>i{margin-top:.55rem}
-.tk .bs{display:flex;flex-flow:row-reverse wrap;align-items:center;justify-content:space-between;gap:0 1rem;padding-top:.5rem;border-top:1px solid rgba(66,40,14,.2);color:var(--wg)}
-.tk .bs span{font-size:1.6rem;line-height:1.4}
+.tk .no{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(.8rem*var(--z));align-items:start}
+.tk .no>i{font-family:var(--isi);font-weight:700;font-size:calc(1.1rem*var(--z))}
+.tk .no>i:lang(ar),.tk [lang=ar].no>i{font-family:var(--arab);font-weight:400;font-size:calc(1.25rem*var(--z))}
+.tk .kd.no>i{margin-top:calc(.55rem*var(--z))}
+.tk .bs{display:flex;flex-flow:row-reverse wrap;align-items:center;justify-content:space-between;gap:0 calc(1rem*var(--z));padding-top:calc(.5rem*var(--z));border-top:1px solid rgba(66,40,14,.2);color:var(--wg)}
+.tk .bs span{font-size:calc(1.6rem*var(--z));line-height:1.4}
 .tk .bs small{font-weight:700;color:var(--wg)}
-.tk .bs+*{margin-top:.25rem}
+.tk .bs+*{margin-top:calc(.25rem*var(--z))}
 .tk h3+.bs{border-top:0;padding-top:0}
-.tt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid rgba(66,40,14,.24);border-radius:.75rem;overflow:hidden;line-height:1.5}
-.tt thead th{padding:.28rem .2rem .22rem;line-height:1.7;background:var(--w);color:var(--wt,#fff);font-weight:400;font-size:1.3rem}
-.tt .gr th{padding:.1rem .9rem .2rem;background:var(--wm);font-weight:400;font-size:1.3rem;text-align:start;border-top:1px solid rgba(66,40,14,.24)}
+.tt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid rgba(66,40,14,.24);border-radius:calc(.75rem*var(--z));overflow:hidden;line-height:1.5}
+.tt thead th{padding:calc(.28rem*var(--z)) calc(.2rem*var(--z)) calc(.22rem*var(--z));line-height:1.7;background:var(--w);color:var(--wt,#fff);font-weight:400;font-size:calc(1.3rem*var(--z))}
+.tt .gr th{padding:calc(.1rem*var(--z)) calc(.9rem*var(--z)) calc(.2rem*var(--z));background:var(--wm);font-weight:400;font-size:calc(1.3rem*var(--z));text-align:start;border-top:1px solid rgba(66,40,14,.24)}
 .tt thead+tbody .gr th{border-top:0}
-.tt .gr small{margin-inline-start:.5rem;font-family:var(--isi);font-size:1.02rem;color:#5b452a}
-.tt td{padding:.15rem .1rem .35rem;text-align:center;font-size:min(1.78rem,7.6vw);line-height:1.72;border-top:1px solid rgba(66,40,14,.16)}
+.tt .gr small{margin-inline-start:calc(.5rem*var(--z));font-family:var(--isi);font-size:calc(1.02rem*var(--z));color:#5b452a}
+.tt td{padding:calc(.15rem*var(--z)) calc(.1rem*var(--z)) calc(.35rem*var(--z));text-align:center;font-size:min(calc(1.78rem*var(--z)),7.6vw);line-height:1.72;border-top:1px solid rgba(66,40,14,.16)}
 .tt td+td{border-inline-start:1px solid rgba(66,40,14,.16)}
-.tt td small{display:block;font-size:1.06rem;line-height:1.3;color:#5b452a}
+.tt td small{display:block;font-size:calc(1.06rem*var(--z));line-height:1.3;color:#5b452a}
 .tt .ub{background:#fde3b2;color:#9c2410}
-.tt.pj td{font-size:min(1.52rem,6.2vw);line-height:1.9}
-.tk .dw{padding-top:.6rem;border-top:1px solid rgba(66,40,14,.2)}
-.tk .dw [lang=ar]:first-child{font-size:1.6rem;line-height:1.75;color:var(--wg);text-align:left}
+.tt.pj td{font-size:min(calc(1.52rem*var(--z)),6.2vw);line-height:1.9}
+.tk .dw{padding-top:calc(.6rem*var(--z));border-top:1px solid rgba(66,40,14,.2)}
+.tk .dw [lang=ar]:first-child{font-size:calc(1.6rem*var(--z));line-height:1.75;color:var(--wg);text-align:left}
 .tk .dw b{font-weight:400;font-size:1.27em;line-height:1}
 /* tanpa transisi sama sekali: letak halaman diukur seketika setelah lebarnya berubah */
 @media (prefers-reduced-motion:reduce){.bdn,.empat img,.baca-b,.baca-b *,.lup *{transition:none!important}}
