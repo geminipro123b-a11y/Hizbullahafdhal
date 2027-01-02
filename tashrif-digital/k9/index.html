@@ -43,8 +43,8 @@ body.hide-id .id-trans{display: none !important}
 .dars-pill.active,.dars-pill:hover{background:var(--bg-dark-emerald);color:var(--gold-light);border-color:var(--gold)}
 .dars-pill.active small,.dars-pill:hover small{color:inherit;opacity:.85}
 .dars-pill.active .dars-no,.dars-pill:hover .dars-no{background:var(--gold);color:var(--bg-dark-emerald)}
-/* layar lebar: semua dars semester itu terlihat sekaligus, tidak perlu digeser */
-@media (min-width:900px){.dars-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--dars-lebar,181px),1fr));overflow:visible;padding-bottom:0}}
+/* tablet dan laptop: semua dars semester itu terlihat sekaligus, tidak perlu digeser */
+@media (min-width:600px){.dars-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--dars-lebar,181px),1fr));overflow:visible;padding-bottom:0}}
 .sub-tabs{display: flex;gap: 8px;flex-wrap: wrap;margin-bottom: 20px;border-bottom: 2px solid rgba(201,160,90,0.3);padding-bottom: 12px}
 .sub-tab{background: rgba(138,90,34,0.1);color: var(--text-main);border: 1px solid transparent;padding: 8px 16px;border-radius: 12px;cursor: pointer;font-family: inherit;font-size: 1rem;font-weight: 600;min-height: 46px}
 .sub-tab.active{background: var(--gold);color: var(--bg-dark-emerald);font-weight: bold}
@@ -162,7 +162,7 @@ body.dark-mode .kaidah-card h3{color:var(--gold-light)}
 
 /* ===== MODE PRESENTASI ===== */
 .hero-aksi{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
-.btn-arad{background:var(--gold);color:#2E2214 !important;border-color:var(--gold-light);font-size:1.05rem;font-weight:bold;padding:8px 22px}.btn-arad:hover{background:var(--gold-light)}
+.btn-arad{background:var(--gold);color:#2E2214 !important;border-color:var(--gold-light);font-size:1.05rem;font-weight:bold;padding:8px 22px}.btn-arad:hover{background:var(--gold-light)}.tombol-buku{text-decoration:none;font-size:1.05rem;padding:8px 22px}.tombol-buku[hidden]{display:none}
 .presentasi{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;color:var(--gold-light);background:radial-gradient(ellipse at center,#6E4C22 0%,var(--bg-dark-emerald) 70%);direction:rtl}
 .presentasi[hidden]{display:none}
 .pres-atas,.pres-bawah{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;flex-wrap:wrap}
@@ -205,6 +205,19 @@ body.dark-mode .kaidah-card h3{color:var(--gold-light)}
 .pres-isi .nazham{background:var(--cream);color:var(--text-main);font-size:1.15em;width:100%;max-width:900px}
 .pres-isi .nazham .tr{color:var(--text-muted)}
 .pres-mudah{background:rgba(255,255,255,.08);border:1px dashed var(--gold);border-radius:14px;padding:12px 18px;margin-top:14px;max-width:900px;cursor:pointer}
+/* langkah perubahan ikut ukuran huruf lembarnya (pasLembar di App.html), dan beberapa rantai berjajar dua di layar lebar */
+.pres-h1,.pres-h2{text-wrap:balance}
+.pres-isi.padat{padding-block:16px}.pres-isi.padat .pres-label{margin-bottom:4px}.pres-isi.padat .pres-langkah{margin:4px 0 10px}.pres-isi.padat .pres-langkah div{padding:4px 10px}.pres-isi.padat .rantai-box{margin-bottom:8px;padding:8px 14px}.pres-isi.padat .rantai{margin-bottom:4px}.pres-isi.padat .rantai li{padding:3px 0}
+.pres-isi .rantai li::before{min-width:1.9em;height:1.9em;font-size:.68em}
+.pres-isi .rantai .aksi{font-size:.78em}
+.pres-isi .rantai-kata{font-size:1.15em;line-height:1.75;padding:0 .5em}
+.pres-isi .rantai-dengar{font-size:.68em;min-height:2.1em}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.pres-isi .rantai-box.banyak{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}.pres-isi .rantai-box.banyak .rantai-judul{grid-column:1/-1}}
+.pres-isi.padat:has(.rantai-box) .pres-h1{font-size:1.9em;line-height:1.75}
+.pres-isi.dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto auto 1fr;gap:0 24px;justify-items:center}
+.pres-isi.dua>.pres-label{grid-row:2}.pres-isi.dua>.pres-h1{grid-row:3}.pres-isi.dua>.pres-langkah{grid-row:4;grid-template-columns:1fr;gap:8px}.pres-isi.dua>.pres-qaidah{grid-row:5}
+.pres-isi.dua>.rantai-box{grid-column:2;grid-row:1/-1;align-self:center;margin:0}.pres-isi.dua>.rantai-box.banyak{display:block}
+@media (min-width:560px) and (orientation:portrait){.pres-isi .pres-grid{grid-template-columns:repeat(3,1fr)}.pres-isi .nazham,.pres-mudah{max-width:none}}
 @media (max-width:640px){.pres-langkah{grid-template-columns:1fr}.pres-h1{font-size:1.9em}.pres-nav{padding:4px 10px;font-size:.9rem}.pres-panggung{padding:0 8px}.pres-atas,.pres-bawah{padding:8px}}
 
 /* ===== SETORAN: tandai semua & status simpan ===== */
@@ -302,7 +315,7 @@ body.dark-mode .g-kartu b{color:var(--gold-light)}
 .g-skor-tim b{font-size:1.15em;margin-inline-start:4px}
 .g-skor-tim.aktif{background:var(--w);color:#fff;transform:scale(1.08)}
 .g-streak{background:#EF6C00;color:#fff;border-radius:99px;padding:3px 10px;font-weight:bold}
-#gameIsi{position:relative;justify-content:flex-start;font-size:clamp(17px,1.8vw,28px)}
+#gameIsi{position:relative;overflow-x:hidden;justify-content:flex-start;font-size:clamp(17px,min(1.8vw,3.3vh),28px)}
 .g-giliran{align-self:center;background:var(--w);color:#fff;border-radius:99px;padding:6px 26px;font-size:1.1em;margin-bottom:12px;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
 .g-tanya{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:10px 0 22px;font-family:'Amiri',serif}
 .g-dh,.g-bag,.g-q{border-radius:16px;padding:8px 20px;font-size:1.5em;line-height:1.5}
@@ -657,6 +670,53 @@ body:not(.mode-ustadz):not(.mode-santri) .bottom-nav .nav-perlu-masuk { display:
 .kk-kartu-form { background: var(--card-bg, #fffdf7); border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
 .kk-kartu-form h4 { margin: 0 0 8px; }
 .kk-kartu-form label { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; }
+
+/* ===== PERMAINAN di layar pendek (laptop tidak layar penuh, tablet mendatar): muat tanpa digulir ===== */
+@media (max-height:700px) and (orientation:landscape){
+  #gameIsi{padding-block:14px}
+  .g-tanya{margin:4px 0 12px}.g-opsi-btn{min-height:min(80px,11.5vh)}.g-duel-panel{gap:6px;padding:8px}.g-duel-panel .g-opsi-btn{min-height:min(64px,8.6vh)}
+  .g-lubang-i{min-height:min(110px,14.5vh)}.g-kartu-m{min-height:min(90px,13vh)}.g-slot-i{min-height:min(76px,11vh)}.g-tangga li{min-height:min(56px,8vh)}.g-tangga{gap:4px;margin-bottom:10px}
+  .g-roda-wrap{width:min(46vh,420px);margin-bottom:8px}.g-aksi{margin-top:8px}.g-info{margin-top:8px}.g-judul-ronde{margin-bottom:6px}
+  .g-setel-box{gap:6px;margin:0 0 6px}.g-setel-baris{padding:4px 10px}#gameIsi .g-ntim{min-height:42px;padding:2px 14px}
+  .g-papan-sel{min-height:min(64px,8.6vh)}.g-papan-kol>b{min-height:min(58px,8.6vh);padding:4px}.g-papan-kol,.g-papan{gap:6px}
+  .g-tangga-hadiah{gap:1px;padding:4px}.g-tangga-hadiah li{padding:0 10px;line-height:1.75}
+}
+
+@media (max-height:780px) and (orientation:landscape){.g-tangga{gap:4px;margin-bottom:10px}.g-tangga li{min-height:min(56px,7.6vh);padding-block:3px}}
+
+/* ===== TABLET: dipegang tegak (600-899 px) dan mendatar; rupanya sama, hanya susunan dan ukurannya ===== */
+@media (min-width:600px) and (max-width:899px){
+  .nav-item{font-size:.86rem;padding:5px 6px}.nav-item .tr{font-size:.7em}
+  .quiz-controls>.btn-tool{flex:1 1 20%}
+  .ilal-step{flex:1 1 0;min-width:118px;padding:10px 12px}.ilal-step:nth-child(2){flex-grow:1.9}
+  .stat-box{flex-basis:112px}
+  .jadwal-table{min-width:0 !important}table.jadwal-table th,table.jadwal-table td{padding:8px 4px}
+}
+@media (min-width:600px) and (max-width:1199px){
+  #page-setoran .card{padding:16px 12px}#setoranTable{min-width:0}
+  #setoranTable th{padding:8px 4px}#setoranTable td{padding:6px 2px}#setoranTable td:nth-child(2){min-width:112px !important;padding-inline:6px}#setoranTable .check-cell{width:40px;height:44px}
+  #setoranTable td:nth-child(12){min-width:78px !important;padding-inline:4px}#setoranTable .btn-semua{padding:4px 5px}
+}
+@media (max-width:1099px){
+  .kk-tugas,.kk-tugas tbody{display:block}.kk-tugas tr:first-child{display:none}
+  .kk-tugas tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:end;border:1.5px solid rgba(201,160,90,.5);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+  .kk-tugas td{display:block;border:0 !important;padding:0 !important;text-align:start}.kk-tugas td::before{content:attr(data-l);display:block;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--text-muted);direction:ltr;text-align:start}
+  .kk-tugas td .input-text{width:100% !important}
+}
+@media (min-width:600px) and (max-width:1199px),(min-width:600px) and (pointer:coarse){
+  #quizOptionsBox,.kk-opsi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #quizOptionsBox .option-btn,.kk-opsi .option-btn{margin-bottom:0;min-height:66px}
+  .quiz-dot{width:34px;height:34px;font-size:.85rem}.quiz-progress{gap:6px}
+  #gameIsi{justify-content:safe center}
+}
+@media (min-width:600px) and (orientation:portrait){
+  #gameIsi{font-size:clamp(20px,3.2vw,32px)}
+  .g-opsi{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}.g-opsi.kaidah{grid-template-columns:1fr}
+  .g-opsi-btn{min-height:clamp(84px,9.5vh,132px);font-size:1.5em}.g-opsi.kaidah .g-opsi-btn{font-size:.95em}
+  .g-memori{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}.g-kartu-m{min-height:clamp(96px,12vh,160px);font-size:1.15em}
+  .g-lubang{max-width:none}.g-lubang-i{min-height:clamp(100px,13vh,170px);font-size:1.3em}
+  .g-dh,.g-bag,.g-q{font-size:1.35em}
+}
 </style>
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../huruf/noto-naskh-arabic-arabic-400-normal.woff2">
@@ -779,6 +839,7 @@ body:not(.mode-ustadz):not(.mode-santri) .bottom-nav .nav-perlu-masuk { display:
       <span class="tr" id="currentDarsArti"></span>
       <div class="hero-aksi">
         <button class="btn-tool btn-arad" onclick="bukaPresentasi()">📽️ وَضْعُ الْعَرْضِ<span class="tr">Mode presentasi (layar penuh untuk proyektor)</span></button>
+        <a class="btn-tool tombol-buku" id="btnBuku" target="_blank" rel="noopener" hidden></a>
       </div>
     </div>
 
@@ -1545,7 +1606,7 @@ function applyPrefs() {
 
 function toggleIndonesian() {
   prefs.hideId = !prefs.hideId;
-  savePrefs(); applyPrefs();
+  savePrefs(); applyPrefs(); pasLembarTerbuka();
 }
 
 function toggleHarakat() {
@@ -1869,6 +1930,26 @@ function pilihDars(i) {
   window.scrollBy({ top: document.querySelector('#page-dars .mushaf-header').getBoundingClientRect().top - 12, behavior: 'smooth' });
 }
 
+/** Halaman tiap dars di buku Pelajaran Shorof 2026/2027 (urutan = nomor dars), dibuka di pembaca buku: /buku/<kelas>/#dars-<nomor> */
+const HAL_BUKU = {
+  '7': [18,22,26,30,34,38,46,50,54,61,65,69,73,77,81,85,89,93,42,97,101,105],
+  '8': [9,14,18,23,27,31,35,39,43,47,51,55,59,63,67,71,75,79,83,87,91,101,105,109,113,117,121,125,129,133,137,141,145,149,153,157,161,165,169],
+  '9': [11,45,62,98,124,150,15,49,66,103,129,155,20,53,70,108,134,160,25,75,113,139,80,30,57,84,118,144,165,89,36,40]
+};
+/** Halaman tadribatnya (urutan = nomor dars). */
+const HAL_TADRIBAT = {
+  '7': [21,25,29,33,37,41,49,53,57,64,68,72,76,80,84,88,92,96,45,100,104,108],
+  '8': [13,17,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172],
+  '9': [14,48,65,102,128,154,19,52,69,107,133,159,24,56,74,112,138,164,29,79,117,143,83,34,60,88,122,148,169,92,39,43]
+};
+const urlBuku = no => 'https:/' + '/hizbullahafdhal.my.id/buku/' + KELAS_APP + '/#dars-' + no;
+function tautanBuku(no) {
+  const a = document.getElementById('btnBuku'), hal = (HAL_BUKU[KELAS_APP] || [])[no - 1];
+  a.hidden = !hal; if (!hal) return;
+  a.href = urlBuku(no);
+  a.innerHTML = `📖 الْكِتَابُ (ص ${angkaArab(hal)})<span class="tr">Buka di buku, halaman ${hal}</span>`;
+}
+
 function selectDars(index) {
   if (window.fiturDarsTerkunci && fiturDarsTerkunci(index)) return;
   currentDarsIndex = index;
@@ -1881,6 +1962,7 @@ function selectDars(index) {
   sub.textContent = formatDisplayArabic(dars.subtitle);
   sub.setAttribute('data-say', dars.subtitle.split('•')[0].trim());
   document.getElementById('currentDarsArti').textContent = dars.arti ? (dars.keterangan ? dars.arti : 'Arti: ' + dars.arti) : '';
+  tautanBuku(index + 1);
 
   document.getElementById('tashrif9Container').innerHTML = dars.parts9.map((part, pIdx) => {
     const wordsHtml = part.words.map((w, wIdx) => {
@@ -2003,7 +2085,7 @@ function sorotBeda(lama, baru) {
 function htmlRantai(item) {
   const r = rantaiProses(item);
   if (!r.length) return '';
-  return `<div class="rantai-box">
+  return `<div class="rantai-box${r.length > 1 ? ' banyak' : ''}">
     <div class="rantai-judul">🪜 ${T('خُطُوَاتُ التَّغْيِيرِ خُطْوَةً خُطْوَةً', 'Langkah demi langkah (huruf yang berubah diberi warna)')}</div>
     ${r.map(c => {
       const ucap = [c.awal].concat(c.langkah.map(l => l.kata)).join('، ثُمَّ ');
@@ -2856,6 +2938,7 @@ function buatSoalOtomatis(lessonPool, dipakai) {
 }
 
 function poolDars() {
+  if (quiz.khusus) return quiz.khusus.dars.map(i => lessonsData[i]);
   const v = document.getElementById('quizDarsFilter').value;
   return v === 'all' ? lessonsData : [lessonsData[Number(v)]];
 }
@@ -2871,7 +2954,9 @@ function buatSoalOtomatisBanyak(n) {
   return hasil;
 }
 
-function mulaiKuis(mode) {
+/** khusus = { dars: [nomor urut], libur: kunci } untuk tugas yang memakai beberapa dars; "Sesi baru" (tanpa mode) mengulang yang sama. */
+function mulaiKuis(mode, khusus) {
+  if (mode) quiz.khusus = khusus || null;
   quiz.mode = mode || quiz.mode;
   let items = [];
   if (quiz.mode === 'otomatis') {
@@ -2889,7 +2974,15 @@ function mulaiKuis(mode) {
   quiz.ulang = false;
   document.getElementById('quizSummary').style.display = 'none';
   document.getElementById('quizMain').style.display = 'block';
-  renderQuiz();
+  renderQuiz(); tampakkanSoal();
+}
+/** Di tablet, soal dan pilihan jawabannya langsung terlihat tanpa menggulir sendiri. */
+function tampakkanSoal() {
+  const m = document.getElementById('quizMain'), o = document.getElementById('quizOptionsBox'), n = document.querySelector('.bottom-nav');
+  if (!m || !m.offsetParent || innerWidth < 600 || !(window.matchMedia && matchMedia('(pointer:coarse)').matches)) return;
+  if (o.getBoundingClientRect().bottom <= n.getBoundingClientRect().top - 6) return;
+  const kepala = document.querySelector('header').getBoundingClientRect().bottom;
+  window.scrollBy({ top: m.getBoundingClientRect().top - Math.max(0, kepala) - 10, behavior: 'smooth' });
 }
 
 function ulangiYangSalah() {
@@ -3004,8 +3097,9 @@ function tampilkanHasil() {
   const pct = n ? Math.round(benar / n * 100) : 0;
   if (!quiz.tercatat && window.fiturHasilKuis) {
     quiz.tercatat = true;
-    fiturHasilKuis({ benar: benar, n: n, xp: quiz.xp, mode: quiz.mode, ulang: !!quiz.ulang, filter: document.getElementById('quizDarsFilter').value });
+    fiturHasilKuis({ benar: benar, n: n, xp: quiz.xp, mode: quiz.mode, ulang: !!quiz.ulang, filter: document.getElementById('quizDarsFilter').value, khusus: quiz.khusus });
   }
+  const tugas = window.fiturTugasHasil && quiz.khusus ? fiturTugasHasil(quiz.khusus, pct, !!quiz.ulang) : '';
   const pesan = pct === 100 ? 'مَا شَاءَ اللهُ! مُمْتَازٌ 🌟' : pct >= 70 ? 'جَيِّدٌ جِدًّا، اِسْتَمِرَّ 👍' : 'رَاجِعِ الدَّرْسَ ثُمَّ حَاوِلْ مَرَّةً أُخْرَى 📖';
   document.getElementById('quizMain').style.display = 'none';
   const box = document.getElementById('quizSummary');
@@ -3014,6 +3108,7 @@ function tampilkanHasil() {
     <div class="big">${angkaArab(benar)} / ${angkaArab(n)}</div>
     <p style="font-size:1.2rem; margin:6px 0;">${pesan}</p>
     <span class="id-trans" style="text-align:center;">Benar ${benar} dari ${n} soal (${pct}%) • +${quiz.xp} XP sesi ini</span>
+    ${tugas}
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
       ${benar < n ? `<button class="btn-tool" style="background:var(--danger);" onclick="ulangiYangSalah()">🔁 أَعِدِ الْخَطَأَ<span class="tr">Ulangi yang salah</span></button>` : ''}
       <button class="btn-tool" style="background:var(--emerald);" onclick="mulaiKuis()">🆕 جَوْلَةٌ جَدِيدَةٌ<span class="tr">Sesi baru</span></button>
@@ -3652,6 +3747,7 @@ function keSlide(i) {
   presIdx = i;
   const isi = document.getElementById('presIsi');
   isi.innerHTML = presSlides[i].html;
+  pasLembar(isi);
   isi.style.animation = 'none'; void isi.offsetWidth; isi.style.animation = '';
   isi.scrollTop = 0;
   document.getElementById('presHitung').textContent = angkaArab(i + 1) + ' مِنْ ' + angkaArab(presSlides.length);
@@ -3660,6 +3756,38 @@ function keSlide(i) {
   nav[0].disabled = i === 0;
   nav[1].disabled = i === presSlides.length - 1;
 }
+
+/** Satu lembar presentasi selalu muat satu layar: jaraknya dirapatkan dulu; lembar kaidah yang panjang dijadikan dua kolom
+    (kaidah di kanan, langkahnya di kiri); baru kemudian hurufnya mengecil. Dipilih susunan yang hurufnya paling besar.
+    Di tablet yang dipegang tegak hurufnya membesar supaya layarnya terisi. Di HP lembar panjang tetap digulir. */
+function pasLembar(isi) {
+  if (!isi || !isi.clientHeight) return;
+  const susunan = ['', 'padat', 'padat dua'], pasang = s => { isi.classList.remove('padat', 'dua'); if (s) isi.classList.add(...s.split(' ')); };
+  pasang(''); isi.style.fontSize = '';
+  if (Math.min(innerWidth, innerHeight) < 440) return;
+  const tegak = innerHeight > innerWidth, awal = parseFloat(getComputedStyle(isi).fontSize), atas = tegak ? awal * (isi.querySelector('.pres-grid, .rantai-box') ? 2.3 : 1.5) : awal;
+  const sentuh = window.matchMedia && matchMedia('(pointer:coarse)').matches, bawah = Math.min(awal, sentuh && isi.querySelector('.rantai-box') ? 16 : 12.5);
+  const muat = () => isi.scrollHeight <= isi.clientHeight + 1 && isi.scrollWidth <= isi.clientWidth + 1 &&
+    ![...isi.querySelectorAll('.pres-kata b, .pres-langkah b, .rantai-kata')].some(b => b.scrollWidth > b.clientWidth + 1);
+  const coba = h => { isi.style.fontSize = h.toFixed(1) + 'px'; return muat(); };
+  let terbaik = ['', 0];
+  isi.style.overflow = 'hidden'; // batang gulir tidak ikut mengubah lebar selama mengukur
+  for (const s of susunan) {
+    if (s === 'padat dua' && (innerWidth < 900 || tegak || !isi.querySelector('.rantai-box'))) break;
+    pasang(s);
+    if (coba(atas)) { isi.style.overflow = ''; return; }
+    let kecil = 0, a = bawah, b = atas;
+    if (coba(a)) { kecil = a; for (let n = 0; n < 8; n++) { const h = (a + b) / 2; if (coba(h)) kecil = a = h; else b = h; } }
+    if (kecil > terbaik[1] + 0.4) terbaik = [s, kecil];
+  }
+  isi.style.overflow = ''; pasang(terbaik[0]); isi.style.fontSize = (terbaik[1] || bawah).toFixed(1) + 'px'; // tetap tidak muat: digulir, hurufnya masih terbaca
+}
+/** Ukur ulang lembar yang sedang terbuka: layar diputar, layar penuh, terjemah dinyalakan, atau huruf baru selesai dimuat. */
+function pasLembarTerbuka() {
+  [['presentasi', 'presIsi'], ['layarNilai', 'layarNilaiIsi']].forEach(([layar, isi]) => { const L = document.getElementById(layar); if (L && !L.hidden) pasLembar(document.getElementById(isi)); });
+}
+window.addEventListener('resize', pasLembarTerbuka);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', pasLembarTerbuka);
 
 function geserSlide(d) { keSlide(presIdx + d); }
 
@@ -3884,6 +4012,7 @@ function isiLayarNilai() {
     </div>
     <div class="ln-dars">${r.perDars.map(x => `<div><i style="--f:${Math.round(x.n / 9 * 100)}%"></i><b>${esc(namaWazan(x.d))}</b><small>${angkaArab(x.n)}/٩</small></div>`).join('')}</div>
     <div class="pres-mudah" data-say="${esc(p.motiv)}">💪 ${p.motiv}<span class="tr">${esc(p.motivId)}</span></div>`;
+  pasLembar(isi);
   const nav = document.querySelectorAll('#layarNilai .pres-nav');
   nav[0].disabled = layarNilaiIdx === 0;
   nav[1].disabled = layarNilaiIdx === nilaiDaftar.length - 1;
@@ -6341,6 +6470,7 @@ body.dark-mode .kk-kurang{background:#6B5118;color:#fff}
 .kk-tbl th .tr{color:var(--text-muted)}
 body.hide-id #page-dasbor .tr{display:block !important}
 body.hide-id #page-dasbor .tr.in,body.hide-id #page-dasbor .btn-tool .tr.in,body.hide-id .kk-btn .tr.in{display:inline !important}
+@page libur{size:A4 landscape;margin:7mm}
 @media print{
   body.kk-mencetak > *:not(#kkCetak){display:none !important}
   body.kk-mencetak{background:#fff !important;padding:0 !important}
@@ -6348,6 +6478,17 @@ body.hide-id #page-dasbor .tr.in,body.hide-id #page-dasbor .btn-tool .tr.in,body
   @page{size:A4;margin:12mm}
 }
 #kkCetak{direction:rtl;color:#000;font-family:'Amiri','Noto Naskh Arabic',serif}
+.lb-hal{page:libur;display:grid;grid-template-columns:1fr 1fr;gap:14mm;break-after:page;direction:ltr;height:194mm;position:relative}
+.lb-hal:last-child{break-after:auto}.lb-hal::after{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed #999}
+.lb-lembar{display:flex;flex-direction:column;font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:9.6pt;line-height:1.38;color:#000;overflow:hidden}
+.lb-kop{display:flex;align-items:center;gap:9px;border-bottom:2.5px solid #8A5A22;padding-bottom:5px}.lb-kop img{width:38px;height:42px;object-fit:contain}
+.lb-kop b{display:block;font-size:14.5pt;line-height:1.2}.lb-kop span{display:block;font-size:9.4pt;color:#444}
+.lb-id{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:7px 0 6px}.lb-id .n{font-weight:bold;font-size:12.5pt;line-height:1.25}.lb-id .k{grid-row:1/3;grid-column:2;border:1.5px solid #8A5A22;border-radius:8px;padding:3px 12px;text-align:center}
+.lb-id .k small{display:block;font-size:7.8pt}.lb-id .k b{font-family:'Courier New',monospace;font-size:17pt;letter-spacing:3px;line-height:1.15}
+.lb-cara{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#F7F0E0;border-radius:8px;padding:6px 10px;margin-bottom:7px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lb-cara ol{margin:0;padding-left:16px}.lb-cara li+li{margin-top:2px}.lb-cara svg{width:22mm;height:22mm;display:block;background:#fff}
+.lb-jadwal{width:100%;border-collapse:collapse}.lb-jadwal th,.lb-jadwal td{border:1px solid #8b7a5e;padding:0 5px;height:7.9mm;text-align:center;line-height:1.2}.lb-jadwal th{background:#EFE3C8;font-size:8.6pt;height:7mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lb-jadwal .ar{font-family:'Amiri',serif;font-size:12.5pt;line-height:1.75;padding-top:3px;direction:rtl;white-space:nowrap}.lb-jadwal .kiri{text-align:left;white-space:nowrap}.lb-jadwal td[colspan]{white-space:normal}.lb-jadwal th:nth-last-child(2){width:11mm}.lb-jadwal th:last-child{width:18mm}
+.lb-bawah{margin-top:auto;padding-top:5px;font-size:8.8pt;color:#222}
 .lk-hal{page-break-after:always;break-after:page}
 .lk-hal:last-child{page-break-after:auto;break-after:auto}
 .lk-kop{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #000;padding-bottom:4px;margin-bottom:8px}
@@ -6366,6 +6507,19 @@ body.hide-id #page-dasbor .tr.in,body.hide-id #page-dasbor .btn-tool .tr.in,body
 .kk-lk-pilih{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px;max-height:40vh;overflow:auto;margin:8px 0}
 .kk-lk-pilih h5{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:1rem;margin-top:4px}
 .kk-sem{margin-top:6px}.kk-sem>b{font-size:.9rem;color:var(--text-muted)}
+/* tugas libur */
+.lb-daftar{display:grid;gap:8px;margin-top:10px}
+.lb-baris{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 12px;border:1.5px solid rgba(201,160,90,.5);border-radius:14px;padding:7px 12px;background:rgba(201,160,90,.06)}
+.lb-baris b{display:block;font-family:'Amiri',serif;font-size:1.2rem;line-height:1.5}
+.lb-baris small{display:block;font-size:.85rem;color:var(--text-muted);line-height:1.5}
+.lb-baris small .tr{text-align:right}
+.lb-baris.ok{border-color:var(--success);background:rgba(78,122,46,.1)}.lb-baris.ok .dars-no{background:var(--success);color:#fff}
+.lb-baris.kini{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.lb-aksi{display:flex;gap:6px}
+.lb-semua{margin-top:10px}.lb-semua>summary{cursor:pointer;font-weight:bold;padding:6px 2px}
+@media (max-width:599px){.lb-baris{grid-template-columns:auto minmax(0,1fr) auto}.lb-aksi{grid-column:1/-1}.lb-aksi .kk-btn{flex:1}}
+@media (min-width:1000px){.lb-daftar{grid-template-columns:1fr 1fr}}
+.lb-tbl th,.lb-tbl td{padding:5px 4px}.lb-tbl th{cursor:default;font-size:.8rem}
 .kk-lk-pilih label{display:flex;gap:6px;align-items:center;font-size:.95rem;border:1px solid rgba(201,160,90,.4);border-radius:10px;padding:4px 8px;cursor:pointer}
 </style>
 
@@ -6562,6 +6716,7 @@ function kkStatusLuring() {
 
 function kkTerimaProgres(d) {
   const lama = kkProg;
+  if (d) liburSatukan(d.lulus);
   kkProg = d; kkLuring = false; kkJeda = 0;
   if (d && d.santri && kkSaya) { kkSaya = Object.assign({}, d.santri, { kode: kkSaya.kode }); kkSimpanSaya(); }
   kkSimpanProg();
@@ -6589,10 +6744,12 @@ function kkKirim(item) {
 }
 
 window.fiturHasilKuis = function (info) {
+  const lb = info && info.n && !info.ulang && info.khusus && info.khusus.libur || '';
+  if (lb) liburCatat(lb, Math.round(info.benar / info.n * 100));
   if (!kkSaya || !info || !info.n) return;
   const f = info.filter;
   const perDars = info.mode === 'otomatis' && !info.ulang && info.n >= 5 && f !== 'all' && f !== undefined;
-  kkKirim({ jenis: 'latihan', dars: perDars ? (lessonsData[Number(f)] || {}).id : 'all',
+  kkKirim({ jenis: 'latihan', dars: lb ? LIBUR.tanda + lb : perDars ? (lessonsData[Number(f)] || {}).id : 'all',
     benar: info.benar, jumlah: info.n, xp: info.xp, ket: info.mode });
 };
 
@@ -6689,6 +6846,7 @@ function kkTerapkan() {
 
 /* ---------- 4. KARTU "FASHLI / KELASKU" DI BERANDA ---------- */
 function kkRenderKartu() {
+  liburRender();
   const K = document.getElementById('kkKartuIsi');
   if (!K) return;
   if (!kkSaya) {
@@ -6750,6 +6908,135 @@ function kkRenderKartu() {
   K.innerHTML = html;
 }
 
+/* ---------- 4b. TUGAS LIBUR RAMADHAN 1448 H ----------
+   Murajaah paruh pertama semester 2 (bahan UTS 20-27 Maret) selama libur 23 Februari-18 Maret 2027, menurut kalender akademik.
+   Kartunya tampil sendiri di beranda sejak hari pulang sampai hari kembali. Hasilnya dikirim seperti latihan biasa dengan tanda
+   "libur27:<dars>", jadi server tidak perlu diubah dan ustadz bisa membedakan hasil selama libur. Jadwal tahun depan: ubah LIBUR saja. */
+const LIBUR = { tanda: 'libur27:', tampil: ['2027-02-22', '2027-03-19'], lulus: 70, ket: '23 Februari–18 Maret', uts: '20–27 Maret',
+  dars: ['2027-02-23', '2027-02-24', '2027-02-25', '2027-02-27', '2027-02-28', '2027-03-02', '2027-03-04', '2027-03-13', '2027-03-14'],
+  ulang: ['2027-03-15', '2027-03-16', '2027-03-17'] };
+const KK_LIBUR = 'ubz_tashrif_libur27' + SUFIKS_KELAS;
+const HARI_AR = ['الْأَحَدُ', 'الِاثْنَيْنِ', 'الثُّلَاثَاءُ', 'الْأَرْبِعَاءُ', 'الْخَمِيسُ', 'الْجُمُعَةُ', 'السَّبْتُ'], HARI_ID = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const liburTgl = iso => { const [y, m, d] = iso.split('-').map(Number), h = new Date(y, m - 1, d).getDay(); return { ar: HARI_AR[h] + ' ' + angkaArab(d) + (m === 2 ? ' فِبْرَايِر' : ' مَارِس'), id: HARI_ID[h] + ', ' + d + (m === 2 ? ' Februari' : ' Maret') }; };
+
+/** Daftar tugas: satu dars tiap hari tugas, lalu tiga murajaah menjelang kembali ke pondok. */
+function liburTugas() {
+  const S = darsSemester(2), D = S.slice(0, Math.ceil(S.length / 2)), t = Math.ceil(D.length / 2);
+  return D.map((i, n) => ({ k: lessonsData[i].id, tgl: LIBUR.dars[n], dars: [i] }))
+    .concat([D.slice(0, t), D.slice(t), D].map((a, n) => ({ k: 'ulang' + (n + 1), tgl: LIBUR.ulang[n], dars: a, ulang: n + 1 })));
+}
+function liburNama(t) {
+  if (!t.ulang) return { ar: F(namaDars(lessonsData[t.dars[0]]).pasangan), id: 'Dars ' + (t.dars[0] + 1) };
+  const r = ringkasNomor(t.dars.map(i => i + 1));
+  return { ar: t.ulang === 3 ? 'مُرَاجَعَةٌ شَامِلَةٌ' : 'مُرَاجَعَةُ الدُّرُوسِ ' + angkaArab(r).replace(/,/g, '،'), id: 'Murajaah dars ' + r };
+}
+function liburBaca() { try { return JSON.parse(localStorage.getItem(KK_LIBUR) || '{}'); } catch (e) { return {}; } }
+/** Nilai terbaik tiap tugas: dari perangkat ini dan, bila santri sudah masuk, dari server. */
+function liburNilai() {
+  const o = Object.assign({}, liburBaca()[kkSaya ? kkSaya.id : '-']), L = kkSaya && kkProg && kkProg.lulus || {};
+  Object.keys(L).forEach(k => { if (k.indexOf(LIBUR.tanda) === 0) { const q = k.slice(LIBUR.tanda.length); o[q] = Math.max(o[q] || 0, L[k]); } });
+  return o;
+}
+function liburCatat(k, nilai) {
+  const s = liburBaca(), id = kkSaya ? kkSaya.id : '-'; s[id] = s[id] || {}; s[id][k] = Math.max(s[id][k] || 0, nilai);
+  try { localStorage.setItem(KK_LIBUR, JSON.stringify(s)); } catch (e) {}
+  liburRender();
+}
+/** Nilai tugas libur juga dihitung sebagai nilai latihan darsnya (kartu Kelasku, kunci dars, rekap ustadz). */
+function liburSatukan(L) {
+  Object.keys(L || {}).forEach(k => { const id = k.indexOf(LIBUR.tanda) === 0 && k.slice(LIBUR.tanda.length); if (id && lessonsData.some(d => d.id === id)) L[id] = Math.max(L[id] || 0, L[k]); });
+  return L;
+}
+const liburMusim = () => { const h = hariIni(); return h >= LIBUR.tampil[0] && h <= LIBUR.tampil[1]; };
+
+let liburSemua = null; /* daftar semua tugas: terbuka di tablet dan laptop, tertutup di HP, lalu mengikuti pilihan santri */
+function liburBaris(t, n, N, contoh, kini) {
+  const w = liburTgl(t.tgl), m = liburNama(t), v = N[t.k], ok = v >= LIBUR.lulus, mati = contoh ? 'disabled' : '', kunci = !contoh && t.dars.every(i => kkKunciInfo(i));
+  return `<div class="lb-baris ${ok ? 'ok' : ''} ${kini ? 'kini' : ''}"><span class="dars-no">${ok ? '✓' : angkaArab(n + 1)}</span>
+    <div><b>${m.ar}</b><small>${T(w.ar, m.id + ' • ' + w.id)}</small></div>
+    ${v !== undefined ? `<span class="kk-chip ${ok ? 'ok' : ''}">${angkaArab(v)}٪</span>` : '<span></span>'}
+    <div class="lb-aksi">${t.ulang ? '' : `<button class="kk-btn putih" ${mati} onclick="liburBuka(${t.dars[0]})">📖 ${TL('اِقْرَأْ', 'Baca')}</button>`}<button class="kk-btn ${ok ? 'putih' : 'hijau'}" ${mati} onclick="liburMulai('${t.k}')">${kunci ? '🔒' : '✍️'} ${ok ? TL('أَعِدْ', 'Ulangi') : TL('تَدَرَّبْ', 'Latihan')}</button></div></div>`;
+}
+function liburHtml(contoh) {
+  const N = contoh ? {} : liburNilai(), D = liburTugas(), h = contoh ? LIBUR.dars[0] : hariIni(), belum = t => !(N[t.k] >= LIBUR.lulus), beres = D.length - D.filter(belum).length;
+  const telat = D.filter(t => t.tgl < h && belum(t)), kini = D.find(t => t.tgl >= h && belum(t)) || telat[0], k = D.indexOf(kini);
+  return `<h3 class="font-amiri" style="font-size:1.4rem;color:var(--emerald);margin-bottom:6px">🌙 وَاجِبُ عُطْلَةِ رَمَضَانَ <span class="tr">Tugas libur Ramadhan, ${LIBUR.ket}</span></h3>
+    <p style="font-size:1rem;line-height:1.8">${T('اِقْرَأْ جَدْوَلَ الدَّرْسِ بِصَوْتٍ مَسْمُوعٍ، ثُمَّ أَجِبْ عَنْ عَشَرَةِ أَسْئِلَةٍ حَتَّى تَبْلُغَ ' + angkaArab(LIBUR.lulus) + '٪.', 'Baca tabel darsnya dengan suara, lalu jawab 10 soal sampai nilainya minimal ' + LIBUR.lulus + '. Boleh diulang. Ini persiapan UTS ' + LIBUR.uts + '.')}</p>
+    ${!contoh && !kkSaya ? `<div class="kk-info" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>${T('اُدْخُلْ بِرَمْزِكَ لِيَرَى الْأُسْتَاذُ عَمَلَكَ.', 'Masuk dulu dengan kode di lembar tugasmu, supaya ustadz bisa melihat hasilnya.')}</span><button class="kk-btn" onclick="kkBukaMasuk()">👤 ${TL('دُخُولُ الطَّالِبِ', 'Masuk santri')}</button></div>` : ''}
+    <div class="kk-baris" style="align-items:center"><b>${T('أُنْجِزَ ' + angkaArab(beres) + ' مِنْ ' + angkaArab(D.length), beres + ' dari ' + D.length + ' tugas selesai')}</b><div class="progress-bar-wrap" style="flex:1 1 160px"><div class="progress-bar-fill" style="width:${Math.round(beres / D.length * 100)}%"></div></div></div>
+    ${kini ? `${liburBaris(kini, k, N, contoh, true)}${telat.length && kini.tgl >= h ? `<p style="font-size:.95rem;color:var(--danger);margin-top:6px">${T('بَقِيَ مِنَ الْوَاجِبَاتِ السَّابِقَةِ: ' + angkaArab(telat.length), telat.length + ' tugas sebelumnya belum selesai. Kerjakan dari daftar di bawah.')}</p>` : ''}` : `<div class="kk-info">🌟 ${T('مَا شَاءَ اللهُ، تَمَّتِ الْوَاجِبَاتُ كُلُّهَا!', 'Masya Allah, semua tugas sudah selesai.')}</div>`}
+    <details class="lb-semua" ${(liburSemua === null ? contoh || innerWidth >= 600 : liburSemua) ? 'open' : ''} ontoggle="liburSemua=this.open"><summary>📋 ${kini ? TL('بَقِيَّةُ الْوَاجِبَاتِ: ' + angkaArab(D.length - 1), 'Tugas lainnya') : TL('كُلُّ الْوَاجِبَاتِ: ' + angkaArab(D.length), 'Semua tugas')}</summary>
+    <div class="lb-daftar">${D.map((t, n) => t === kini ? '' : liburBaris(t, n, N, contoh, false)).join('')}</div></details>`;
+}
+function liburRender() {
+  const K = document.getElementById('kkLibur'); if (!K) return;
+  const tampil = !isUstadz && liburMusim();
+  K.hidden = !tampil; K.innerHTML = tampil ? liburHtml(false) : '';
+}
+const liburNav = kata => [...document.querySelectorAll('.bottom-nav .nav-item')].find(b => (b.getAttribute('onclick') || '').indexOf(kata) >= 0);
+function liburBuka(i) { if (window.fiturDarsTerkunci(i)) return; showPage('page-dars', liburNav('page-dars')); pilihDars(i); }
+function liburMulai(k) {
+  const t = liburTugas().find(x => x.k === k); if (!t) return;
+  const D = t.dars.filter(i => !kkKunciInfo(i));
+  if (!D.length) { window.fiturDarsTerkunci(t.dars[0]); return; }
+  showPage('page-quiz', liburNav('page-quiz'));
+  document.getElementById('quizDarsFilter').value = t.ulang ? 'all' : String(D[0]);
+  mulaiKuis('otomatis', { libur: k, dars: D });
+  const m = liburNama(t); toast('🌙 ' + T(m.ar + ' • ' + angkaArab(LIBUR.lulus) + '٪', 'Tugas libur: ' + m.id + ', nilai minimal ' + LIBUR.lulus));
+}
+/** Keterangan di layar hasil latihan: tugasnya selesai atau belum, dan jalan kembali ke daftar tugas. */
+window.fiturTugasHasil = function (khusus, pct, ulang) {
+  if (!khusus.libur) return '';
+  const D = liburTugas(), n = D.findIndex(t => t.k === khusus.libur), ok = (liburNilai()[khusus.libur] || 0) >= LIBUR.lulus;
+  return `<div class="kk-info">🌙 ${ok ? T('تَمَّ الْوَاجِبُ رَقْمُ ' + angkaArab(n + 1), 'Tugas libur nomor ' + (n + 1) + ' selesai.') : T('لَمْ تَبْلُغْ ' + angkaArab(LIBUR.lulus) + '٪ بَعْدُ، أَعِدِ الْجَوْلَةَ', 'Belum sampai ' + LIBUR.lulus + '. Tekan Sesi baru untuk mengulang' + (ulang ? '; mengulang yang salah saja tidak dihitung.' : '.'))}
+    <br><button class="kk-btn" style="margin-top:6px" onclick="liburKembali()">📋 ${TL('قَائِمَةُ الْوَاجِبَاتِ', 'Daftar tugas libur')}</button></div>`;
+};
+function liburKembali() { showPage('page-home', liburNav('page-home')); const K = document.getElementById('kkLibur'); if (K && !K.hidden) K.scrollIntoView({ block: 'start' }); }
+
+/* ustadz: rekap, contoh kartu, dan lembar cetak berisi nama dan kode masuk */
+function liburHtmlGuru() {
+  const D = liburTugas(), S = kkDasbor.santri.filter(s => !kkRombelDasbor || s.kelompok === kkRombelDasbor).sort((a, b) => String(a.kelompok).localeCompare(String(b.kelompok), 'en', { numeric: true }) || a.nama.localeCompare(b.nama));
+  const r = S.map(s => { const L = (kkDasbor.aktivitas[s.id] || {}).lulus || {}, v = D.map(t => L[LIBUR.tanda + t.k]); return { s, v, n: v.filter(x => x >= LIBUR.lulus).length }; });
+  return `<h3 class="font-amiri" style="font-size:1.35rem;color:var(--emerald);margin:22px 0 4px">🌙 وَاجِبُ عُطْلَةِ رَمَضَانَ <span class="tr">Tugas libur Ramadhan, ${LIBUR.ket}</span></h3>
+    <p style="font-size:.95rem">${kkId(D.length + ' tugas: ' + (D.length - 3) + ' dars pertama semester 2 dan 3 murajaah, sebagai persiapan UTS ' + LIBUR.uts + '. Kartunya tampil sendiri di beranda santri 22 Februari–19 Maret. Bagikan lembarnya sebelum santri pulang; santri masuk dengan kode di lembar itu, dan nilainya muncul di tabel ini.')}</p>
+    <div class="kk-baris"><button class="kk-btn hijau" onclick="liburCetak(false)">🖨️ ${TL('طِبَاعَةُ الْأَوْرَاقِ', 'Cetak lembar tugas + kode' + (kkRombelDasbor ? ' ' + esc(kkRombelDasbor) : ''))}</button>
+      <button class="kk-btn putih" onclick="liburCetak(true)">🖨️ ${TL('وَرَقَةٌ فَارِغَةٌ', 'Lembar kosong')}</button></div>
+    ${S.length ? `<div class="kk-scroll"><table class="kk-tbl lb-tbl"><thead><tr><th>#</th><th>Nama</th><th>Rombel</th><th>Selesai</th>${D.map(t => { const w = t.tgl.split('-'); return `<th title="${esc(liburNama(t).id)}">${+w[2]}/${+w[1]}<br>${t.ulang ? '🔁' : t.dars[0] + 1}</th>`; }).join('')}</tr></thead><tbody>
+      ${r.map((x, i) => `<tr><td>${i + 1}</td><td class="kk-n">${esc(x.s.nama)}</td><td>${esc(x.s.kelompok)}</td><td><b>${x.n}/${D.length}</b></td>${x.v.map(v => `<td class="${v === undefined ? '' : v >= LIBUR.lulus ? 'tinggi' : 'rendah'}">${v === undefined ? '' : v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:bold">👁️ ${TL('كَيْفَ يَرَاهَا الطَّالِبُ', 'Contoh kartu yang dilihat santri')}</summary><div class="card" style="margin-top:10px">${liburHtml(true)}</div></details>`;
+}
+/* kode QR alamat aplikasi tiap kelas: baris heksadesimal, 33 x 33 kotak */
+const QR_KELAS = { '7': '1fcf0727f.104024c41.175e7085d.17512615d.175ef125d.105cc6c41.1fd55557f.001253900.17cdca47c.1bbcdf26d.0cdef8596.1dadadf1f.0d53515b8.050eac243.08e931dc6.1887248dc.1f43ac5b9.1c235726f.05d7e4176.130d13fbe.0067042b8.139d79e65.15540a872.168d97d0e.17d20a7f0.00178fb15.1fc9b9756.105c6cf1c.1759901fa.17582c393.1753f186c.10466389c.1fd07a7e2',
+  '8': '1fcf0727f.104024c41.17527085d.175d2615d.175ff125d.105cc6c41.1fd55557f.001353900.17cdca47c.0ab4df26d.14daf8596.14a5adf1f.074e515b8.031aac243.08e831dc6.1ca5248dc.1f61ac5b9.0c23d726f.1c5f64176.0b0113fbe.027b042b8.1b0e39e65.11770a872.16af97d0e.17f00a7f0.001f8f315.1fc179b56.1050ecb1c.1754d01fa.17592c393.1753f186c.10456389c.1fd27a7e2',
+  '9': '1fcf0727f.104024c41.17527085d.17552615d.175ef125d.105ec6c41.1fd55557f.001353900.17cdca47c.0abcdf26d.0cd2f8596.1d21adf1f.1756515b8.072eac243.0ada31dc6.1aa6248dc.1b63ac5b9.0d23d726f.14d7a4176.0a05d3fbe.13ee442b8.1faa79e65.13450a872.14bc97d0e.17d20a7f0.00170f315.1fcdb9b56.10582cf1c.1755101fa.175d6c393.1752f186c.10466389c.1fd27a7e2' };
+function svgQR(kls) {
+  const B = QR_KELAS[kls].split('.'), n = B.length; let d = '';
+  B.forEach((h, y) => { const b = h.split('').map(x => parseInt(x, 16).toString(2).padStart(4, '0')).join('').slice(-n); for (let x = 0; x < n; x++) if (b[x] === '1') d += 'M' + x + ' ' + y + 'h1v1h-1z'; });
+  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><path d="${d}"/></svg>`;
+}
+function liburLembar(s) {
+  const D = liburTugas(), B = HAL_BUKU[KELAS_APP] || [], Q = HAL_TADRIBAT[KELAS_APP] || [], logo = document.querySelector('.brand-logo');
+  return `<div class="lb-lembar"><div class="lb-kop">${logo ? `<img src="${logo.src}" alt="">` : ''}<div><b>Tugas Libur Ramadhan 1448 H</b><span>Shorof Kelas ${KELAS_APP} • Ma'had Urwah Bin Zubair Maros</span></div></div>
+    <div class="lb-id"><div class="n">${s ? esc(s.nama) : 'Nama: ..........................'}</div><div>${s ? 'Rombel ' + esc(s.kelompok || '-') : 'Rombel: ....................'}</div><div class="k"><small>Kode masuk</small><b>${s ? esc(s.kode) : '. . . . . .'}</b></div></div>
+    <div class="lb-cara"><ol><li>Buka <b>hizbullahafdhal.my.id/tashrif</b> atau pindai QR ini. Pilih kelas ${KELAS_APP}, tekan <b>Masuk santri</b>, lalu tulis kode di atas.</li>
+      <li>Di kartu <b>Tugas libur Ramadhan</b>, baca tabel darsnya dengan suara, lalu kerjakan latihannya sampai nilai minimal ${LIBUR.lulus}. Sekitar 15 menit, boleh diulang.</li>
+      <li>Tidak ada HP atau tablet? Kerjakan tadribatnya di buku tulis.</li></ol>${svgQR(KELAS_APP)}</div>
+    <table class="lb-jadwal"><thead><tr><th>No</th><th>Hari, tanggal</th><th colspan="2">Dars</th><th>Buku hal.</th><th>Tadribat hal.</th><th>Nilai</th><th>Paraf wali</th></tr></thead><tbody>
+    ${D.map((t, n) => `<tr><td>${n + 1}</td><td class="kiri">${liburTgl(t.tgl).id}</td>${t.ulang ? `<td colspan="4" class="kiri">${liburNama(t).id}, di aplikasi</td>` : `<td>${t.dars[0] + 1}</td><td class="ar">${esc(namaDars(lessonsData[t.dars[0]]).pasangan)}</td><td>${B[t.dars[0]] || ''}</td><td>${Q[t.dars[0]] || ''}</td>`}<td></td><td></td></tr>`).join('')}</tbody></table>
+    <div class="lb-bawah">Bapak/Ibu wali, mohon ananda diingatkan, lalu diparaf setiap tugasnya selesai. Tugas ini persiapan UTS ${LIBUR.uts}. Lembarnya dikumpulkan saat kembali ke pondok, Jumat 19 Maret. Jazakumullahu khairan.<br><b>Hizbullah Afdhal, S.Pd.</b></div></div>`;
+}
+async function liburCetak(kosong) {
+  let S = [null, null];
+  if (!kosong) {
+    try { if (!kkKodeDaftar) kkKodeDaftar = await api('daftarKode', ustadzPin, KELAS_APP); } catch (err) { toast('⚠️ ' + pesanError(err), true, 6000); return; }
+    S = kkKodeDaftar.filter(s => !kkRombelDasbor || s.kelompok === kkRombelDasbor).sort((a, b) => String(a.kelompok).localeCompare(String(b.kelompok), 'en', { numeric: true }) || a.nama.localeCompare(b.nama));
+    if (!S.length) { toast(kkId('Belum ada santri di kelas ini.'), true); return; }
+  }
+  const H = []; for (let i = 0; i < S.length; i += 2) H.push(`<div class="lb-hal">${liburLembar(S[i])}${i + 1 < S.length ? liburLembar(S[i + 1]) : ''}</div>`);
+  document.getElementById('kkCetak').innerHTML = H.join('');
+  kkJalankanCetak();
+}
+
 /* ---------- 5. UJIAN ---------- */
 async function kkMulaiUjian(id) {
   if (!kkSaya) { kkBukaMasuk(); return; }
@@ -6804,7 +7091,7 @@ function kkRenderUjian() {
       <div class="kk-waktu" id="kkWaktu">--:--</div></div>
     <div class="kk-dots">${U.items.map((x, i) => `<button class="${U.jawab[i] !== null ? 'isi' : ''} ${i === U.idx ? 'now' : ''}" onclick="kkKeSoal(${i})">${i + 1}</button>`).join('')}</div>
     ${it ? `<div class="kk-soal">${angkaArab(U.idx + 1)}. ${esc(formatDisplayArabic(it.q))}</div>
-      ${it.options.map((o, k) => `<button class="option-btn ${U.jawab[U.idx] === k ? 'pilih' : ''}" onclick="kkJawab(${k})">${esc(o)}</button>`).join('')}`
+      <div class="kk-opsi">${it.options.map((o, k) => `<button class="option-btn ${U.jawab[U.idx] === k ? 'pilih' : ''}" onclick="kkJawab(${k})">${esc(o)}</button>`).join('')}</div>`
       : `<p>${T('لَا تُوجَدُ أَسْئِلَةٌ', 'Soal tidak tersedia untuk dars ini.')}</p>`}
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px">
       <div><button class="kk-btn putih" onclick="kkKeSoal(${U.idx - 1})" ${U.idx === 0 ? 'disabled' : ''}>→ ${TL('السَّابِقُ', 'Sebelumnya')}</button>
@@ -6918,6 +7205,7 @@ function kkMuatDasbor() {
   const B = document.getElementById('kkDasborIsi');
   B.innerHTML = `<p class="loading">${T('جَارٍ التَّحْمِيلُ...', 'Memuat dasbor...')}</p>`;
   return api('dasborGuru', ustadzPin, KELAS_APP).then(d => {
+    Object.keys(d.aktivitas || {}).forEach(k => liburSatukan(d.aktivitas[k].lulus));
     kkDasbor = d;
     kkKodeDaftar = null; kkSuara.daftar = null;
     setoran.santri = d.santri; setoran.records = d.records; setoran.pengaturan = d.pengaturan; setoranLoaded = true;
@@ -7110,16 +7398,16 @@ function kkHtmlTugas() {
   const D = kkDasbor;
   const baris = ['*'].concat(kkRombelList()).filter(r => r === '*' || !kkRombelDasbor || r === kkRombelDasbor);
   return `<p style="font-size:.95rem">${kkId('Atur dars yang boleh dibuka santri dan syarat lanjut. Bila rombel tidak diatur, dipakai aturan "Semua rombel". Kosongkan aturan = semua dars terbuka seperti biasa. Aturan berlaku untuk santri yang sudah masuk dengan namanya; mode ustadz selalu bebas.')}</p>
-    <div class="kk-scroll"><table class="kk-tbl"><tr><th>Rombel</th><th>Dars terbuka sampai</th><th>Syarat lulus latihan (%)</th><th>Catatan untuk santri</th><th></th></tr>
+    <div class="kk-scroll"><table class="kk-tbl kk-tugas"><tr><th>Rombel</th><th>Dars terbuka sampai</th><th>Syarat lulus latihan (%)</th><th>Catatan untuk santri</th><th></th></tr>
     ${baris.map(r => { const t = D.tugas[r] || {}; const id = 'kkT_' + r.replace(/[^A-Za-z0-9]/g, '_'); return `<tr>
-      <td><b>${r === '*' ? 'Semua rombel' : esc(r)}</b>${t.diperbarui ? `<br><small>${esc(t.diperbarui)}</small>` : ''}</td>
-      <td><select id="${id}_b" class="input-text">${kkOpsiDars(t.bukaSampai || 0, 'Semua dars terbuka')}</select></td>
-      <td><input id="${id}_m" type="number" min="0" max="100" class="input-text" style="width:90px" value="${t.minLulus || 0}" title="0 = tidak wajib urut"></td>
-      <td><input id="${id}_c" class="input-text" value="${esc(t.catatan || '')}" placeholder="mis. Hafalkan dars 3 untuk setoran Kamis"></td>
+      <td data-l="Rombel"><b>${r === '*' ? 'Semua rombel' : esc(r)}</b>${t.diperbarui ? `<br><small>${esc(t.diperbarui)}</small>` : ''}</td>
+      <td data-l="Dars terbuka sampai"><select id="${id}_b" class="input-text">${kkOpsiDars(t.bukaSampai || 0, 'Semua dars terbuka')}</select></td>
+      <td data-l="Syarat lulus latihan (%)"><input id="${id}_m" type="number" min="0" max="100" class="input-text" style="width:90px" value="${t.minLulus || 0}" title="0 = tidak wajib urut"></td>
+      <td data-l="Catatan untuk santri"><input id="${id}_c" class="input-text" value="${esc(t.catatan || '')}" placeholder="mis. Hafalkan dars 3 untuk setoran Kamis"></td>
       <td style="white-space:nowrap"><button class="kk-btn hijau" onclick="kkSimpanTugas('${esc(r)}','${id}')">💾</button>
         ${D.tugas[r] ? `<button class="kk-btn merah" onclick="kkHapusTugas('${esc(r)}')">✕</button>` : ''}</td></tr>`; }).join('')}
     </table></div>
-    <p style="font-size:.85rem;margin-top:6px">${kkId('Syarat lulus 0 = santri boleh membuka dars mana saja dalam batas. Bila diisi (mis. 70), dars berikutnya baru terbuka setelah santri mendapat nilai ≥ 70 pada latihan dars sebelumnya (menu Latihan dengan pilihan dars tersebut).')}</p>`;
+    <p style="font-size:.85rem;margin-top:6px">${kkId('Syarat lulus 0 = santri boleh membuka dars mana saja dalam batas. Bila diisi (mis. 70), dars berikutnya baru terbuka setelah santri mendapat nilai ≥ 70 pada latihan dars sebelumnya (menu Latihan dengan pilihan dars tersebut).')}</p>` + liburHtmlGuru();
 }
 
 function kkSimpanTugas(r, id) {
@@ -7641,6 +7929,10 @@ function kkCetak(daftarIdx, mode, arti) {
       ${bag}
       <div class="lk-kaki">Ust. Hizbullah Afdhal, S.Pd • ${mode === 'kunci' ? 'Kunci jawaban' : 'Tulis tashrif lengkap dengan harakat'}</div></div>`;
   }).join('');
+  kkJalankanCetak();
+}
+/** Cetak isi #kkCetak saja, lalu kembalikan layarnya. */
+function kkJalankanCetak() {
   document.body.classList.add('kk-mencetak');
   const selesai = () => { document.body.classList.remove('kk-mencetak'); window.removeEventListener('afterprint', selesai); };
   window.addEventListener('afterprint', selesai);
@@ -7663,6 +7955,7 @@ function kkCetak(daftarIdx, mode, arti) {
     const k = kkEl('div', { class: 'card kk-kartu', id: 'kkKartu' },
       `<h3 class="font-amiri" style="font-size:1.4rem;color:var(--emerald);margin-bottom:6px">🎒 فَصْلِي <span class="tr">Kelasku: nilai, tugas, ujian & peringkat</span></h3><div id="kkKartuIsi"></div>`);
     hh.after(k);
+    k.before(kkEl('div', { class: 'card', id: 'kkLibur', hidden: '' }));
   }
   const aksi = document.querySelector('#page-dars .hero-aksi');
   if (aksi) aksi.appendChild(kkEl('button', { class: 'btn-tool btn-arad', onclick: 'kkLembarDars()' }, `🖨️ وَرَقَةُ الْعَمَلِ<span class="tr">Lembar kerja (cetak / PDF)</span>`));

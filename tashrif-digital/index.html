@@ -31,6 +31,9 @@
     .kartu.terakhir::after { content:'آخِرُ مَا فُتِحَ • terakhir dibuka'; position:absolute; top:10px; left:12px; font-size:.72rem; background: var(--emas); color: var(--coklat); padding:2px 10px; border-radius:99px; }
     .kartu.segera { opacity:.6; pointer-events:none; }
     .kartu.segera .masuk { background:#9A8B76; }
+    /* tablet: tiga kelas berjajar */
+    @media (min-width:600px) { .kartu-grid { grid-template-columns:repeat(3,1fr); } }
+    @media (min-width:600px) and (max-width:819px) { .kartu-grid { gap:12px; } .kartu { padding:20px 12px 16px; } .kartu .no { width:66px; height:66px; font-size:2.1rem; } .kartu h2 { font-size:1.35rem; } .kartu p { font-size:.9rem; } .kartu .id { font-size:.8rem; } }
     footer { text-align:center; font-size:.8rem; color:#7A6A55; padding:0 16px 24px; direction:ltr; }
   </style>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="huruf/noto-naskh-arabic-arabic-400-normal.woff2">

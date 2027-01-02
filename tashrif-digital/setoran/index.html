@@ -123,7 +123,10 @@
     .putar { width:26px; height:26px; border:4px solid var(--emas-muda); border-top-color:var(--hijau); border-radius:50%; display:inline-block; animation:p 1s linear infinite; vertical-align:middle; }
     @keyframes p { to { transform:rotate(360deg); } }
     @media (prefers-reduced-motion:reduce) { .putar { animation:none; } .pilih, .ukur i { transition:none; } }
-    @media (max-width:900px) { .setor { grid-template-columns:1fr; } .petakHasil { grid-template-columns:1fr; } .tangga { order:5; margin:0; flex-wrap:wrap; } header { padding:10px 14px; } main { padding:16px 14px 26px; } }
+    /* tablet mendatar: kepala satu baris dan papan bacanya muat sampai tombolnya */
+    @media (min-width:901px) and (max-width:1199px) { header { gap:10px; padding-inline:14px; } header .nama span { display:none; } .tangga { margin-inline-start:6px; } .tangga button { padding:5px 10px; font-size:.88rem; max-width:170px; } .kanan { gap:6px; } .chip { padding:5px 10px; font-size:.85rem; } .setor { grid-template-columns:1fr 250px; gap:14px; } }
+    @media (min-width:901px) and (max-width:1199px) and (max-height:720px) { main { padding:14px 16px 16px; } .panggung { min-height:0; padding:12px 18px; } .panggung h2 { font-size:1.7rem; line-height:1.45; } .aba { margin:4px 0 6px; font-size:1.2rem; } .kata { gap:8px; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); } .kata div { min-height:52px; font-size:1.45rem; } .ukur { margin:8px 0; height:10px; } .samping { gap:5px; } .bagian { padding:5px 10px; } .orangnya { padding:8px 14px; } }
+    @media (max-width:900px) { .setor { grid-template-columns:1fr; flex:none; } .panggung { min-height:0; } .samping #bagian, #bagian.samping { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); } .petakHasil { grid-template-columns:1fr; } .tangga { order:5; margin:0; flex-wrap:wrap; } header { padding:10px 14px; } main { padding:16px 14px 26px; } }
   </style>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../huruf/noto-naskh-arabic-arabic-400-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../huruf/amiri-arabic-700-normal.woff2">
@@ -427,6 +430,9 @@ const NAMA_BAGIAN = ['Ushul (tashrif ishthilahi)', "Madhi ma'ruf", "Mudhari' ma'
 const namaBagian = (d, p) => p === 6 && d.b[p][1].length <= 3 ? 'Isim zaman dan makan' : NAMA_BAGIAN[p];
 const angkaArab = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
 const jeda = ms => new Promise(r => setTimeout(r, ms));
+/* halaman ini juga dipakai di tablet: kata "laptop ini", "Tutup laptop", dan sejenisnya mengikuti perangkatnya; anjuran "pakai laptop" tetap */
+const ALAT = !(window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 'laptop' : Math.min(screen.width, screen.height) >= 560 ? 'tablet' : 'HP';
+const sebut = s => ALAT === 'laptop' ? s : String(s).replace(/\b([Ll])aptop(?= (?:ini|bisa|pindah|setoran|sudah)\b)/g, (x, h) => h === 'L' ? ALAT[0].toUpperCase() + ALAT.slice(1) : ALAT);
 const waktuKini = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); };
 /* angka yang boleh diubah saat uji otomatis */
 const ATUR = Object.assign({ batasApi: 60, batasRekaman: 180, jedaUlang: [600, 1800], bahasa: 'ar-SA', kembali: 20, tenang: [1300, 2800, 5500], tungguHasil: 2600,
@@ -571,16 +577,17 @@ const KET_HARAKAT = {
   tidak: () => ['Harakat tidak diperiksa', 'Peramban ini belum mendukung pemeriksa harakat. Pakai Google Chrome terbaru di laptop.']
 };
 function tampilHarakat() {
-  const c = $('chipHarakat'), f = KET_HARAKAT[Pemeriksa.keadaan], [a, b] = f && kios.token ? f() : ['', ''];
+  const c = $('chipHarakat'), f = KET_HARAKAT[Pemeriksa.keadaan], [a, b] = (f && kios.token ? f() : ['', '']).map(sebut);
   c.hidden = !a; c.textContent = a; c.title = b; c.classList.toggle('awas', ['gagal', 'lambat', 'tidak'].includes(Pemeriksa.keadaan));
-  const t = $('ketHarakat'); if (t) { t.innerHTML = Pemeriksa.keadaan === 'memuat' ? `<b>Menyiapkan pemeriksa harakat ${Pemeriksa.persen}%</b><span class="ukur" style="display:block;margin:8px 0 6px"><i style="width:${Pemeriksa.persen}%"></i></span>Diunduh sekali saja (±25 MB), sesudah itu tersimpan di laptop ini.` : esc(a ? a + '. ' + b : ''); t.className = 'info' + (Pemeriksa.keadaan === 'siap' ? ' hijau' : ''); t.hidden = !a; }
-  const m = $('ketMulai'); if (m) m.textContent = Pemeriksa.keadaan === 'siap' ? 'Huruf dan harakat diperiksa. Bacalah dengan jelas dan tidak terburu-buru.' : Pemeriksa.keadaan === 'memuat' ? 'Pemeriksa harakat masih disiapkan (' + Pemeriksa.persen + '%). Bila mulai sekarang, harakat didengar ustadz.' : 'Harakat tidak diperiksa di laptop ini, nanti didengar ustadz.';
+  const t = $('ketHarakat'); if (t) { t.innerHTML = Pemeriksa.keadaan === 'memuat' ? `<b>Menyiapkan pemeriksa harakat ${Pemeriksa.persen}%</b><span class="ukur" style="display:block;margin:8px 0 6px"><i style="width:${Pemeriksa.persen}%"></i></span>Diunduh sekali saja (±25 MB), sesudah itu tersimpan di ${ALAT} ini.` : esc(a ? a + '. ' + b : ''); t.className = 'info' + (Pemeriksa.keadaan === 'siap' ? ' hijau' : ''); t.hidden = !a; }
+  const m = $('ketMulai'); if (m) m.textContent = Pemeriksa.keadaan === 'siap' ? 'Huruf dan harakat diperiksa. Bacalah dengan jelas dan tidak terburu-buru.' : Pemeriksa.keadaan === 'memuat' ? 'Pemeriksa harakat masih disiapkan (' + Pemeriksa.persen + '%). Bila mulai sekarang, harakat didengar ustadz.' : 'Harakat tidak diperiksa di ' + ALAT + ' ini, nanti didengar ustadz.';
 }
 Pemeriksa.berubah = tampilHarakat;
 $('chipHarakat').onclick = async () => {
   if (sesi) return; const b = (KET_HARAKAT[Pemeriksa.keadaan] || (() => ['', '']))();
   if (await tanya(b[0].replace(/^\S+\s/, x => /[A-Za-z]/.test(x) ? x : ''), b[1], Pemeriksa.keadaan === 'siap' || Pemeriksa.keadaan === 'memuat' ? 'Baik' : 'Coba lagi') && ['gagal', 'lambat'].includes(Pemeriksa.keadaan)) { Pemeriksa.keadaan = 'belum'; Pemeriksa.kaliUkur = 0; Pemeriksa.siapkan(); }
 };
+$('tutup').textContent = '🔒 Tutup ' + ALAT;
 $('tutup').onclick = async () => {
   if (sesi) return;
   const sisa = (await Gudang.semua()).length;
@@ -593,13 +600,13 @@ function tanya(judul, isi, ya) {
   return new Promise(ok => {
     const d = document.createElement('dialog');
     d.style.cssText = 'border:3px solid #C9A05A;border-radius:22px;padding:24px 28px;max-width:460px;background:#fff;color:#2B2116';
-    d.innerHTML = `<h2 style="margin:0 0 8px;font-size:1.35rem">${esc(judul)}</h2><p style="margin:0 0 18px">${esc(isi)}</p><div class="baris" style="justify-content:flex-end"><button class="tombol lunak" value="t">Kembali</button><button class="tombol" value="y">${esc(ya)}</button></div>`;
+    d.innerHTML = `<h2 style="margin:0 0 8px;font-size:1.35rem">${esc(sebut(judul))}</h2><p style="margin:0 0 18px">${esc(sebut(isi))}</p><div class="baris" style="justify-content:flex-end"><button class="tombol lunak" value="t">Kembali</button><button class="tombol" value="y">${esc(ya)}</button></div>`;
     d.addEventListener('click', e => { const b = e.target.closest('button'); if (b) d.close(b.value); });
     d.addEventListener('close', () => { d.remove(); ok(d.returnValue === 'y'); });
     document.body.appendChild(d); d.showModal(); d.querySelector('[value=y]').focus();
   });
 }
-function lukis(nama, html) { tampil.nama = nama; layar.innerHTML = html; tangga(); scrollTo(0, 0); }
+function lukis(nama, html) { tampil.nama = nama; layar.innerHTML = sebut(html); tangga(); scrollTo(0, 0); }
 
 /* =================== 0. DIBUKA USTADZ =================== */
 function halamanKunci(pesan) {
@@ -621,7 +628,7 @@ function halamanKunci(pesan) {
       const perlu = Object.keys(data.kelas).filter(k => data.kelas[k].semester === 2 && !data.kelas[k].ditutup.length);
       Kirim.jalan();
       if (perlu.length) halamanArsip(pin, perlu, h.pinBawaan); else halamanMikrofon(h.pinBawaan);
-    } catch (err) { b.disabled = false; b.textContent = 'Buka'; $('galat').hidden = false; $('galat').textContent = err.message; $('pin').select(); }
+    } catch (err) { b.disabled = false; b.textContent = 'Buka'; $('galat').hidden = false; $('galat').textContent = sebut(err.message); $('pin').select(); }
   };
 }
 
@@ -680,7 +687,7 @@ async function halamanMikrofon(pinBawaan) {
   } catch (e) { const t = $('ketMik'); if (t) t.innerHTML = `<span style="color:var(--merah)">${esc(pesanMik(e))}</span>`; }
 }
 const pesanMik = e => /NotAllowed|Permission/i.test(e.name + e.message) ? 'Mikrofon belum diizinkan. Klik ikon di kiri alamat situs, izinkan Mikrofon, lalu muat ulang halaman.'
-  : /NotFound|DevicesNotFound/i.test(e.name) ? 'Tidak ada mikrofon di laptop ini. Sambungkan mikrofon atau headset.' : 'Mikrofon tidak bisa dibuka (' + (e.message || e.name) + '). Tutup aplikasi lain yang memakai mikrofon, lalu coba lagi.';
+  : /NotFound|DevicesNotFound/i.test(e.name) ? 'Tidak ada mikrofon di ' + ALAT + ' ini. Sambungkan mikrofon atau headset.' : 'Mikrofon tidak bisa dibuka (' + (e.message || e.name) + '). Tutup aplikasi lain yang memakai mikrofon, lalu coba lagi.';
 
 /* =================== 1. KELAS =================== */
 function halamanKelas() {
@@ -849,7 +856,7 @@ function halamanSetor(d, hanya) {
   };
   $('isi').innerHTML = `<div style="margin:auto;text-align:center;max-width:620px"><h2 class="ar" lang="ar" style="font-size:2.6rem">${esc(d.w)}</h2><p class="id" style="margin:0 0 18px">${esc(d.j)}</p>
     <p style="font-size:1.15rem;margin:0 0 6px"><b><span id="nPilih">${pilih.size}</span> bagian</b> akan dibaca berurutan. Bagian yang sudah lulus dilewati.</p>
-    <p class="ket">Baca setelah tulisannya hijau. Selesai satu bagian, diam sebentar: laptop pindah sendiri ke bagian berikutnya.</p><p class="ket" id="ketMulai" style="color:var(--hijau);font-weight:600"></p>
+    <p class="ket">Baca setelah tulisannya hijau. Selesai satu bagian, diam sebentar: ${ALAT} pindah sendiri ke bagian berikutnya.</p><p class="ket" id="ketMulai" style="color:var(--hijau);font-weight:600"></p>
     <button class="tombol utama" id="mulai" style="font-size:1.5rem;padding:20px 54px">🎙️ Mulai</button><p class="ket" style="margin-top:12px">Bukan <bdi>${esc(s[1])}</bdi>? <button type="button" id="gantiNama" style="border:0;background:none;text-decoration:underline;color:var(--coklat);padding:0">Ganti nama</button></p></div>`;
   lukisBagian(); tampilHarakat();
   $('gantiNama').onclick = () => halamanNama(tampil.kelas, tampil.rombel);
@@ -1050,7 +1057,7 @@ function lukisStatusHasil() {
   const el = $('stHasil'), h = tampil.hasil; if (!el || !h) return;
   el.className = 'info ' + (h.galat ? 'merah' : h.terkirim ? 'hijau' : '');
   el.innerHTML = h.galat ? '⚠️ ' + esc(h.galat) + ' Beri tahu ustadz.' : h.terkirim ? '✅ Sudah masuk ke setoran.' + (h.rekaman ? ' Rekaman tersimpan.' : ' Rekaman sedang dikirim, tidak perlu ditunggu.')
-    : navigator.onLine === false ? '📴 Tidak ada internet. Tersimpan di laptop ini dan terkirim sendiri nanti.' : '<span class="putar" style="width:18px;height:18px"></span> Menyimpan ke setoran…';
+    : navigator.onLine === false ? '📴 Tidak ada internet. Tersimpan di ' + ALAT + ' ini dan terkirim sendiri nanti.' : '<span class="putar" style="width:18px;height:18px"></span> Menyimpan ke setoran…';
 }
 
 /* =================== MULAI =================== */
