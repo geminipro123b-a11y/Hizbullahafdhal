@@ -104,6 +104,9 @@ dialog.pintu .seni{height:2.35rem;width:auto;max-width:6.4rem;object-fit:contain
 dialog.pintu .kls{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.45rem 0 .25rem}
 dialog.pintu .kls a{border:1px solid var(--emas);color:var(--emas);border-radius:.5rem;text-align:center;text-decoration:none;font-weight:700;font-size:1.12rem;padding:.5rem .3rem}
 dialog.pintu .kls a:hover{background:var(--emas);color:#1b1209}
+dialog.pintu .utama-k{border-top:0;padding-top:0}
+dialog.pintu .utama-k .kls a{background:var(--emas);color:#1b1209}
+dialog.pintu .utama-k .kls a:hover{background:transparent;color:var(--emas)}
 .pasang{width:100%;margin-top:.7rem;background:none;border:1px dashed rgba(244,234,214,.4);border-radius:.5rem;padding:.6rem 1rem;color:#dccdb0}
 .pasang:hover{border-color:var(--emas);color:var(--kertas)}
 @media (max-width:34rem){
@@ -148,15 +151,16 @@ dialog.pintu .kls a:hover{background:var(--emas);color:#1b1209}
   .ajak-hp{display:block;margin-left:auto;color:var(--emas)}
   .pembuka .langkah{display:none}
 }
-/* jalan pintas: tampil hanya selama menu atas terlipat (HP dan tablet) */
+/* jalan pintas: untuk HP dan tablet, juga tablet yang dipegang mendatar */
 .cepat{display:none}
-@media (max-width:66rem) and (min-height:32.01rem){
+@media (max-width:66rem) and (min-height:32.01rem),(max-width:88rem) and (min-height:32.01rem) and (pointer:coarse){
   .cepat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;grid-area:2/1/3/-1;width:100%;max-width:36rem}
   .cepat a{display:grid;justify-items:center;align-content:end;gap:.3rem;min-height:4.3rem;padding:.55rem .2rem .5rem;border:1px solid rgba(244,234,214,.22);border-radius:.6rem;background:rgba(244,234,214,.05);color:var(--kertas);text-decoration:none;font-weight:700;font-size:1.08rem;line-height:1.15}
   .cepat a:hover,.cepat a:active{border-color:var(--emas);background:rgba(244,234,214,.1)}
   .cepat .seni{height:1.75rem;width:auto;max-width:86%;object-fit:contain}
 }
-@media (min-width:48.01rem) and (max-width:66rem) and (min-height:32.01rem){.pembuka .bawah{grid-template-rows:minmax(13rem,1fr) auto;gap:1.3rem 3rem;min-height:0}.pembuka .naskah{grid-area:1/1}.pembuka .bawah>div:last-child{grid-area:1/2}}
+@media (min-width:48.01rem) and (max-width:66rem) and (min-height:32.01rem),(min-width:48.01rem) and (max-width:88rem) and (min-height:32.01rem) and (pointer:coarse){.pembuka .bawah{grid-template-rows:minmax(13rem,1fr) auto;gap:1.3rem 3rem;min-height:0}.pembuka .naskah{grid-area:1/1}.pembuka .bawah>div:last-child{grid-area:1/2}}
+@media (min-width:66.01rem) and (max-width:88rem) and (min-height:32.01rem) and (pointer:coarse){.pembuka .kata svg{max-height:55svh}}
 /* barisnya dipesan setinggi teks yang terpanjang, supaya hurufnya menyusut dan tidak pernah bertumpuk dengan tulisan */
 @media (max-width:48rem) and (min-height:32.01rem){.pembuka .bawah{grid-template-rows:minmax(var(--tn,13.4rem),1fr) auto auto;gap:1.15rem;min-height:0}}
 @media (max-width:24rem){.pembuka .legenda{gap:.8rem}}
@@ -755,6 +759,14 @@ kbd{display:inline-block;min-width:2rem;padding:.12rem .5rem;border:1px solid va
 /* ---------- gerak masuk ---------- */
 .js .muncul .h{opacity:0;transform:translateY(-120px)}
 .js .muncul.on .h{opacity:1;transform:none;transition:opacity .5s calc(.25s + var(--d,0)*70ms),transform .6s calc(.25s + var(--d,0)*70ms) cubic-bezier(.2,.9,.3,1.2)}
+/* ---------- layar sentuh: daerah ketuk tautan kecil diperluas tanpa mengubah tampilannya ---------- */
+@media (pointer:coarse){
+  .bar nav a,.bar .merek,.aksi>a:not(.tombol),.balik-daftar,.proses a,.guna-l a,.wa-l,.urutan-p h3 a{position:relative}
+  .bar nav a::after,.bar .merek::after,.aksi>a:not(.tombol)::after,.balik-daftar::after,.guna-l a::after,.wa-l::after,.urutan-p h3 a::after{content:"";position:absolute;inset:-.5rem -.4rem}
+  .proses a::after{content:"";position:absolute;inset:-.35rem -.7rem}
+  .atlas .rel button::after{content:"";position:absolute;inset:-.5rem -.2rem -.7rem}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .muncul .h{opacity:1;transform:none}

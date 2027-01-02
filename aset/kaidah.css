@@ -42,6 +42,8 @@
 .nomor a:hover{border-color:var(--emas);color:var(--kertas)}
 .nomor a[aria-current]{background:var(--emas);border-color:var(--emas);color:#1b1209;font-weight:700}
 .nomor .p{grid-column:span 3}.nomor .q{grid-column:span 4}
+/* tablet mendatar: kotaknya cukup besar untuk jari */
+@media (min-width:62.01rem) and (pointer:coarse){.nomor ul{grid-template-columns:repeat(12,minmax(0,1fr));gap:.28rem}.nomor a{min-height:2.35rem}}
 
 /* ---------- daftar kaidah ---------- */
 .kaidah-h .tabel-t{padding-top:1.5rem}

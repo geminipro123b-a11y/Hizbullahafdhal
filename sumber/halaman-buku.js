@@ -1,6 +1,7 @@
 /* /buku/ = rak tiga buku; /buku/7/, /buku/8/, /buku/9/ = bukunya, dibaca halaman demi halaman.
-   Daftar isi, nama halaman, dan tautannya dari buku.json, yang disusun buku.py dari PDF-nya. */
-module.exports = ({ BK, tulis, kepala, bilah, kaki, esc, lafal, K, KM, VER, SITUS, EMAIL }) => {
+   Daftar isi, nama halaman, dan tautannya dari buku.json, yang disusun buku.py dari PDF-nya.
+   Bagian-bagian setiap halaman untuk pembesar, dan teks kaidahnya, dari bagian.json, yang disusun bagian.py dari PDF yang sama. */
+module.exports = ({ BK, BG, tulis, kepala, bilah, kaki, esc, lafal, K, KM, VER, SITUS, EMAIL }) => {
   const ar = t => `<span lang="ar">${t}</span>`, KLS = ['7', '8', '9'], ROM = { 7: 1, 8: 2, 9: 3 };
   /* warna setiap jenis, sama seperti di bukunya */
   const WARNA = { 'Tsulatsi mujarrad': '#2a4d86', 'Ruba’i mujarrad': '#66661f', 'Tsulatsi mazid satu huruf': '#1f6a4c', 'Tsulatsi mazid dua huruf': '#6b3d72', 'Tsulatsi mazid tiga huruf': '#b13a21', 'Ruba’i mazid': '#d5a031', 'Mudha’af': '#b13a21', Mitsal: '#2a4d86', Ajwaf: '#1f6a4c', Naqish: '#d5a031', 'Lafif maqrun': '#6b3d72', Multawi: '#66661f' };
@@ -8,6 +9,26 @@ module.exports = ({ BK, tulis, kepala, bilah, kaki, esc, lafal, K, KM, VER, SITU
   const mb = b => (b / 1048576).toFixed(1).replace('.', ',') + ' MB', gbr = (k, h) => `/buku/${k}/h/${h}.webp?b=${BK[k].v}`;
   const pdf = k => `/buku/pelajaran-shorof-kelas-${k}.pdf`, unduh = k => `href="${pdf(k)}" download="Pelajaran Shorof Kelas ${k} 2026-2027.pdf"`;
   const dars = k => BK[k].isi.flatMap(b => b.isi.filter(x => x.d));
+  KLS.forEach(k => { if (BG[k].v !== BK[k].v) throw Error(`bagian.json kelas ${k} dari edisi lain: jalankan bagian.py lagi`); });
+  /* bagian yang berupa tulisan, sebagai teks untuk layar sempit */
+  const no = (n, isi, kls, ar) => `<p class="${kls}${n ? ' no' : ''}"${ar ? ' lang="ar"' : ''}>${n ? `<i>${n}</i><span>${isi}</span>` : isi}</p>`;
+  const KELAS = { K: 'kd', P: 'pr', C: 'ct', A: 'ct', M: 'ul', R: 'rj' };
+  /* rangkaian perubahan (asal ← hasil) dan ungkapan Arab yang pendek tidak dipenggal di tengah */
+  const huruf = s => s.replace(/<[^>]+>|[\u064b-\u0652\u0670]/g, '').length, utuh = s => huruf(s) <= 30 ? `<span class="ut">${s}</span>` : s;
+  const rantai = s => s.split(' • ').map(utuh).join(' • '), dalamId = s => s.replace(/<b lang="ar" dir="rtl">(.*?)<\/b>/g, (m, t) => huruf(t) <= 30 ? `<b class="ut" lang="ar" dir="rtl">${t}</b>` : m);
+  const teks = t => t.map(x => {
+    let [j, a, b, n, pil] = x; if (j === 'C' || j === 'A') a = rantai(a); else if (j === 'I' || j === 'L' || j === 'c') a = dalamId(a); else if (j === 'D') b = dalamId(b); else if (j === 'J' && b) b = b.split(' / ').map(utuh).join(' / ');
+    if (j === 'H') return `<h3>${pil || n ? `<i lang="ar">${pil || n}</i>` : ''}<span lang="ar">${a}</span>${b ? `<small>${b}</small>` : ''}</h3>`;
+    if (j === 'U') return `<h4 class="un" lang="ar">${n ? `<i>${n}</i>` : ''}<span>${a}</span></h4>`;
+    if (j === 'J') return `<h4 class="jk" lang="ar"><i>${n}</i><span>${a}</span></h4>${b ? `<p class="as" lang="ar">${pil ? `<small>${pil}</small> ` : ''}${b}</p>` : ''}`;
+    if (j === 'B') return `<h4 class="bs"><span lang="ar">${a}</span><small>${b}</small></h4>`;
+    if (j === 'D') return `<div class="dw"><p lang="ar">${a}</p><p>${b}</p></div>`;
+    /* tabel mashdar, isim fa'il, isim zaman: nama barisnya di atas katanya, jadi tiga kolomnya memakai seluruh lebar layar */
+    if (j === 'T') { const pj = Math.max(...b.flatMap(g => g[2].flatMap(r => r[1].map(w => w[0].replace(/[\u064b-\u0652\u0670]/g, '').length)))); return `<table class="tt${pj > 10 ? ' pj' : ''}" lang="ar" dir="rtl"><thead><tr>${a.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead>${b.map(g => `<tbody><tr class="gr"><th colspan="3" scope="rowgroup"><span>${g[0]}</span> <small>${g[1]}</small></th></tr>${g[2].map(r => `<tr>${r[1].map(w => `<td${w[1] ? ' class="ub"' : ''}>${w[0]}${r[0] ? `<small>${r[0]}</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`; }
+    if (KELAS[j]) return no(b, a, KELAS[j], true);
+    if (j === 'I' || j === 'L' || j === 'c') return no(b, a, j === 'I' ? 'in' : j === 'L' ? 'in pm' : 'kc');
+    throw Error('jenis tulisan tak dikenal: ' + j);
+  }).join('');
   const RINGKAS = {
     7: `Fi’il shahih. ${dars(7).length} bab, dari tsulatsi mujarrad sampai ruba’i mazid, didahului dhamir dan wazan.`,
     8: `Mudha’af dan fi’il mu’tal. ${dars(8).length} dars di enam bab mujarrad dan tiga bab mazid satu huruf, dengan kaidah 1 sampai 41.`,
@@ -34,6 +55,7 @@ ${KLS.map((k, i) => `      <li style="--tb:${(BK[k].hal * .0125).toFixed(2)}rem"
           <p>${RINGKAS[k]}</p>
           <p class="ktr">Kitab at-Tashrif jilid ${ROM[k]}, ${BK[k].hal} halaman</p>
           <div class="aksi"><a class="tombol" href="/buku/${k}/" data-buku="${k}">Baca</a><a ${unduh(k)}>Unduh PDF, ${mb(BK[k].byte)}</a></div>
+          <p class="kl-b"><a href="/${k}/">Semua bahan kelas ${k}</a></p>
         </div>
       </li>`).join('\n')}
     </ul>
@@ -58,7 +80,7 @@ ${kaki}
 `);
 
   /* ------------------------------------------------------------ pembaca */
-  const IK = { mundur: 'M15 5l-7 7 7 7', maju: 'M9 5l7 7-7 7', kecil: 'M5 12h14', besar: 'M12 5v14M5 12h14', penuh: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', keluar: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' };
+  const IK = { mundur: 'M15 5l-7 7 7 7', maju: 'M9 5l7 7-7 7', kecil: 'M5 12h14', besar: 'M12 5v14M5 12h14', penuh: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', keluar: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5', putar: 'M4 12a8 8 0 1 1 2.6 5.9M4 20v-4.6h4.6' };
   const ikon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[n]}"/></svg>`;
   KLS.forEach(k => {
     const B = BK[k], D = dars(k), url = `/buku/${k}/`, awal = {}; B.isi.forEach(b => { (awal[b.h] = awal[b.h] || []).push(['bag', b]); b.isi.forEach(x => (awal[x.h] = awal[x.h] || []).push([x.d ? 'dars' : 'isi', x])); });
@@ -68,8 +90,13 @@ ${kaki}
     const rapi = t => t.replace(/(\p{Script=Arabic}[\p{Script=Arabic}\s\p{M}]*\p{Script=Arabic}\p{M}*)/gu, '<span lang="ar">$1</span>');
     const daftar = B.isi.map(b => b.isi.length ? `<section><h3><a href="#h${b.h}" data-h="${b.h}">${rapi(b.t)}</a></h3><ol>${b.isi.map(barisD).join('')}</ol></section>` : `<section class="tg"><ol><li><a class="bs" href="#h${b.h}" data-h="${b.h}"><span class="nd">${rapi(b.t)}</span><b>${b.h}</b></a></li></ol></section>`).join('\n');
     const kepalaD = x => `<header class="jd-dars" id="dars-${x.d}" style="${warna(x.jns)}"><h3><i>Dars ${x.d}</i> <span lang="ar">${x.ar}</span></h3><p>${x.arti ? `${x.jns}, artinya ${x.arti.toLowerCase().replace(/ \/ /g, ' atau ')}` : x.jns}</p><p class="ke"><a href="/kamus/${x.id}/">Ketuk tabelnya di Kamus</a><a href="/latihan/?f=${x.id}">Cetak tabel kosongnya</a><a href="#h${x.td}">Tadribat, halaman ${x.td}</a></p></header>`;
+    /* letak bagian-bagian di setiap halaman, dalam perseribu lebar dan tinggi halaman. Huruf di depannya: g gambar, k kotak-kotak, t tulisan */
+    const BH = BG[k].h, pola = [], TK = {}, kotak = e => { const c = JSON.stringify(e.k.map(x => x[0] === 'r' ? [0, ...x[1]] : [1, ...x[1]])); let i = pola.indexOf(c); if (i < 0) i = pola.push(c) - 1; return i; };
+    let wkini = ''; const warnaHal = B.nama.map((n, i) => { const a = (awal[i + 1] || []).at(-1); if (a) wkini = a[1].d ? warna(a[1].jns) : ''; return wkini; });
+    const dataG = h => (BH[h] || []).map((e, i) => { if (e.j === 't') TK[h + '.' + i] = `<div class="tk"${warnaHal[h - 1] ? ` style="${warnaHal[h - 1]}"` : ''}>${teks(e.t)}</div>`; return (e.j === 'k' ? 'k' + kotak(e) + ':' : e.j) + e.r.map(r => r.join(',')).join('+'); }).join(';');
     const halaman = B.nama.map((n, i) => { const h = i + 1, T = B.tautan[h] || [], a = awal[h] || [], bag = a.find(x => x[0] === 'bag' && /^Semester/.test(x[1].t)), d = a.find(x => x[0] === 'dars');
-      return `${bag ? `<h2 class="jd-bag" id="${/1/.test(bag[1].t) ? 'semester-1' : 'semester-2'}">${bag[1].t}</h2>\n` : ''}${d ? kepalaD(d[1]) + '\n' : ''}<figure class="hl" id="h${h}"><div><img src="${gbr(k, h)}" width="${B.l}" height="${B.t}" alt="${esc(alt[i])}"${h < 3 ? '' : ' loading="lazy"'} decoding="async">${T.map(t => `<a href="#h${t[4]}" style="left:${t[0]}%;top:${t[1]}%;width:${t[2]}%;height:${t[3]}%" aria-label="Ke halaman ${t[4]}"></a>`).join('')}</div><figcaption><b>${h}</b><span>${rapi(n)}</span><button class="cetak-h" type="button" data-h="${h}" aria-label="Cetak halaman ${h}">Cetak</button></figcaption></figure>`; }).join('\n');
+      return `${bag ? `<h2 class="jd-bag" id="${/1/.test(bag[1].t) ? 'semester-1' : 'semester-2'}">${bag[1].t}</h2>\n` : ''}${d ? kepalaD(d[1]) + '\n' : ''}<figure class="hl" id="h${h}"${BH[h] ? ` data-g="${dataG(h)}"` : ''}><div><img src="${gbr(k, h)}" width="${B.l}" height="${B.t}" alt="${esc(alt[i])}"${h < 3 ? '' : ' loading="lazy"'} decoding="async">${T.map(t => `<a href="#h${t[4]}" style="left:${t[0]}%;top:${t[1]}%;width:${t[2]}%;height:${t[3]}%" aria-label="Ke halaman ${t[4]}"></a>`).join('')}</div><figcaption><b>${h}</b><span>${rapi(n)}</span>${BH[h] ? `<button class="besar-h" type="button" aria-label="Perbesar halaman ${h}">Perbesar</button>` : ''}<button class="cetak-h" type="button" data-h="${h}" aria-label="Cetak halaman ${h}">Cetak</button></figcaption></figure>`; }).join('\n');
+    tulis(`buku/${k}/teks.json`, JSON.stringify(TK));
     tulis(`buku/${k}/index.html`, `${kepala({ judul: `${judul(k)}: baca dan unduh | Hizbullah Afdhal`, url, og: 'buku-' + k, meta: `Buku ${judul(k)} (semester 1 dan 2, 2026/2027), disusun dari Kitab at-Tashrif jilid ${ROM[k]}: ${D.length} dars, ${B.hal} halaman, dengan tabel tashrif, ${k === '7' ? 'keterangan bab' : 'kaidah i’lal'}, contoh, dan tadribat.`, ogJudul: judul(k), ogKet: `${D.length} dars, ${B.hal} halaman, dengan tadribat di setiap dars. Bisa dibaca langsung atau diunduh.`, ogAlt: `Sampul buku ${judul(k)}`, ekstra: `<link rel="stylesheet" href="/aset/buku.css?v=${VER}">\n` })}
 <body id="atas" class="hal-buku bar-tetap">
 ${bilah(false, '/buku/')}
@@ -87,6 +114,7 @@ ${daftar}
   </div>
   <div class="baca-b">
     <p class="sr">Setiap halaman di bawah ini berupa gambar. Untuk pembaca layar, unduh PDF-nya.</p>
+    <p class="petunjuk-b" hidden>Ketuk tabelnya supaya lebih besar</p>
     <p class="lanjut-b" hidden><a href="#h1">Lanjutkan di halaman <b></b></a></p>
     <div class="alat-b" role="group" aria-label="Alat baca">
       <button class="buka-i" type="button" aria-haspopup="dialog">Daftar isi</button>
@@ -102,6 +130,16 @@ ${halaman}
     </div>
   </div>
 </main>
+<dialog class="lup" aria-labelledby="ket-lup" data-teks="/buku/${k}/teks.json?v=${VER}" data-pola='${JSON.stringify(pola.map(x => JSON.parse(x)))}'>
+  <div class="rel-l"></div>
+  <div class="alat-l">
+    <button class="tutup-l" type="button">Tutup</button>
+    <p id="ket-lup" aria-live="polite"><b></b><span></span></p>
+    <button class="putar-l" type="button" aria-pressed="false" hidden>${ikon('putar')}<span>Putar</span></button>
+    <button class="mdr" type="button" aria-label="Bagian sebelumnya">${ikon('mundur')}</button>
+    <button class="mju" type="button" aria-label="Bagian berikutnya">${ikon('maju')}</button>
+  </div>
+</dialog>
 <dialog class="daftar-b" aria-labelledby="jd-db"><div class="dalam"><div class="atas"><h2 id="jd-db">Daftar isi</h2><button class="tutup" type="button">Tutup</button></div></div></dialog>
 ${kaki}
 <script src="/aset/pengaturan.js"></script>
@@ -113,5 +151,5 @@ ${kaki}
   });
   /* halaman buku untuk setiap fi'il: dipakai Kamus Tashrif */
   const DI = {}; KLS.forEach(k => dars(k).forEach(x => { DI[x.id] = { k, h: x.h, td: x.td, d: x.d }; }));
-  return { DI, KLS, dars, judul, jumlah: KLS.reduce((s, k) => s + dars(k).length, 0) };
+  return { DI, KLS, dars, judul, warna, unduh, mb, jumlah: KLS.reduce((s, k) => s + dars(k).length, 0) };
 };

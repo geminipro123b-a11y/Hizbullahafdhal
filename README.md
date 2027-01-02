@@ -37,10 +37,23 @@ Setiap halaman punya alamat. `/buku/8/#h23` membuka buku kelas 8 di halaman 23.
 Kalau bukunya direvisi, mengganti PDF-nya saja belum cukup, karena yang dibaca di layar adalah gambarnya:
 
 1. Siapkan tiga PDF dalam satu folder dengan nama `Pelajaran Shorof Kelas 7 2026-2027 - Modern.pdf`, begitu juga kelas 8 dan 9.
-2. Buka `sumber/alat-kamus.zip`, lalu jalankan `python3 buku.py <folder PDF> <folder situs>`. Perlu `pip install pymupdf pillow`, dan waktunya sekitar 20 menit.
-3. Salin `buku.json` yang dihasilkan ke folder `sumber`, lalu susun ulang situsnya.
+2. Buka `sumber/alat-kamus.zip`, lalu jalankan `python3 buku.py <folder PDF> <folder situs>`. Perlu `pip install pymupdf pikepdf pillow numpy`, dan waktunya sekitar 20 menit.
+3. Jalankan `python3 bagian.py <folder PDF>`. Ini memetakan tabel dan tulisan di setiap halaman untuk pembesarnya, kurang dari satu menit.
+4. Salin `buku.json` dan `bagian.json` yang dihasilkan ke folder `sumber`, lalu susun ulang situsnya. Kalau `bagian.json` lupa diperbarui, penyusunannya berhenti dan memberi tahu.
+
+**Pembesar.** Mengetuk satu tabel atau tombol "Perbesar" membuka bagian itu memenuhi layar. Di layar sempit, kaidah, keterangan, soal, dan tabel mashdar sampai isim alat tampil sebagai teks sungguhan (`buku/8/teks.json` dan seterusnya). Teks itu dibaca dari PDF-nya huruf demi huruf, jadi salah ketik di PDF ikut terbawa. Tabel lain memakai gambar halamannya.
+
+**Tablet.** Tablet yang dipegang mendatar memakai tata letak yang sama dengan HP: halaman bukunya selebar mungkin, dan daftar isinya di balik tombol. Laptop memakai panel samping.
 
 Daftar isi diambil dari penanda (bookmark) di PDF. Judul setiap dars harus tetap berbentuk `Dars 4: رَمَى يَرْمِي (Naqish)` supaya terpasang ke Kamus Tashrif. Kunci tadribat untuk guru tidak disimpan di sini.
+
+## Halaman kelas
+
+`/7/`, `/8/`, dan `/9/` mengumpulkan bahan setiap kelas: buku, aplikasi, lembar latihan, dan semua dars dengan tabel dan tadribatnya. Alamatnya sengaja pendek supaya bisa ditulis di papan tulis: `hizbullahafdhal.my.id/8`.
+
+Semester yang sedang berjalan terbuka lebih dulu, menurut tanggal di HP pembacanya: Januari sampai Juni semester 2, Juli sampai Desember semester 1. `/8/#dars-22` membuka dars tertentu, dan `/8/#semester-1` membuka semester tertentu.
+
+Daftar darsnya mengikuti `sumber/buku.json`. Empat kotak di atasnya (aplikasi, lembar latihan, dan seterusnya) ada di `sumber/halaman-kelas.js`, bagian `ALAT`.
 
 ## Kamus Tashrif
 
